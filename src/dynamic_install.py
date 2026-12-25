@@ -43,19 +43,31 @@ def check_files():
         fn=f'{k}_m_5050.partsbnd.dcx'
         require(digest(EXPORT/fn)==build['sha256'][fn],fn)
         require(digest(installed/f'{k}_m_{n}.partsbnd.dcx')==digest(installed/f'{k}_m_{n}_l.partsbnd.dcx'),k)
+    mtd_map={}
     if build.get('materials'):
         mat_dir=EXPORT.parent/'material'
         require(len(build['materials'])<=64,'Too many custom materials')
+        installed_mats=skin.get('materials',[])
+        require(len(installed_mats)==len(build['materials']),'Installed material count mismatch')
+        require(skin.get('glow') is True,'Expected glow=true in user-skins.json')
+        by_sha={row['sha256'].lower():row for row in installed_mats}
         for fn,expected_sha in build['materials'].items():
             mp=mat_dir/fn
             require(mp.is_file() and mp.stat().st_size<=1024*1024 and 6<=len(mp.stem)<=96 and digest(mp)==expected_sha,str(mp))
+            row=by_sha.get(expected_sha.lower())
+            require(row is not None and row.get('shader')=='C[AMSN]_Glow',f'Missing registered material for {fn}')
+            im=U/'materials'/f"{row['key']}.matbin"
+            require(im.is_file() and im.stat().st_size<=1024*1024 and digest(im)==expected_sha,str(im))
+            mtd_map[mp.stem+'.matxml']=row['key']+'.matxml'
     skin_json=EXPORT.parent/'skin.json'
     if skin_json.is_file():
         meta=load(skin_json)
         require(len(meta.get('name',''))<=40,'skin.json name exceeds 40 chars')
+        part_info=skin.get('partInfo',{})
         for k,v in meta.get('parts',{}).items():
             require(k in parts and len(v.get('name',''))<=16,f'Invalid skin.json part: {k}')
             require(not (k=='bd' and v.get('removable')),'bd cannot be removable')
+            require(part_info.get(k,{}).get('name')==v.get('name'),f'partInfo mismatch for {k}')
         if build.get('skinJson'):
             require(digest(skin_json)==build['skinJson'],'skin.json hash mismatch')
     daniya=U.parent/'daniya'
@@ -63,10 +75,15 @@ def check_files():
     run('build',ROOT/'src/Parts','--artifacts-path',ART,'-v:q')
     pre,post=WORK/'check5050',WORK/f'check{n}'
     run(PARTS,'verify-dynamic',EXPORT,pre,5050)
-    run(PARTS,'verify-dynamic',installed,post,n)
+    if mtd_map and build.get('lighting'):
+        light=build['lighting']
+        hair_src=next(iter(light.get('overrides',{}).values()),light['material'])
+        run(PARTS,'verify-dynamic',installed,post,n,mtd_map[light['material']],mtd_map[hair_src])
+    else:
+        run(PARTS,'verify-dynamic',installed,post,n)
     if build.get('lighting'):
-        for directory,model in [(pre,5050),(post,n)]:
-            verify_materials(directory,model,build['lighting'])
+        verify_materials(pre,5050,build['lighting'])
+        verify_materials(post,n,build['lighting'],mtd_map or None)
     pf=f'Lily-{n}.json'
     profile=load(A/pf)
     ids=[1720001+n-7900+100*i for i in range(10)]
@@ -80,7 +97,12 @@ def check_files():
         meta=load(post/(y+'.anibnd.json'))
         require(two['400'] and meta['normalizedHash']==one['400'],'Animation path normalization failed')
         two['400']=meta['normalizedHash']
-        require(one==two and digest(pre/(x+'.skeleton.hkx'))==digest(post/(y+'.skeleton.hkx')),k+' content mismatch')
+        if mtd_map:
+            require({id_k:v for id_k,v in one.items() if id_k!='200'}=={id_k:v for id_k,v in two.items() if id_k!='200'}
+                    and digest(pre/(x+'.decoded'))==digest(post/(y+'.decoded'))
+                    and digest(pre/(x+'.skeleton.hkx'))==digest(post/(y+'.skeleton.hkx')),k+' content mismatch')
+        else:
+            require(one==two and digest(pre/(x+'.skeleton.hkx'))==digest(post/(y+'.skeleton.hkx')),k+' content mismatch')
         hashes[k]=dict(entries=two,anibnd=meta)
         order=load(post/(y+'.order.json'))
         require(order==profile['partBoneOrders'][i] and len(order)==len(set(order))==len(bones),'Bone order mismatch')
@@ -151,6 +173,7 @@ def check_files():
            referenceFilesMatch=True,shared='share_all 1' in (NATIVE/'WardrobePanel/WardrobePanel/selections.txt').read_text('utf-8-sig').splitlines())
     selections=(NATIVE/'WardrobePanel/WardrobePanel/selections.txt').read_text('utf-8-sig').splitlines()
     r['sharedModel']=next((int(l.split()[2]) for l in selections if l.startswith('10 ')),None)
+    if mtd_map:r['installedMaterials']=mtd_map
     r['lighting']=build.get('lighting')
     return pf,r
 

@@ -14,69 +14,96 @@
   ],
   "heroTableMatchesCheckedVersion": true,
   "verifiedCustomPartMappings": 400,
-  "regulationSHA256": "bc5d75695532b533cca5e6fad8a76aedb0c753bd84910c2a6b72031c02468e37",
+  "regulationSHA256": "8a1953dbcbd9ce082f3b3449dba463b1256bc534f607c2853e3c8f81c7950d19",
   "installed": {
     "slot": 0,
     "model": 7900,
     "name": "莉莉·精调",
     "source": 5050,
     "hero": 5,
-    "print": "bdb355b618ad1f70bd53a07b0f2e0d62",
+    "print": "8c8fd89dcf59b7c055c999fc39b0fcaf",
     "parts": [
       "hd",
       "bd",
       "am",
       "lg"
     ],
-    "imported": "2026-12-24T07:34:33.7912857+00:00",
+    "imported": "2026-12-25T05:05:44.4467487+00:00",
     "files": [
       {
         "name": "hd_m_7900.partsbnd.dcx",
-        "length": 9842672,
-        "sha256": "213c3317028357ecd0134dda3b92c9424359fb8d5f7a7b0648db676188233d9e"
+        "length": 9996192,
+        "sha256": "653b96aac56f3b2eae4fbce8cee1edf8265f0217b6d5035382e2d45e7ba62278"
       },
       {
         "name": "bd_m_7900.partsbnd.dcx",
-        "length": 38713424,
-        "sha256": "d1fd5ceae2ac67efec659417dd36a077950f1a973d0403b8f8dc0fded2f2e49e"
+        "length": 38801040,
+        "sha256": "aff78b085250f7b4f4cb4ac302253c4e8dd04ae50f6b2bbaa33ee612daaacc31"
       },
       {
         "name": "am_m_7900.partsbnd.dcx",
-        "length": 10903872,
-        "sha256": "52d2f31bc56f9c6af0a97161739e9144c457372f14339c95c77ad6fc280f04d0"
+        "length": 11133584,
+        "sha256": "00dc787be7e91c6153de4a5aac7ab800899db9da4d0669df0f72672490afa3b2"
       },
       {
         "name": "lg_m_7900.partsbnd.dcx",
-        "length": 8770816,
-        "sha256": "f19702f91b64a61580154693fd0507679ea81ce947aeb61d93440681b026406e"
+        "length": 8927024,
+        "sha256": "d0421008424bd4a245f844c7ad83ed06ff5ff4279b1271557c16c490136b9c18"
       },
       {
         "name": "hd_m_7900_l.partsbnd.dcx",
-        "length": 9842672,
-        "sha256": "213c3317028357ecd0134dda3b92c9424359fb8d5f7a7b0648db676188233d9e"
+        "length": 9996192,
+        "sha256": "653b96aac56f3b2eae4fbce8cee1edf8265f0217b6d5035382e2d45e7ba62278"
       },
       {
         "name": "bd_m_7900_l.partsbnd.dcx",
-        "length": 38713424,
-        "sha256": "d1fd5ceae2ac67efec659417dd36a077950f1a973d0403b8f8dc0fded2f2e49e"
+        "length": 38801040,
+        "sha256": "aff78b085250f7b4f4cb4ac302253c4e8dd04ae50f6b2bbaa33ee612daaacc31"
       },
       {
         "name": "am_m_7900_l.partsbnd.dcx",
-        "length": 10903872,
-        "sha256": "52d2f31bc56f9c6af0a97161739e9144c457372f14339c95c77ad6fc280f04d0"
+        "length": 11133584,
+        "sha256": "00dc787be7e91c6153de4a5aac7ab800899db9da4d0669df0f72672490afa3b2"
       },
       {
         "name": "lg_m_7900_l.partsbnd.dcx",
-        "length": 8770816,
-        "sha256": "f19702f91b64a61580154693fd0507679ea81ce947aeb61d93440681b026406e"
+        "length": 8927024,
+        "sha256": "d0421008424bd4a245f844c7ad83ed06ff5ff4279b1271557c16c490136b9c18"
       }
-    ]
+    ],
+    "materials": [
+      {
+        "key": "q512rr9bzw4jgr",
+        "shader": "C[AMSN]_Glow",
+        "sha256": "ceb949b63f63519b8f8c943758cf2bd2d8687a795c485b3d34d70d9128b01ba6"
+      },
+      {
+        "key": "qoddypb2oy51om",
+        "shader": "C[AMSN]_Glow",
+        "sha256": "3e3cc19d4685bf4aa82229b5f0ee7bfba0d984b07c3f97980488f9c99f5bac7e"
+      }
+    ],
+    "partInfo": {
+      "hd": {
+        "name": "裙装与双袖"
+      },
+      "bd": {
+        "name": "面容发辫与上身"
+      },
+      "am": {
+        "name": "头纱裙片与星饰"
+      },
+      "lg": {
+        "name": "腿部与短靴"
+      }
+    },
+    "glow": true
   },
   "verifiedPayloadsAfterRenaming": {
     "bd": {
       "entries": {
-        "100": "4B11BC7F8B1E4CDDB35303ED8937A4B939CDC2FD5F7C6497A18ED6EABBA60CDF",
-        "200": "BA4FA7655F8E9F145F662B0156CD3C736D562574887B47EE875E3680B27B3686",
+        "100": "B853DE7BF27B1E30C49276C23B3E225C826BB9B4A60EDB99AAD32692041FB356",
+        "200": "F7529467B1A3B61BC1615270D5C4A39B4D5AAE4C8A08B0459B2729C67C71AD48",
         "400": "494CE139C829F70E51590B8E4061AD74A7D162F22AA457EB0065168F6DF73DB2",
         "700": "5B62FA3F4F2509CCE92E9153449407B7F13F33032C40C335E57750457B462F36",
         "900": "29F9E95886CD914D3E82FE01A69982584106716E05BEA419E2CD7FCD75645283"
@@ -93,7 +120,7 @@
     "hd": {
       "entries": {
         "100": "9984D69FFBCD1722F3867432C834012F5EB3A64DD76A156A9506FF5FD05E183B",
-        "200": "A39FCAC49E339E246C62ADC9495CE01E800462AA2EE02D45B16520881B964F61",
+        "200": "70A783B3738767439D9E6928B4C6B8207ABBF4F57FE083483046DD7820EA1881",
         "400": "29016E2690C644E809AE8FA28B98A9EB46ED463DEEE380DCCA6E234AFE185EA3",
         "700": "1C7F3F3607425E3DFAB5D5BC582F77C876BD652901CC18F484728F5B0982EDDC",
         "900": "67019DA3978E3414E446CD389E6CBE0985410A483167268C698004534797A379"
@@ -110,7 +137,7 @@
     "am": {
       "entries": {
         "100": "C1C2849E8B7335ECA896871A8EF7BB6FD7FFD2F2A527F9349D2308B60B921261",
-        "200": "DFE573B72B7F2F11B82F7C861AAD0A90350108D53F1FFBBC5A7ACE09D096407D",
+        "200": "57A21C873871AA82C76B92F2119DA8B09F8D5BE32BE4C89241E24DCBB82AF39E",
         "400": "CD88DAF2E4B2FC56183EA7E956B32B62452531943C00FCEBEE5392017B80FF95"
       },
       "anibnd": {
@@ -125,7 +152,7 @@
     "lg": {
       "entries": {
         "100": "941FB59BBCF46F7619CEC809F732147C8B5031F08FFD78F93D586282976A6D31",
-        "200": "F13E8E35921A008E2EA7A12105036FDDCBA1EBE23396E715F4BAA56CD5727404",
+        "200": "372848166547A524E7DCB431C0C7C111868AC858390514689EF4767591583F97",
         "400": "EDC15488D7B66C528361A634C02BD0B0AFBDB419D300B787ADD3B5E44B410AF2"
       },
       "anibnd": {
@@ -239,10 +266,14 @@
   "referenceFilesMatch": true,
   "shared": true,
   "sharedModel": 7900,
+  "installedMaterials": {
+    "Lily_Fill_Glow.matxml": "q512rr9bzw4jgr.matxml",
+    "Lily_Hair_Glow.matxml": "qoddypb2oy51om.matxml"
+  },
   "lighting": {
-    "material": "C[c4911]_FaceBody_Fever.matxml",
+    "material": "Lily_Fill_Glow.matxml",
     "shader": "C[AMSN]_Glow.spx",
-    "revision": 4,
+    "revision": 5,
     "veilFabric": {
       "fabric": "matte",
       "seed": 771870909,
@@ -369,24 +400,40 @@
       0.875
     ],
     "hairSamplerGain": [
-      0.9829192161560059,
-      1.2038377523422241,
-      1.305438756942749
+      1.5,
+      1.5,
+      1.5
     ],
     "overrides": {
-      "Bangs": "C[c4670]_Horn_em.matxml",
-      "Hair": "C[c4670]_Horn_em.matxml",
-      "Braid": "C[c4670]_Horn_em.matxml"
-    }
+      "Bangs": "Lily_Hair_Glow.matxml",
+      "Hair": "Lily_Hair_Glow.matxml",
+      "Braid": "Lily_Hair_Glow.matxml"
+    },
+    "customMaterials": [
+      "Lily_Fill_Glow.matbin",
+      "Lily_Hair_Glow.matbin"
+    ],
+    "fillGlowScale": [
+      1.0,
+      1.0,
+      1.0,
+      0.05
+    ],
+    "hairGlowScale": [
+      1.0,
+      1.0,
+      1.0,
+      0.6
+    ]
   },
-  "verified": "2026-12-24T15:42:08.390126+08:00",
-  "profileCount": 61,
+  "verified": "2026-12-25T13:10:04.455456+08:00",
+  "profileCount": 63,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {
     "Lily-7900.json": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805",
     "expressions/lily-morph.bin": "3d597292d662d6df13310e2ca4040881e8f0e318fa8bb39dd2e8cc91ac02fbda",
-    "expressions/faces.tsv": "e70861f558e1b0df05e4bfc8e70da36b85fe0aa7c59adbc9f59cf11bca065e28",
-    "config.toml": "0268c8cedf6f5eb63b0ddb4e7d824477e5d361e898fcd8ca58b0813acae60ed1",
+    "expressions/faces.tsv": "3d4eba54b9ff7e9c874320bad0a7612e01b928e33da0329299536c11dacefafc",
+    "config.toml": "b7b35e8169f2d1b532568f2e543d0006cb7f214015b88f2df57c45c17e1551ad",
     "expressions/events.tsv": "4357bbadb18a8993b8b1860c39d0aa6087fa9f0e6f801d4829b2b6a628572a54"
   },
   "scope": "Static readback only. Does not verify in-game plugin activation."

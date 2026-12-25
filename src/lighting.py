@@ -113,20 +113,22 @@ def settings():
                 fillGlowScale=list(FILL_GLOW_SCALE), hairGlowScale=list(HAIR_GLOW_SCALE))
 
 
-def verify_materials(folder, model, expected):
+def verify_materials(folder, model, expected, mtd_map=None):
     """Validate the actual four FLVER material tables, including the dark Star."""
     rows = [entry for part in ("bd", "am", "hd", "lg")
             for entry in json.loads((folder / f"{part}_m_{model}.materials.json").read_text("utf8"))]
     names = set(expected["linearFill"])
     if sorted(e["Name"] for e in rows) != sorted("Lily_"+n for n in names.union(expected["unchanged"])):
         raise ValueError("Unexpected Lily material set")
+    remap = {k.lower(): v for k, v in (mtd_map or {}).items()}
     for entry in rows:
         name = entry["Name"]
         lit = name[5:] in names
         shader = expected["material"] if lit else "C[AMSN].matxml"
         shader = expected.get("overrides",{}).get(name[5:],shader)
+        shader = remap.get(shader.lower(), shader)
         if entry["MTD"].lower() != shader.lower():
-            raise ValueError(f"Unexpected material on {name}")
+            raise ValueError(f"Unexpected material on {name}: {entry['MTD']} != {shader}")
         if lit and entry["maps"].get("C_AMSN__Glow_snp_Texture2D_1_EmissiveMap") != name+"_E":
             raise ValueError(f"Missing fill on {name}")
     # Offline previews reconstruct the source palette from reduced albedo.

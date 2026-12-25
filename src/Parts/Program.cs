@@ -267,8 +267,10 @@ partial class Program
         }
     }
 
-    static void Verify(string path,string dest,string model,bool animated=false) {
+    static void Verify(string path,string dest,string model,bool animated=false,string fillMtd=null,string hairMtd=null) {
         Directory.CreateDirectory(dest);
+        string activeFill=fillMtd ?? FillMaterial;
+        string activeHair=hairMtd ?? HairMaterial;
         var files=Directory.GetFiles(path,"*.partsbnd.dcx",SearchOption.AllDirectories);
         var shared=animated ? new SharedRig() : null;
         foreach(var part in Parts) {
@@ -293,7 +295,7 @@ partial class Program
             foreach(var mesh in f.Meshes){
                 var m=f.Materials[mesh.MaterialIndex];
                 Check(mesh.FaceSets.All(s=>s.CullBackfaces==m.Name.StartsWith("Lily_Ink")), "Unexpected culling: "+m.Name);
-                bool fill=animated && (m.MTD.Equals(FillMaterial,StringComparison.OrdinalIgnoreCase) || m.MTD.Equals(HairMaterial,StringComparison.OrdinalIgnoreCase));
+                bool fill=animated && (m.MTD.Equals(activeFill,StringComparison.OrdinalIgnoreCase) || m.MTD.Equals(activeHair,StringComparison.OrdinalIgnoreCase));
                 if (fill) {
                     Check(m.Name!="Lily_Star" && m.Textures.Select(t=>t.ParamName).SequenceEqual(FillSlots)
                         && m.Textures.Select(t=>Stem(t.Path)).SequenceEqual(new[]{
@@ -353,7 +355,7 @@ partial class Program
             case "pack":Pack(args[1],args[2],args[3],args[4]);break;
             case "verify":Verify(args[1],args[2],args.Length>3?args[3]:"5050");break;
             case "dynamic":Pack(args[1],args[2],args[3],args[4],true,args.Length>5?args[5]:"5050",args.Length>6?args[6]:null);break;
-            case "verify-dynamic":Verify(args[1],args[2],args.Length>3?args[3]:"5050",true);break;
+            case "verify-dynamic":Verify(args[1],args[2],args.Length>3?args[3]:"5050",true,args.Length>4?args[4]:null,args.Length>5?args[5]:null);break;
             default:throw new ArgumentException("Use rig, pack, verify, dynamic or verify-dynamic");
         }
     }
