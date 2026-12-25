@@ -1,0 +1,20 @@
+{
+  "name": "蜜桃冰",
+  "parts": {
+    "hd": {
+      "name": "樱花纱裙与蝶结",
+      "removable": false
+    },
+    "bd": {
+      "name": "面容长发与上身"
+    },
+    "am": {
+      "name": "发饰礼帽与星环",
+      "removable": false
+    },
+    "lg": {
+      "name": "下装腿部与凉鞋",
+      "removable": false
+    }
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "skin": "Peach-7901",
+  "model": 7901,
+  "heroSkinIds": [
+    1720002,
+    1720102,
+    1720202,
+    1720302,
+    1720402,
+    1720502,
+    1720602,
+    1720702,
+    1720802,
+    1720902
+  ],
+  "source": 5051,
+  "credit": "鸣潮 / 白泽",
+  "meshes": [
+    {
+      "Part": "bd",
+      "Atlas": "Face",
+      "Material": 0,
+      "Vertices": 3108,
+      "Faces": 4498
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Eye",
+      "Material": 1,
+      "Vertices": 290,
+      "Faces": 360
+    },
+    {
+      "Part": "bd",
+      "Atlas": "EyeHi",
+      "Material": 2,
+      "Vertices": 626,
+      "Faces": 628
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Bangs",
+      "Material": 3,
+      "Vertices": 4352,
+      "Faces": 4534
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Hair",
+      "Material": 4,
+      "Vertices": 20622,
+      "Faces": 21408
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Up",
+      "Material": 5,
+      "Vertices": 20227,
+      "Faces": 25940
+    },
+    {
+      "Part": "bd",
+      "Atlas": "UpMetal",
+      "Material": 6,
+      "Vertices": 2492,
+      "Faces": 2104
+    },
+    {
+      "Part": "hd",
+      "Atlas": "Cloth",
+      "Material": 0,
+      "Vertices": 5600,
+      "Faces": 9392
+    },
+    {
+      "Part": "hd",
+      "Atlas": "SkirtBow",
+      "Material": 1,
+      "Vertices": 1821,
+      "Faces": 2202
+    },
+    {
+      "Part": "am",
+      "Atlas": "Hat",
+      "Material": 0,
+      "Vertices": 703,
+      "Faces": 1101
+    },
+    {
+      "Part": "am",
+      "Atlas": "ArmRing",
+      "Material": 1,
+      "Vertices": 2823,
+      "Faces": 2851
+    },
+    {
+      "Part": "am",
+      "Atlas": "Star",
+      "Material": 2,
+      "Vertices": 1296,
+      "Faces": 1274
+    },
+    {
+      "Part": "lg",
+      "Atlas": "Down",
+      "Material": 0,
+      "Vertices": 17652,
+      "Faces": 22746
+    },
+    {
+      "Part": "lg",
+      "Atlas": "DownMetal",
+      "Material": 1,
+      "Vertices": 489,
+      "Faces": 389
+    },
+    {
+      "Part": "lg",
+      "Atlas": "LegRing",
+      "Material": 2,
+      "Vertices": 2722,
+      "Faces": 2748
+    },
+    {
+      "Part": "bd",
+      "Atlas": "InkFace",
+      "Material": 7,
+      "Vertices": 1426,
+      "Faces": 1984
+    },
+    {
+      "Part": "bd",
+      "Atlas": "InkBangs",
+      "Material": 8,
+      "Vertices": 4350,
+      "Faces": 4532
+    },
+    {
+      "Part": "bd",
+      "Atlas": "InkHair",
+      "Material": 9,
+      "Vertices": 20585,
+      "Faces": 21378
+    },
+    {
+      "Part": "bd",
+      "Atlas": "InkUp",
+      "Material": 10,
+      "Vertices": 20190,
+      "Faces": 25856
+    },
+    {
+      "Part": "hd",
+      "Atlas": "InkCloth",
+      "Material": 2,
+      "Vertices": 5579,
+      "Faces": 9176
+    },
+    {
+      "Part": "hd",
+      "Atlas": "InkSkirtBow",
+      "Material": 3,
+      "Vertices": 1820,
+      "Faces": 2201
+    },
+    {
+      "Part": "am",
+      "Atlas": "InkHat",
+      "Material": 3,
+      "Vertices": 692,
+      "Faces": 1092
+    },
+    {
+      "Part": "lg",
+      "Atlas": "InkDown",
+      "Material": 3,
+      "Vertices": 17544,
+      "Faces": 22560
+    }
+  ],
+  "triangles": 190954,
+  "nodes": 416,
+  "chains": 23,
+  "chainNodes": 123,
+  "colliders": 42,
+  "cloth": {
+    "name": "peach-skirt",
+    "vertices": 308,
+    "triangles": 560,
+    "pinned": 28,
+    "bones": 140,
+    "colliders": [
+      "LUpperArm",
+      "LForearm",
+      "LPalm",
+      "RUpperArm",
+      "RForearm",
+      "RPalm",
+      "Section0",
+      "Section1",
+      "Section2",
+      "Section3",
+      "Section4",
+      "Section5",
+      "LLeg0",
+      "LLeg1",
+      "LLeg2",
+      "LCalf",
+      "RLeg0",
+      "RLeg1",
+      "RLeg2",
+      "RCalf"
+    ],
+    "restLimits": 0
+  },
+  "expressions": {
+    "name": "peach",
+    "keys": 14,
+    "clips": 15,
+    "meshes": 3,
+    "vertices": 4024,
+    "deltas": 32220,
+    "streams": [
+      0,
+      6,
+      12
+    ],
+    "skinIds": [
+      1720002,
+      1720102,
+      1720202,
+      1720302,
+      1720402,
+      1720502,
+      1720602,
+      1720702,
+      1720802,
+      1720902
+    ]
+  },
+  "sha256": {
+    "am_m_5051.partsbnd.dcx": "9965d99a3336e43b1ff6f18f8118cdc329f53de14a2424dad970c0cbf8fc65c5",
+    "bd_m_5051.partsbnd.dcx": "5bc58e758689d8c5200e95edf9f3d8c98ab3b36044d8e8be051a752259013126",
+    "hd_m_5051.partsbnd.dcx": "c590d1cb65f293118e5c974fbed6d769f428099e0a1d18b0397ff9f8306292c3",
+    "lg_m_5051.partsbnd.dcx": "adeeeab98df6a98b6e607673ea7c7ec4dbbad09ede83805fe8ca941bd04e4cc2"
+  },
+  "materials": {
+    "Peach_Fill_Glow.matbin": "7c7293af982d00e665b6d01215b8ba5605dc805d210702aefd9baf85cd9a040f",
+    "Peach_Hair_Glow.matbin": "54169ebf34883483adec4350595177c55720bf063a1df42fadff0f172f49fa87"
+  },
+  "skinJson": "af8e7642d9121f71208b17440aaf640e30d2afb2380201dbc1883a78879aade3",
+  "lighting": {
+    "material": "Peach_Fill_Glow.matxml",
+    "shader": "C[AMSN]_Glow.spx",
+    "revision": 1,
+    "linearFill": {
+      "Face": 1.02,
+      "Eye": 1.28,
+      "EyeHi": 1.55,
+      "Bangs": 1.34,
+      "Hair": 1.34,
+      "Up": 1.04,
+      "UpMetal": 0.92,
+      "Cloth": 1.02,
+      "SkirtBow": 1.04,
+      "Hat": 1.0,
+      "ArmRing": 1.02,
+      "Down": 1.04,
+      "DownMetal": 0.92,
+      "LegRing": 1.02,
+      "InkFace": 1.02,
+      "InkBangs": 1.02,
+      "InkHair": 1.02,
+      "InkUp": 1.02,
+      "InkCloth": 1.02,
+      "InkSkirtBow": 1.02,
+      "InkHat": 1.02,
+      "InkDown": 1.02
+    },
+    "linearDiffuse": {
+      "Face": 0.16,
+      "Eye": 0.12,
+      "EyeHi": 0.1,
+      "Bangs": 0.2,
+      "Hair": 0.21,
+      "Up": 0.22,
+      "UpMetal": 0.46,
+      "Cloth": 0.24,
+      "SkirtBow": 0.22,
+      "Hat": 0.24,
+      "ArmRing": 0.25,
+      "Down": 0.19,
+      "DownMetal": 0.46,
+      "LegRing": 0.25,
+      "InkFace": 0.15,
+      "InkBangs": 0.15,
+      "InkHair": 0.15,
+      "InkUp": 0.15,
+      "InkCloth": 0.15,
+      "InkSkirtBow": 0.15,
+      "InkHat": 0.15,
+      "InkDown": 0.15
+    },
+    "darkFabricLift": {
+      "Bangs": 0.72,
+      "Hair": 0.8,
+      "Up": 0.2,
+      "Down": 0.2,
+      "Cloth": 0.15
+    },
+    "ink": {
+      "InkFace": [
+        122,
+        74,
+        78
+      ],
+      "InkBangs": [
+        46,
+        36,
+        44
+      ],
+      "InkHair": [
+        44,
+        34,
+        42
+      ],
+      "InkUp": [
+        86,
+        52,
+        62
+      ],
+      "InkCloth": [
+        112,
+        68,
+        82
+      ],
+      "InkSkirtBow": [
+        98,
+        44,
+        58
+      ],
+      "InkHat": [
+        94,
+        62,
+        72
+      ],
+      "InkDown": [
+        100,
+        56,
+        68
+      ]
+    },
+    "samplerGain": [
+      12.0,
+      12.0,
+      12.0
+    ],
+    "unchanged": [
+      "Star"
+    ],
+    "metalAtlases": [
+      "UpMetal",
+      "DownMetal"
+    ],
+    "skinTint": [
+      1.0800000429153442,
+      0.9399999976158142,
+      0.9100000262260437
+    ],
+    "hairSamplerGain": [
+      1.5,
+      1.5,
+      1.5
+    ],
+    "overrides": {
+      "Bangs": "Peach_Hair_Glow.matxml",
+      "Hair": "Peach_Hair_Glow.matxml"
+    },
+    "customMaterials": [
+      "Peach_Fill_Glow.matbin",
+      "Peach_Hair_Glow.matbin"
+    ],
+    "fillGlowScale": [
+      1.0,
+      1.0,
+      1.0,
+      0.05
+    ],
+    "hairGlowScale": [
+      1.0,
+      1.0,
+      1.0,
+      0.5
+    ]
+  }
+}

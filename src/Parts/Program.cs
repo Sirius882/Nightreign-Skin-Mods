@@ -356,7 +356,10 @@ partial class Program
             case "verify":Verify(args[1],args[2],args.Length>3?args[3]:"5050");break;
             case "dynamic":Pack(args[1],args[2],args[3],args[4],true,args.Length>5?args[5]:"5050",args.Length>6?args[6]:null);break;
             case "verify-dynamic":Verify(args[1],args[2],args.Length>3?args[3]:"5050",true,args.Length>4?args[4]:null,args.Length>5?args[5]:null);break;
-            default:throw new ArgumentException("Use rig, pack, verify, dynamic or verify-dynamic");
+            case "custom-pack":CustomPack(args[1],args[2],args[3],args[4],args[5],args[6]);break;
+            case "custom-verify":CustomVerify(args[1],args[2],args[3],args.Length>4?args[4]:null,args.Length>5?args[5]:null);break;
+            case "custom-remap":CustomRemap(args[1],args[2],args[3],args[4],args[5]);break;
+            default:throw new ArgumentException("Use rig, pack, verify, dynamic, verify-dynamic, custom-pack or custom-verify");
         }
     }
 }

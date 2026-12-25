@@ -1,0 +1,60 @@
+{
+  "model": 7901,
+  "skinIds": [
+    1720002,
+    1720102,
+    1720202,
+    1720302,
+    1720402,
+    1720502,
+    1720602,
+    1720702,
+    1720802,
+    1720902
+  ],
+  "chains": 23,
+  "chainNodes": 123,
+  "colliders": 42,
+  "cloth": {
+    "name": "peach-skirt",
+    "vertices": 308,
+    "triangles": 560,
+    "pinned": 28,
+    "bones": 140,
+    "colliders": [
+      "LUpperArm",
+      "LForearm",
+      "LPalm",
+      "RUpperArm",
+      "RForearm",
+      "RPalm",
+      "Section0",
+      "Section1",
+      "Section2",
+      "Section3",
+      "Section4",
+      "Section5",
+      "LLeg0",
+      "LLeg1",
+      "LLeg2",
+      "LCalf",
+      "RLeg0",
+      "RLeg1",
+      "RLeg2",
+      "RCalf"
+    ],
+    "restLimits": 0
+  },
+  "installedMaterials": {
+    "Peach_Fill_Glow.matxml": "p7901fillglow0.matxml",
+    "Peach_Hair_Glow.matxml": "p7901hairglow0.matxml"
+  },
+  "verified": "2026-12-25T15:18:06.858039+08:00",
+  "profileCount": 64,
+  "runtimeFiles": {
+    "Peach-7901.json": "91ee553a41a77681f649f53446b1e3e8c69ee6f3f3d7491acf5f7195e77796ff",
+    "expressions/peach-morph.bin": "8407163053bac84baba11f66f7349ec193cb49f5b1a2447c5f3fe36ddfe836ae",
+    "expressions/faces.tsv": "ee5c90db6ce6e7e58af428f7f3045f704a163f860802c76355fbef7304c4e14f",
+    "config.toml": "07add59274a7da56b6cc16ad2d79943caeb33467b4589c2b8182b327e4b7748d"
+  }
+}
