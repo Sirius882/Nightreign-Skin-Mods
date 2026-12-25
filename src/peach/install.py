@@ -251,6 +251,22 @@ def check_files():
     for chain in phy['chains']:
         require(not ('overCloth' in chain and (chain.get('fixedStepContact') or 'verticalInertia' in chain)),
                 'Unsafe overCloth combination on ' + chain['name'])
+        if 'verticalInertia' in chain:
+            vi = chain['verticalInertia']
+            require(set(vi.keys()) == {'rise', 'fall', 'maxFallSpeed'},
+                    'Invalid verticalInertia keys on ' + chain['name'])
+            require(0.0 <= vi['rise'] <= 2.0 and 0.0 <= vi['fall'] <= 2.0 and vi['maxFallSpeed'] > 0.0,
+                    'Out-of-range verticalInertia on ' + chain['name'])
+        if 'runResponse' in chain:
+            rr = chain['runResponse']
+            require(set(rr.keys()) == {'startSpeed', 'fullSpeed', 'horizontalFollow', 'spring', 'lateralAngleScale', 'windScale'},
+                    'Invalid runResponse keys on ' + chain['name'])
+            require(0.0 <= rr['startSpeed'] < rr['fullSpeed'] <= 9.0
+                    and 0.0 <= rr['horizontalFollow'] <= 0.95
+                    and 0.2 <= rr['spring'] <= 0.985
+                    and 1.0 <= rr['lateralAngleScale'] <= 3.0
+                    and 0.0 <= rr['windScale'] <= 9.0,
+                    'Out-of-range runResponse on ' + chain['name'])
         if 'restDrape' in chain:
             w = np.asarray(chain['restDrape']['weights'], float)
             require(len(w) == len(chain['nodes']) and np.all(np.diff(w) >= 0) and np.all((w >= 0) & (w <= 1)),

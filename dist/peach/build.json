@@ -182,7 +182,7 @@
   "nodes": 416,
   "chains": 23,
   "chainNodes": 123,
-  "colliders": 42,
+  "colliders": 37,
   "cloth": {
     "name": "peach-skirt",
     "vertices": 308,

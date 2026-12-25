@@ -66,7 +66,7 @@ def attach(profile, dress_grid: np.ndarray):
     record('4s8I', b'NROC', 2, len(target), ids['Pelvis'], len(pos), len(tri), COLS, len(skirt_bones), len(rest))
     out.write(pos.tobytes())
     t = np.repeat(np.linspace(0.0, 1.0, dress_grid.shape[0]), COLS)
-    radius = 0.011
+    radius = 0.017
     out.write((0.004 + 0.005 * t).astype('<f4').tobytes())
     mask = np.full(len(pos), (1 << len(names)) - 1, dtype='<u4')
     for k, key in enumerate(names):
@@ -124,47 +124,54 @@ def attach(profile, dress_grid: np.ndarray):
     for row in limits:
         record('HHf', *row)
 
-    # Tuned as a breezy, lightweight pleated chiffon skirt: slightly lower bendCompliance
-    # eliminates the bistable front-left pleat crease after deep hip flexion (0.01 mm drift vs
-    # 9.58 mm previously) while keeping soft, airy flare on slides, turns, jumps, and stops.
+    # Tuned from Chisa-7807's chs-skirt baseline for Peach's asymmetric pleated wrap skirt:
+    # thicker cloth margin (radius=0.017, shellMargin=0.012) + full legFollow + relaxed
+    # tetherSlack/shape keep thighs cleanly inside on forward walk & sprint while breezy
+    # ambientWind/airDrag let the hem billow naturally when running.
     params = dict(
         allGroups=3,
-        bendCompliance=0.0007,
-        compressCompliance=0.00018,
-        damping=0.24,
-        followDamping=0.25,
-        friction=0.22,
+        bendCompliance=0.0014,
+        compressCompliance=0.00020,
+        damping=0.26,
+        followDamping=0.28,
+        friction=0.28,
         gravity=9.8,
         groupMargin=[0.0] * 5,
         groupMask=31,
         inertiaCarry=0.24,
         keepSide=True,
-        legFollow=0.72,
+        legFollow=1.0,
+        legAttack=0.04,
+        legRelease=0.9,
+        legSides=0.0,
         maxDt=0.05,
         radius=radius,
-        rangeRoot=0.030,
-        rangeTip=0.40,
+        rangeRoot=0.042,
+        rangeTip=0.45,
         restSide=10,
-        shapeRoot=0.95,
-        shapeTip=0.055,
+        shapeRoot=0.62,
+        shapeTip=0.022,
         shell=1.0,
-        shellMargin=0.009,
+        shellMargin=0.012,
         stretchCompliance=0.00000012,
         substeps=3,
         teleport=1.5,
-        tetherSlack=0.040,
+        tetherSlack=0.26,
         torsoAll=True,
         torsoDepth=0.30,
         torsoSpine=False,
         edgeCollision=True,
-        shapePower=4.0,
+        shapePower=2.1,
         carryRelative=True,
         inwardRoot=0.012,
         inwardTip=0.045,
         inwardFacing=0.30,
-        followVertical=0.52,
-        airDrag=0.105,
-        relSpeedMax=4.2,
+        followVertical=0.92,
+        airDrag=1.8,
+        relSpeedMax=1.6,
+        airFront=0.35,
+        ambientWind=1.8,
+        windFlutter=2.8,
     )
     phy['cloth'] = [dict(
         name='peach-skirt',

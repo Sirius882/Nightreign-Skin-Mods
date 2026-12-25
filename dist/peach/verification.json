@@ -14,7 +14,7 @@
   ],
   "chains": 23,
   "chainNodes": 123,
-  "colliders": 42,
+  "colliders": 37,
   "cloth": {
     "name": "peach-skirt",
     "vertices": 308,
@@ -49,12 +49,12 @@
     "Peach_Fill_Glow.matxml": "p7901fillglow0.matxml",
     "Peach_Hair_Glow.matxml": "p7901hairglow0.matxml"
   },
-  "verified": "2026-12-25T15:18:06.858039+08:00",
+  "verified": "2026-12-25T21:20:30.301692+08:00",
   "profileCount": 64,
   "runtimeFiles": {
-    "Peach-7901.json": "91ee553a41a77681f649f53446b1e3e8c69ee6f3f3d7491acf5f7195e77796ff",
+    "Peach-7901.json": "29fff31d50f5ddbc616cc4fe13599deb2d71ac1f4246cd364abe462b5ce622ec",
     "expressions/peach-morph.bin": "8407163053bac84baba11f66f7349ec193cb49f5b1a2447c5f3fe36ddfe836ae",
     "expressions/faces.tsv": "ee5c90db6ce6e7e58af428f7f3045f704a163f860802c76355fbef7304c4e14f",
-    "config.toml": "07add59274a7da56b6cc16ad2d79943caeb33467b4589c2b8182b327e4b7748d"
+    "config.toml": "92aceace5b31119c7ebd535dcf8575f7388cbff871f95d839d7b8424386c501d"
   }
 }

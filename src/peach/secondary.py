@@ -13,22 +13,21 @@ from .config import SLOT
 CURVES = {
     'Fringe':   ((0.40, 0.45, 0.100, 0.032, 0.76, 10.0, 0.0060, 0.010),
                  (0.235, 0.57, 0.050, 0.072, 0.56, 18.0, 0.0060, 0.050)),
-    'Side':     ((0.45, 0.39, 0.125, 0.050, 0.82,  8.0, 0.0140, 0.012),
-                 (0.230, 0.49, 0.062, 0.110, 0.65, 16.0, 0.0140, 0.065)),
+    'Side':     ((0.42, 0.39, 0.110, 0.050, 0.80, 14.0, 0.0140, 0.020),
+                 (0.210, 0.49, 0.050, 0.120, 0.60, 28.0, 0.0140, 0.105)),
     'Ribbon':   ((0.29, 0.48, 0.065, 0.045, 0.64, 19.0, 0.0070, 0.018),
                  (0.135, 0.59, 0.035, 0.118, 0.39, 32.0, 0.0070, 0.102)),
-    'TailStem': ((0.62, 0.35, 0.220, 0.050, 0.89, 14.0, 0.0280, 0.007),
-                 (0.450, 0.40, 0.130, 0.090, 0.81, 22.0, 0.0280, 0.024)),
-    'Tail':     ((0.30, 0.42, 0.088, 0.140, 0.82, 24.0, 0.0300, 0.022),
-                 (0.150, 0.52, 0.042, 0.280, 0.70, 26.0, 0.0260, 0.115)),
+    'TailStem': ((0.60, 0.36, 0.200, 0.080, 0.84, 16.0, 0.0280, 0.015),
+                 (0.400, 0.42, 0.110, 0.180, 0.72, 32.0, 0.0280, 0.055)),
+    'Tail':     ((0.18, 0.34, 0.022, 0.300, 0.76, 56.0, 0.0200, 0.040),
+                 (0.090, 0.44, 0.011, 0.680, 0.58, 60.0, 0.0180, 0.180)),
     'Chest':    ((0.74, 0.40, 0.240, 0.018, 0.89,  6.5, 0.0100, 0.000),
                  (0.620, 0.40, 0.200, 0.018, 0.82,  6.5, 0.0100, 0.000)),
 }
 
-# Root joints of Tail need wider cones so strands glide smoothly over BackShoulders /
-# UpperArmHair without cone-vs-capsule pinching; mid/tip cones stay controlled so strands
-# never wrap into the torso or arms during sprints, turns, or landings.
-TAIL_MAX_ANGLES = (42.0, 36.0, 28.0, 24.0, 22.0, 22.0, 24.0, 25.0, 26.0, 26.0)
+# Match Chisa-7807's 60-deg joint cones so twintails can stream freely backward away from
+# the ~50-deg forward-leaning torso during fast sprints instead of locking flat along the back.
+TAIL_MAX_ANGLES = (56.0, 56.0, 56.0, 58.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0)
 
 # Verified SponsorPose verticalInertia schema: exact keys {'rise', 'fall', 'maxFallSpeed'}.
 # Omitted automatically for any chain using overCloth (AGENTS.md #3).
@@ -43,8 +42,8 @@ IMMOBILE_VERTICAL = {
     'Fringe':   0.72,
     'Side':     0.74,
     'Ribbon':   0.64,
-    'TailStem': 0.84,
-    'Tail':     0.76,
+    'TailStem': 0.80,
+    'Tail':     0.78,
 }
 
 
@@ -165,28 +164,25 @@ class PeachPhysics:
         ]
         self.torso = [
             self.capsule('NeckBase', 'Neck', nk + [0.0, -0.015, 0.028], nk + [0.0, 0.050, 0.025], 0.036),
-            self.capsule('Shoulders', 'Spine2', s2 + [-0.090, 0.145, 0.055], s2 + [0.090, 0.145, 0.055], 0.050),
+            self.capsule('Shoulders', 'Spine2', s2 + [-0.090, 0.145, 0.055], s2 + [0.090, 0.145, 0.055], 0.046),
             self.capsule('UpperBack', 'Spine2', s2 + [-0.078, 0.065, 0.053], s2 + [0.078, 0.065, 0.053], 0.072),
             self.capsule('Ribs', 'Spine2', s2 + [-0.058, 0.005, 0.044], s2 + [0.058, 0.005, 0.044], 0.074),
             self.capsule('Waist', 'Spine1', s1 + [0.0, -0.035, 0.031], s1 + [0.0, 0.055, 0.031], 0.074),
             self.capsule('Hip', 'Pelvis', pe + [-0.058, -0.012, 0.030], pe + [0.058, -0.012, 0.030], 0.088),
         ]
-        # Dedicated back shields sized to real body/skirt back (+Z=+0.112..+0.158) and wide
-        # twintail wisps, modeled on Chisa-7807's curved CHS_back_out + positive-slope planes.
-        # Note: positive Y normal ensures planes slope backward as Y drops toward hips/skirt.
+        # Torso-height curved back shield (top cap at y~1.38 instead of behind the head!) +
+        # gentle one-sided BackDrape plane keep hair cleanly out of the back on stops/turns
+        # WITHOUT blasting TailStem/Tail upward or backward at idle (Round 4 anti-gravity fix).
         self.tail_back = [
-            self.capsule('NeckHair', 'Neck', nk + [0.0, -0.015, 0.028], nk + [0.0, 0.050, 0.022], 0.050),
-            self.capsule('BackShoulders', 'Spine2', s2 + [-0.100, 0.145, 0.062], s2 + [0.100, 0.145, 0.062], 0.066),
-            self.capsule('BackBarrel', 'Spine2', s2 + [0.0, -0.32, -0.155], s2 + [0.0, 0.24, -0.155], 0.285),
-            self.plane('BackDrape', 'Spine2', [0.0, 1.423, 0.122], [0.0, 0.08, 1.0]),
+            self.capsule('NeckHair', 'Neck', nk + [0.0, -0.015, 0.036], nk + [0.0, 0.055, 0.036], 0.058),
+            self.capsule('BackShoulders', 'Spine2', s2 + [-0.100, 0.145, 0.058], s2 + [0.100, 0.145, 0.058], 0.064),
+            self.capsule('BackBarrel', 'Spine2', s2 + [0.0, -0.34, -0.170], np.array([0.0, 1.38, s2[2] - 0.170]), 0.295),
+            self.plane('BackDrape', 'Spine2', [0.0, 1.423, 0.114], [0.0, 0.02, 1.0]),
         ]
-        self.back_hem = [
-            self.plane('BackHem', 'Spine1', [0.0, 1.125, 0.125], [0.0, 0.12, 1.0]),
-        ]
-        # Front collar + left gingham-cup guard keep the left side-lock cleanly over the chest.
+        # Front collar + left gingham-cup guard sized so Side_L_Lock rests naturally without upward lift.
         self.front_guard = [
             self.plane('FrontDrape', 'Spine2', s2 + [0.0, 0.145, 0.036], [0.0, 0.25, -1.0]),
-            self.capsule('LChest', 'Spine2', [0.042, 1.310, -0.046], [0.068, 1.348, -0.046], 0.060),
+            self.capsule('LChest', 'Spine2', [0.042, 1.304, -0.042], [0.068, 1.340, -0.042], 0.056),
         ]
         self.legs = []
         self.arms = []
@@ -195,9 +191,16 @@ class PeachPhysics:
             th = self.world[f'{side}_Thigh'][:3, 3]
             ca = self.world[f'{side}_Calf'][:3, 3]
             ft = self.world[f'{side}_Foot'][:3, 3]
-            self.legs.append(self.capsule(f'{side}Leg0', f'{side}_Thigh', th + 0.05 * (ca - th), th + 0.30 * (ca - th), 0.064))
-            self.legs.append(self.capsule(f'{side}Leg1', f'{side}_Thigh', th + 0.30 * (ca - th), th + 0.58 * (ca - th), 0.056))
-            self.legs.append(self.capsule(f'{side}Leg2', f'{side}_Thigh', th + 0.58 * (ca - th), th + 0.88 * (ca - th), 0.049))
+            # Sized to real Peach thigh mesh P95 + subtle rear glute shift (restLimits == 0 at radius=0.017).
+            self.legs.append(self.capsule(f'{side}Leg0', f'{side}_Thigh',
+                                          th + 0.05 * (ca - th) + [0.0, 0.0, 0.0060],
+                                          th + 0.30 * (ca - th) + [0.0, 0.0, 0.0060], 0.082))
+            self.legs.append(self.capsule(f'{side}Leg1', f'{side}_Thigh',
+                                          th + 0.30 * (ca - th) + [0.0, 0.0, 0.0036],
+                                          th + 0.58 * (ca - th) + [0.0, 0.0, 0.0036], 0.081))
+            self.legs.append(self.capsule(f'{side}Leg2', f'{side}_Thigh',
+                                          th + 0.58 * (ca - th),
+                                          th + 0.88 * (ca - th), 0.063))
             self.legs.append(self.capsule(f'{side}Calf', f'{side}_Calf', ca + 0.04 * (ft - ca), ca + 0.85 * (ft - ca), 0.039))
 
             ua = self.world[f'{side}_UpperArm'][:3, 3]
@@ -207,15 +210,12 @@ class PeachPhysics:
             self.arms.append(self.capsule(f'{side}UpperArm', f'{side}_UpperArm', ua + 0.06 * (fa - ua), ua + 0.88 * (fa - ua), 0.029))
             self.arms.append(self.capsule(f'{side}Forearm', f'{side}_Forearm', fa + 0.06 * (ha - fa), fa + 0.88 * (ha - fa), 0.025))
             self.arms.append(self.capsule(f'{side}Palm', f'{side}_Hand', ha, f2, 0.026))
-            # Generous Chisa-style arm shields for twintails; right side adds allowance for R_Cloth_Sleeve.
-            pad_ua = 0.008 if side == 'R' else 0.0
-            pad_fa = 0.004 if side == 'R' else 0.0
+            # Smooth upper-arm shield (t=0.12..0.94, shifted forward -10 mm) avoids shoulder-top
+            # upward blasting at idle and keeps elbow whip-turns smooth.
+            pad_ua = 0.006 if side == 'R' else 0.0
             self.arms_hair.append(self.capsule(f'{side}UpperArmHair', f'{side}_UpperArm',
-                                               ua + 0.04 * (fa - ua) + [0.0, 0.0, 0.006],
-                                               ua + 0.96 * (fa - ua) + [0.0, 0.0, 0.006], 0.076 + pad_ua))
-            self.arms_hair.append(self.capsule(f'{side}ForearmHair', f'{side}_Forearm',
-                                               fa + 0.02 * (ha - fa), fa + 0.94 * (ha - fa), 0.062 + pad_fa))
-            self.arms_hair.append(self.capsule(f'{side}PalmHair', f'{side}_Hand', ha, f2, 0.044))
+                                               ua + 0.12 * (fa - ua) + [0.0, 0.0, -0.010],
+                                               ua + 0.94 * (fa - ua) + [0.0, 0.0, -0.010], 0.068 + pad_ua))
 
         # Section colliders for continuous skirt cloth (derived directly from Dress ring).
         self.skirt_sections = []
@@ -262,7 +262,7 @@ class PeachPhysics:
                 boneRatio=float(t), transformRatio=float(t), wind=float(w_cur),
             ))
 
-        iters = 6 if category == 'Tail' else 5 if category in ('TailStem', 'Side') else 3
+        iters = 4 if category in ('Tail', 'TailStem') else 5 if category == 'Side' else 3
         chain = dict(
             name=prefix, version=1, integrationType=1, immobileType=1,
             collisionIterations=iters, isAnimated=False, limitType=1,
@@ -272,10 +272,11 @@ class PeachPhysics:
             # Learned from Lily AGENTS.md #3: when overCloth is enabled, keep
             # fixedStepContact=False and omit verticalInertia.
             chain['overCloth'] = dict(
-                cloth='peach-skirt', margin=0.012, depth=0.135, reach=0.235,
-                maxPush=0.015, midSample=True, edgeMargin=0.006,
-                pushVel=0.015, displayMaxPush=0.010,
+                cloth='peach-skirt', margin=0.008, depth=0.22, reach=0.40,
+                maxPush=0.028, borderPad=0.001, midSample=True, edgeMargin=0.006,
+                pushVel=0.01, displayMaxPush=0.022,
             )
+            chain['outwardSoft'] = 0.4
             chain['fixedStepContact'] = False
             chain['contactVelScale'] = 0.22
             chain['immobileVertical'] = IMMOBILE_VERTICAL[category]
@@ -287,16 +288,24 @@ class PeachPhysics:
 
         if category == 'Tail':
             chain['runResponse'] = dict(
-                startSpeed=1.05, fullSpeed=4.55, horizontalFollow=0.72,
-                spring=0.45, lateralAngleScale=0.94, windScale=0.62,
+                startSpeed=0.95, fullSpeed=4.00, horizontalFollow=0.20,
+                spring=0.45, lateralAngleScale=1.0, windScale=2.00,
             )
             chain['windPhase'] = float(phase)
             chain['windNodePhase'] = -0.115
             chain['idleMotion'] = _idle(phase, amp=(0.86, 0.16, 1.18), lag=0.185, scale=(0.14, 1.0))
+        elif category == 'TailStem':
+            chain['runResponse'] = dict(
+                startSpeed=1.00, fullSpeed=4.20, horizontalFollow=0.38,
+                spring=0.46, lateralAngleScale=1.0, windScale=1.50,
+            )
+            chain['windPhase'] = float(phase)
+            chain['windNodePhase'] = -0.105
+            chain['idleMotion'] = _idle(phase, amp=(0.56, 0.12, 0.78), lag=0.15, scale=(0.16, 1.0))
         elif category == 'Side':
             chain['runResponse'] = dict(
-                startSpeed=1.10, fullSpeed=4.60, horizontalFollow=0.66,
-                spring=0.45, lateralAngleScale=1.0, windScale=0.58,
+                startSpeed=1.05, fullSpeed=4.30, horizontalFollow=0.38,
+                spring=0.46, lateralAngleScale=1.0, windScale=1.35,
             )
             chain['windPhase'] = float(phase)
             chain['windNodePhase'] = -0.10
@@ -320,12 +329,16 @@ class PeachPhysics:
 
         if rest_drape_weights is not None:
             assert len(rest_drape_weights) == len(nodes)
-            chain['restDrape'] = dict(
+            drape = dict(
                 bone='Spine2',
                 weights=[float(w) for w in rest_drape_weights],
                 gravityAlignment=float(gravity_align),
                 bindRotationOffsets=[[0.0, 0.0, 0.0, 1.0] for _ in nodes],
             )
+            if category in ('Tail', 'TailStem'):
+                drape['localChildren'] = 1.0
+                drape['alignMax'] = 30.0
+            chain['restDrape'] = drape
         self.chains.append(chain)
         return prefix, names
 
@@ -362,35 +375,35 @@ class PeachPhysics:
             self._add_chain('Ribbon', f'HB_{k + 1}', ids, 'Head', self.head + self.torso[:2], alpha=0.92, phase=2.0 + 0.7 * k)
 
         # 4. Iconic twin-tails (upper stem 01..06 holding hair-tie metal + 3 silky 10-bone strands A/B/C).
-        # Spine2-anchored restDrape (matching Chisa-7807 / Daniya-7840) + generous back/arm shields
-        # prevent head-turn torque and swinging arms from pulling wide twintail wisps into torso/arms.
-        stem_cols = self.tail_back + ['UpperBack', 'LUpperArmHair', 'RUpperArmHair']
-        tail_cols = self.tail_back + self.back_hem + ['UpperBack', 'Ribs', 'Waist', 'Hip'] + self.arms_hair
+        # TailStem excludes UpperArmHair so hair-ties rest naturally against nape/shoulders without lift;
+        # each Tail side only checks its own arm shield plus torso BackBarrel/BackDrape.
+        stem_cols = ['NeckHair', 'BackShoulders', 'BackBarrel']
         for s_i, (side, jp_s) in enumerate((('R', '右'), ('L', '左'))):
             stem_ids = [self.bm[f'{jp_s}Tail_{k:02d}'] for k in range(1, 7)]
             w_stem = np.linspace(0.35, 0.92, len(stem_ids)).tolist()
             _, stem_names = self._add_chain('TailStem', f'{side}_Stem', stem_ids, 'Head',
                                             stem_cols, alpha=0.96,
-                                            rest_drape_weights=w_stem, gravity_align=0.65,
+                                            rest_drape_weights=w_stem, gravity_align=0.85,
                                             phase=0.8 + s_i * math.pi)
+            tail_cols = ['Scalp', 'NeckHair', 'BackShoulders', 'BackBarrel', 'BackDrape', f'{side}UpperArmHair']
             strand_prefixes = []
             for l_i, letter in enumerate(('A', 'B', 'C')):
                 ids = [self.bm[f'{jp_s}Tail_{letter}_{k:02d}'] for k in range(1, 11)]
                 w_tail = [1.0] * len(ids)
                 pref, _ = self._add_chain('Tail', f'{side}_{letter}', ids, stem_names[-1],
                                           tail_cols, alpha=0.97, rest_drape_weights=w_tail,
-                                          gravity_align=0.70, over_cloth=True,
+                                          gravity_align=0.85, over_cloth=True,
                                           phase=0.8 + s_i * math.pi + 0.35 * l_i)
                 strand_prefixes.append(pref)
-            # Match SponsorPose slackLinks format verified from Lily-7900.json.
+            # Relaxed slackLinks keep wisps silky and cohesive without turning tails into a rigid plank.
             self.slack_links.append(dict(
                 chains=strand_prefixes,
                 startNode=0,
-                minRatio=0.88,
-                maxRatio=1.06,
-                strength=0.72,
-                iterations=3,
-                velBlend=0.32,
+                minRatio=0.78,
+                maxRatio=1.22,
+                strength=0.45,
+                iterations=2,
+                velBlend=0.24,
                 relativeVel=True,
             ))
 
