@@ -1,0 +1,115 @@
+{
+  "method": "Offline constrained particles, 60 Hz. No game or runtime plugin executed.",
+  "stimulus": {
+    "translation_m": 0.55,
+    "turn_degrees": 130,
+    "fps": 60,
+    "acceleration_frames": [
+      60,
+      89
+    ],
+    "turn_frames": [
+      98,
+      134
+    ],
+    "rest_reference_frame": 59,
+    "last_frame": 252
+  },
+  "limits": "Rigid carrier, static capsules and sphere tips, circular cone limits, no wind or cloth self-contact.",
+  "chains": 58,
+  "links": 219,
+  "colliders": 114,
+  "max_length_error_mm": 1.249000902703301e-13,
+  "max_residual_collision_mm": 0.05266735282184916,
+  "last_10_frames_drift_mm": 0.00033997428188237014,
+  "final_speed_mm_s": 2.437543587577803e-07,
+  "residuals": [
+    {
+      "bone": "Lily_Fringe_460_00",
+      "collider": "TempleR",
+      "mm": 0.052667,
+      "frame": 81
+    },
+    {
+      "bone": "Lily_Fringe_494_00",
+      "collider": "Brow",
+      "mm": 0.047056,
+      "frame": 84
+    },
+    {
+      "bone": "Lily_Fringe_468_00",
+      "collider": "SideTuft",
+      "mm": 0.037942,
+      "frame": 84
+    },
+    {
+      "bone": "Lily_Fringe_460_00",
+      "collider": "RCheek",
+      "mm": 0.027142,
+      "frame": 83
+    }
+  ],
+  "drift_over_001mm": {},
+  "samples": {
+    "slide": {
+      "frame": 88,
+      "yaw_deg": 0.0,
+      "displacement_mm": 33.396576898772395,
+      "by_group_mm": {
+        "Braid": 18.849,
+        "Buckle": 9.039,
+        "Charm": 23.86,
+        "Corset": 1.386,
+        "Flowers": 16.14,
+        "Fringe": 20.252,
+        "Hair": 24.913,
+        "Ribbon": 20.353,
+        "Sash": 26.651,
+        "Sleeve": 33.397,
+        "Train": 28.066
+      },
+      "max_edge_growth_mm": 13.475804040370846
+    },
+    "turn": {
+      "frame": 131,
+      "yaw_deg": 129.33858989197543,
+      "displacement_mm": 61.355030898815095,
+      "by_group_mm": {
+        "Braid": 2.827,
+        "Buckle": 3.211,
+        "Charm": 13.24,
+        "Corset": 0.408,
+        "Flowers": 14.763,
+        "Fringe": 8.615,
+        "Hair": 19.244,
+        "Ribbon": 16.597,
+        "Sash": 16.498,
+        "Sleeve": 61.355,
+        "Train": 27.624
+      },
+      "max_edge_growth_mm": 12.942348591542224
+    },
+    "recovery": {
+      "frame": 252,
+      "yaw_deg": 130.0,
+      "displacement_mm": 0.00033990812529401267,
+      "by_group_mm": {
+        "Braid": 0.0,
+        "Buckle": 0.0,
+        "Charm": 0.0,
+        "Corset": 0.0,
+        "Flowers": 0.0,
+        "Fringe": 0.0,
+        "Hair": 0.0,
+        "Ribbon": 0.0,
+        "Sash": 0.0,
+        "Sleeve": 0.0,
+        "Train": 0.0
+      },
+      "max_edge_growth_mm": 3.2489420648078653
+    }
+  },
+  "decoded_model": 7900,
+  "driven_vertices": 102737,
+  "profile_sha256": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805"
+}

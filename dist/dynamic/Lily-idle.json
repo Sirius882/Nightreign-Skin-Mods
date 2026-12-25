@@ -1,0 +1,437 @@
+{
+  "method": "Median motion of stable image features relative to an anchor. P05-P95 box diagonal and P99 step in px. Forward and backward Lucas-Kanade from frame 0.",
+  "limits": "Foreground occlusion, changing illumination, perspective and parallax remain. This is not a 3D distance or a direct bone reading.",
+  "observations": [
+    {
+      "name": "r12-newback.mp4",
+      "excluded_low_support": [],
+      "sha256": "f8b55b699986bdd22941138582f43b8c10a4f3bf1c1e634f79abcd6b17123088",
+      "frames": 420,
+      "elapsed_ms": 6983.3,
+      "size": [
+        1920,
+        1080
+      ],
+      "points": {
+        "left": 14,
+        "right": 25,
+        "head": 32,
+        "upper": 23,
+        "hem": 19,
+        "wall": 32
+      },
+      "boxes": {
+        "left": [
+          785,
+          851,
+          832,
+          913
+        ],
+        "right": [
+          891,
+          872,
+          951,
+          921
+        ],
+        "head": [
+          918,
+          505,
+          975,
+          555
+        ],
+        "upper": [
+          903,
+          556,
+          961,
+          591
+        ],
+        "hem": [
+          995,
+          782,
+          1055,
+          817
+        ],
+        "wall": [
+          689,
+          600,
+          802,
+          667
+        ]
+      },
+      "regions": {
+        "left": {
+          "p05_p95_span": 9.935,
+          "p99_step": 0.777,
+          "frames": 420
+        },
+        "right": {
+          "p05_p95_span": 7.171,
+          "p99_step": 0.536,
+          "frames": 420
+        },
+        "head": {
+          "p05_p95_span": 6.096,
+          "p99_step": 0.26,
+          "frames": 420
+        },
+        "upper": {
+          "p05_p95_span": 5.55,
+          "p99_step": 0.288,
+          "frames": 420
+        },
+        "hem": {
+          "p05_p95_span": 2.741,
+          "p99_step": 0.547,
+          "frames": 420
+        },
+        "wall": {
+          "p05_p95_span": 0.026,
+          "p99_step": 0.016,
+          "frames": 420
+        }
+      },
+      "relative": {
+        "left minus head": {
+          "p05_p95_span": 15.272,
+          "p99_step": 0.873,
+          "frames": 420
+        },
+        "right minus head": {
+          "p05_p95_span": 12.294,
+          "p99_step": 0.693,
+          "frames": 420
+        },
+        "left minus right": {
+          "p05_p95_span": 8.643,
+          "p99_step": 0.997,
+          "frames": 420
+        },
+        "upper minus head": {
+          "p05_p95_span": 0.967,
+          "p99_step": 0.22,
+          "frames": 420
+        },
+        "hem minus head": {
+          "p05_p95_span": 5.236,
+          "p99_step": 0.55,
+          "frames": 420
+        }
+      }
+    },
+    {
+      "name": "r12-newfront.mp4",
+      "excluded_low_support": [
+        "sash"
+      ],
+      "sha256": "445f7f80ddc737cb5fcb9701d954cce6a25e26a51abcb20b54aa73e74515b227",
+      "frames": 420,
+      "elapsed_ms": 6983.3,
+      "size": [
+        1920,
+        1080
+      ],
+      "points": {
+        "head": 32,
+        "collar": 24,
+        "braid": 26,
+        "sleeveR": 13,
+        "sleeveL": 15,
+        "armR": 13,
+        "armL": 16,
+        "skirt": 24,
+        "sash": 0,
+        "hair": 29,
+        "wall": 32
+      },
+      "boxes": {
+        "head": [
+          930,
+          505,
+          1002,
+          544
+        ],
+        "collar": [
+          923,
+          600,
+          956,
+          633
+        ],
+        "braid": [
+          960,
+          625,
+          989,
+          677
+        ],
+        "sleeveR": [
+          853,
+          743,
+          883,
+          777
+        ],
+        "sleeveL": [
+          1042,
+          779,
+          1080,
+          808
+        ],
+        "armR": [
+          906,
+          647,
+          926,
+          683
+        ],
+        "armL": [
+          1017,
+          645,
+          1040,
+          684
+        ],
+        "skirt": [
+          986,
+          746,
+          1023,
+          791
+        ],
+        "sash": [
+          924,
+          728,
+          950,
+          783
+        ],
+        "hair": [
+          924,
+          541,
+          948,
+          586
+        ],
+        "wall": [
+          679,
+          635,
+          810,
+          743
+        ]
+      },
+      "regions": {
+        "head": {
+          "p05_p95_span": 3.805,
+          "p99_step": 0.187,
+          "frames": 420
+        },
+        "collar": {
+          "p05_p95_span": 3.942,
+          "p99_step": 0.201,
+          "frames": 420
+        },
+        "braid": {
+          "p05_p95_span": 5.935,
+          "p99_step": 0.395,
+          "frames": 420
+        },
+        "sleeveR": {
+          "p05_p95_span": 1.51,
+          "p99_step": 0.317,
+          "frames": 420
+        },
+        "sleeveL": {
+          "p05_p95_span": 5.188,
+          "p99_step": 1.613,
+          "frames": 420
+        },
+        "armR": {
+          "p05_p95_span": 3.901,
+          "p99_step": 0.202,
+          "frames": 420
+        },
+        "armL": {
+          "p05_p95_span": 2.617,
+          "p99_step": 0.145,
+          "frames": 420
+        },
+        "skirt": {
+          "p05_p95_span": 2.433,
+          "p99_step": 0.257,
+          "frames": 420
+        },
+        "hair": {
+          "p05_p95_span": 4.078,
+          "p99_step": 0.246,
+          "frames": 420
+        },
+        "wall": {
+          "p05_p95_span": 0.034,
+          "p99_step": 0.015,
+          "frames": 420
+        }
+      },
+      "relative": {
+        "sleeveR minus armR": {
+          "p05_p95_span": 3.068,
+          "p99_step": 0.339,
+          "frames": 420
+        },
+        "sleeveL minus armL": {
+          "p05_p95_span": 4.413,
+          "p99_step": 1.476,
+          "frames": 420
+        },
+        "braid minus collar": {
+          "p05_p95_span": 4.197,
+          "p99_step": 0.346,
+          "frames": 420
+        },
+        "skirt minus collar": {
+          "p05_p95_span": 3.963,
+          "p99_step": 0.284,
+          "frames": 420
+        },
+        "hair minus head": {
+          "p05_p95_span": 1.975,
+          "p99_step": 0.172,
+          "frames": 420
+        }
+      }
+    },
+    {
+      "name": "r12-newside.mp4",
+      "excluded_low_support": [],
+      "sha256": "e9ed751193087d8edee3e032ee6d0824d3fc9328e6f95db651f8ceeb3ec4fdd2",
+      "frames": 420,
+      "elapsed_ms": 6983.3,
+      "size": [
+        1920,
+        1080
+      ],
+      "points": {
+        "head": 28,
+        "collar": 19,
+        "braid": 19,
+        "tip": 12,
+        "skirt": 12,
+        "left": 5,
+        "right": 9,
+        "wall": 32
+      },
+      "boxes": {
+        "head": [
+          933,
+          509,
+          968,
+          548
+        ],
+        "collar": [
+          948,
+          613,
+          978,
+          644
+        ],
+        "braid": [
+          899,
+          611,
+          929,
+          668
+        ],
+        "tip": [
+          886,
+          660,
+          917,
+          702
+        ],
+        "skirt": [
+          911,
+          788,
+          953,
+          837
+        ],
+        "left": [
+          987,
+          876,
+          1038,
+          923
+        ],
+        "right": [
+          1064,
+          851,
+          1102,
+          905
+        ],
+        "wall": [
+          702,
+          594,
+          842,
+          648
+        ]
+      },
+      "regions": {
+        "head": {
+          "p05_p95_span": 4.792,
+          "p99_step": 0.246,
+          "frames": 420
+        },
+        "collar": {
+          "p05_p95_span": 2.796,
+          "p99_step": 0.195,
+          "frames": 420
+        },
+        "braid": {
+          "p05_p95_span": 4.797,
+          "p99_step": 0.333,
+          "frames": 420
+        },
+        "tip": {
+          "p05_p95_span": 6.101,
+          "p99_step": 0.649,
+          "frames": 420
+        },
+        "skirt": {
+          "p05_p95_span": 11.251,
+          "p99_step": 0.95,
+          "frames": 420
+        },
+        "left": {
+          "p05_p95_span": 14.827,
+          "p99_step": 0.991,
+          "frames": 420
+        },
+        "right": {
+          "p05_p95_span": 15.441,
+          "p99_step": 0.9,
+          "frames": 420
+        },
+        "wall": {
+          "p05_p95_span": 0.027,
+          "p99_step": 0.022,
+          "frames": 420
+        }
+      },
+      "relative": {
+        "braid minus collar": {
+          "p05_p95_span": 2.694,
+          "p99_step": 0.26,
+          "frames": 420
+        },
+        "tip minus collar": {
+          "p05_p95_span": 5.008,
+          "p99_step": 0.624,
+          "frames": 420
+        },
+        "skirt minus collar": {
+          "p05_p95_span": 12.796,
+          "p99_step": 1.01,
+          "frames": 420
+        },
+        "left minus right": {
+          "p05_p95_span": 8.593,
+          "p99_step": 1.094,
+          "frames": 420
+        },
+        "left minus head": {
+          "p05_p95_span": 18.67,
+          "p99_step": 1.176,
+          "frames": 420
+        }
+      }
+    }
+  ],
+  "process": 45356,
+  "profile_sha256": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805"
+}

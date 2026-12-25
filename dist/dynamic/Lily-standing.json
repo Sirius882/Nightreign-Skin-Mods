@@ -1,0 +1,435 @@
+{
+  "model": 7900,
+  "process": 45356,
+  "bodySkin": 1720601,
+  "inputFrame": 23,
+  "bodyJoints": 150,
+  "nativeCorrectives": {
+    "2": {
+      "L_UpArmTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 10.130415841075047,
+        "inverseBindErrorMm": 0.0003173473141488703
+      },
+      "L_UpArmTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 5.1861059725418714,
+        "inverseBindErrorMm": 0.0005789617618474675
+      },
+      "L_ForeArmTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 1.3693643341254929,
+        "inverseBindErrorMm": 0.00017383008381663094
+      },
+      "L_ForeArmTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 0.6847084499257527,
+        "inverseBindErrorMm": 0.0005739340579532213
+      },
+      "L_ThighTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 12.118078057577733,
+        "inverseBindErrorMm": 0.0005266828870920136
+      },
+      "L_ThighTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 6.035202023530877,
+        "inverseBindErrorMm": 0.00010026784315388129
+      },
+      "L_CalfTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 3.3854995950132207,
+        "inverseBindErrorMm": 0.000163420930151344
+      },
+      "L_CalfTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 1.7300677050494888,
+        "inverseBindErrorMm": 0.00012652760904954537
+      },
+      "R_UpArmTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 10.306011958387797,
+        "inverseBindErrorMm": 0.00029835792692752884
+      },
+      "R_UpArmTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 4.770936475544602,
+        "inverseBindErrorMm": 0.00022943419027790832
+      },
+      "R_ForeArmTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 10.060790354412221,
+        "inverseBindErrorMm": 0.00023075746775037272
+      },
+      "R_ForeArmTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 5.030422841539685,
+        "inverseBindErrorMm": 0.0005047243833945704
+      },
+      "R_ThighTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 8.818511773215253,
+        "inverseBindErrorMm": 0.00023305999329107976
+      },
+      "R_ThighTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 4.385566264360082,
+        "inverseBindErrorMm": 0.000518717361456342
+      },
+      "R_CalfTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 6.577915447589725,
+        "inverseBindErrorMm": 0.0007616555533683311
+      },
+      "R_CalfTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 3.32628197603493,
+        "inverseBindErrorMm": 0.0009817968757420518
+      }
+    },
+    "5": {
+      "L_UpArmTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 10.130417067379888,
+        "inverseBindErrorMm": 0.0003554295992184905
+      },
+      "L_UpArmTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 5.186104049150486,
+        "inverseBindErrorMm": 0.0005779207269197692
+      },
+      "L_ForeArmTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 1.3693604865513367,
+        "inverseBindErrorMm": 0.000224011745518665
+      },
+      "L_ForeArmTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 0.6847042653710054,
+        "inverseBindErrorMm": 0.00047527411383960677
+      },
+      "L_ThighTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 12.118078171257592,
+        "inverseBindErrorMm": 0.0004380199451870315
+      },
+      "L_ThighTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 6.0352013754183895,
+        "inverseBindErrorMm": 1.7001124214959935e-05
+      },
+      "L_CalfTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 3.3855000909203716,
+        "inverseBindErrorMm": 0.00016539027317322638
+      },
+      "L_CalfTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 1.7300681032954783,
+        "inverseBindErrorMm": 0.00097266454144598
+      },
+      "R_UpArmTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 10.30601228279891,
+        "inverseBindErrorMm": 7.75451573694368e-05
+      },
+      "R_UpArmTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 4.770936771182214,
+        "inverseBindErrorMm": 0.0009663565887259835
+      },
+      "R_ForeArmTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 10.060788820353329,
+        "inverseBindErrorMm": 0.00017102055915937798
+      },
+      "R_ForeArmTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 5.030421967032007,
+        "inverseBindErrorMm": 0.000434148463762732
+      },
+      "R_ThighTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 8.818512189204494,
+        "inverseBindErrorMm": 0.0011543094971549685
+      },
+      "R_ThighTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 4.385566425539236,
+        "inverseBindErrorMm": 0.0005712737802827374
+      },
+      "R_CalfTwist": {
+        "owned": true,
+        "rotationFromParentDeg": 6.577915728138997,
+        "inverseBindErrorMm": 0.0007631770794241585
+      },
+      "R_CalfTwist1": {
+        "owned": true,
+        "rotationFromParentDeg": 3.326275978993437,
+        "inverseBindErrorMm": 0.0002349097091416051
+      }
+    }
+  },
+  "parts": {
+    "am": {
+      "mesh": "am_m_7900",
+      "order": 2,
+      "vertices": 10711,
+      "triangles": 15972,
+      "weighted_bones": 153
+    },
+    "bd": {
+      "mesh": "bd_m_7900",
+      "order": 0,
+      "vertices": 126620,
+      "triangles": 196716,
+      "weighted_bones": 110
+    },
+    "hd": {
+      "mesh": "hd_m_7900",
+      "order": 1,
+      "vertices": 38021,
+      "triangles": 47125,
+      "weighted_bones": 197
+    },
+    "lg": {
+      "mesh": "lg_m_7900",
+      "order": 3,
+      "vertices": 34038,
+      "triangles": 49114,
+      "weighted_bones": 78
+    }
+  },
+  "checkedBodyJoints": 68,
+  "maxInverseBindErrorMm": 0.001512282358768696,
+  "poseSHA256": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805",
+  "limits": "Body matrices captured in game. Secondary joints and light simulated offline. Excludes skirt cloth, weapons, and game shaders.",
+  "motion": {
+    "method": "Offline constrained particles, 60 Hz. No game or runtime plugin executed.",
+    "stimulus": {
+      "translation_m": 0.55,
+      "turn_degrees": 130,
+      "fps": 60,
+      "acceleration_frames": [
+        60,
+        89
+      ],
+      "turn_frames": [
+        98,
+        134
+      ],
+      "rest_reference_frame": 59,
+      "last_frame": 252
+    },
+    "limits": "Rigid carrier, static capsules and sphere tips, circular cone limits, no wind or cloth self-contact.",
+    "chains": 58,
+    "links": 219,
+    "colliders": 114,
+    "max_length_error_mm": 1.249000902703301e-13,
+    "max_residual_collision_mm": 21.64248300413012,
+    "last_10_frames_drift_mm": 0.3373009613699349,
+    "final_speed_mm_s": 2.3294320607423376e-07,
+    "residuals": [
+      {
+        "bone": "Lily_Sleeve_659_1_01",
+        "collider": "RPalm",
+        "mm": 21.642483,
+        "frame": 113
+      },
+      {
+        "bone": "Lily_Sleeve_547_1_01",
+        "collider": "LPalm",
+        "mm": 18.622835,
+        "frame": 132
+      },
+      {
+        "bone": "Lily_Sleeve_547_0_01",
+        "collider": "LPalm",
+        "mm": 13.206314,
+        "frame": 108
+      },
+      {
+        "bone": "Lily_Sash_399_04",
+        "collider": "TieFront",
+        "mm": 12.816545,
+        "frame": 69
+      },
+      {
+        "bone": "Lily_Sash_399_04",
+        "collider": "FrontFlare",
+        "mm": 11.991507,
+        "frame": 113
+      },
+      {
+        "bone": "Lily_Sleeve_659_0_01",
+        "collider": "RPalm",
+        "mm": 10.972473,
+        "frame": 130
+      },
+      {
+        "bone": "Lily_Sash_399_03",
+        "collider": "TieFront",
+        "mm": 10.002059,
+        "frame": 69
+      },
+      {
+        "bone": "Lily_Sash_394_04",
+        "collider": "TieFront",
+        "mm": 7.080373,
+        "frame": 86
+      },
+      {
+        "bone": "Lily_Sash_394_04",
+        "collider": "FrontFlare",
+        "mm": 6.486678,
+        "frame": 86
+      },
+      {
+        "bone": "Lily_Sash_394_03",
+        "collider": "TieFront",
+        "mm": 5.81622,
+        "frame": 86
+      },
+      {
+        "bone": "Lily_Sash_399_02",
+        "collider": "TieFront",
+        "mm": 5.745108,
+        "frame": 69
+      },
+      {
+        "bone": "Lily_Sleeve_659_1_02",
+        "collider": "RPalm",
+        "mm": 5.671886,
+        "frame": 113
+      },
+      {
+        "bone": "Lily_Sash_394_02",
+        "collider": "TieFront",
+        "mm": 3.547152,
+        "frame": 86
+      },
+      {
+        "bone": "Lily_Sash_399_03",
+        "collider": "FrontFlare",
+        "mm": 1.909313,
+        "frame": 113
+      },
+      {
+        "bone": "Lily_Sleeve_659_0_02",
+        "collider": "RPalm",
+        "mm": 0.629556,
+        "frame": 130
+      },
+      {
+        "bone": "Lily_Sleeve_547_0_02",
+        "collider": "LPalm",
+        "mm": 0.592389,
+        "frame": 81
+      },
+      {
+        "bone": "Lily_Fringe_460_00",
+        "collider": "TempleR",
+        "mm": 0.053603,
+        "frame": 65
+      },
+      {
+        "bone": "Lily_Fringe_494_00",
+        "collider": "Brow",
+        "mm": 0.047021,
+        "frame": 84
+      },
+      {
+        "bone": "Lily_Fringe_460_00",
+        "collider": "RCheek",
+        "mm": 0.044382,
+        "frame": 104
+      },
+      {
+        "bone": "Lily_Fringe_468_00",
+        "collider": "SideTuft",
+        "mm": 0.037996,
+        "frame": 67
+      },
+      {
+        "bone": "Lily_Braid_496_00",
+        "collider": "ShoulderRamp",
+        "mm": 0.031671,
+        "frame": 67
+      },
+      {
+        "bone": "Lily_Braid_496_02",
+        "collider": "LeftClavicle",
+        "mm": 0.018044,
+        "frame": 65
+      },
+      {
+        "bone": "Lily_Sleeve_547_1_02",
+        "collider": "LPalm",
+        "mm": 0.014,
+        "frame": 130
+      }
+    ],
+    "drift_over_001mm": {
+      "Lily_Fringe_460_00": 0.3373009613699349,
+      "Lily_Fringe_460_01": 0.05177524865734931,
+      "Lily_Fringe_460_02": 0.04995542408387868
+    },
+    "samples": {
+      "slide": {
+        "frame": 88,
+        "yaw_deg": 0.0,
+        "displacement_mm": 35.4885528112301,
+        "by_group_mm": {
+          "Braid": 18.496,
+          "Buckle": 9.006,
+          "Charm": 23.806,
+          "Corset": 1.391,
+          "Flowers": 16.119,
+          "Fringe": 19.959,
+          "Hair": 24.593,
+          "Ribbon": 19.735,
+          "Sash": 15.217,
+          "Sleeve": 35.489,
+          "Train": 28.226
+        }
+      },
+      "turn": {
+        "frame": 114,
+        "yaw_deg": 51.56937458720723,
+        "displacement_mm": 58.57142071334442,
+        "by_group_mm": {
+          "Braid": 11.143,
+          "Buckle": 3.911,
+          "Charm": 11.08,
+          "Corset": 0.574,
+          "Flowers": 14.89,
+          "Fringe": 8.222,
+          "Hair": 18.338,
+          "Ribbon": 16.54,
+          "Sash": 5.436,
+          "Sleeve": 58.571,
+          "Train": 31.19
+        }
+      },
+      "recovery": {
+        "frame": 252,
+        "yaw_deg": 130.0,
+        "displacement_mm": 0.3373009613699349,
+        "by_group_mm": {
+          "Braid": 0.0,
+          "Buckle": 0.0,
+          "Charm": 0.0,
+          "Corset": 0.0,
+          "Flowers": 0.0,
+          "Fringe": 0.337,
+          "Hair": 0.0,
+          "Ribbon": 0.0,
+          "Sash": 0.0,
+          "Sleeve": 0.0,
+          "Train": 0.0
+        }
+      }
+    }
+  },
+  "profile_sha256": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805"
+}

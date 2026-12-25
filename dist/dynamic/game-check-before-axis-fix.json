@@ -1,0 +1,170 @@
+{
+  "model": 7901,
+  "startup": {
+    "state": 1,
+    "animation_callback": 1,
+    "skin_consumer": 1,
+    "profiles": 28
+  },
+  "asset": {
+    "keys": 14,
+    "clips": 15,
+    "meshes": 2,
+    "vertices": 7851,
+    "deltas": 67087,
+    "skins": 10
+  },
+  "blink_scales": {
+    "基础": 1.0,
+    "笑": 0.0,
+    "大笑": 0.0,
+    "微笑": 0.79,
+    "怒": 0.79,
+    "悲": 0.88,
+    "惊": 1.0,
+    "慌张": 1.0,
+    "害怕": 1.0,
+    "得意": 0.86,
+    "认真": 0.88,
+    "无聊": 0.79,
+    "眨眼": 0.0,
+    "闭眼": 0.0,
+    "张嘴": 1.0
+  },
+  "sessions": [
+    {
+      "skin": 1720002,
+      "bind_frame": 2160,
+      "bones": 556,
+      "parts": {
+        "2": {
+          "verified": true,
+          "bones": 556,
+          "skips": 0,
+          "sample_windows": 1090,
+          "gx_readback": true
+        },
+        "3": {
+          "verified": true,
+          "bones": 556,
+          "skips": 0,
+          "sample_windows": 1090,
+          "gx_readback": true
+        },
+        "4": {
+          "verified": true,
+          "bones": 556,
+          "skips": 0,
+          "sample_windows": 1090,
+          "gx_readback": true
+        },
+        "5": {
+          "verified": true,
+          "bones": 556,
+          "skips": 0,
+          "sample_windows": 1090,
+          "gx_readback": true
+        }
+      },
+      "all_four_verified": true,
+      "pose_snapshot_native_axes": 0,
+      "native_axes_event": false,
+      "last_actor": {
+        "writes": 65241,
+        "restores": 0,
+        "rejects": 0,
+        "body_enabled": 1
+      },
+      "process_counter_deltas": {
+        "SKIN_TOTAL": {
+          "matched": 261044,
+          "applied": 261044,
+          "rejects": 0,
+          "no_snapshot": 0,
+          "math_reject": 0,
+          "native_axes_rejects": 0
+        },
+        "TOTAL": {
+          "faults": 0,
+          "bad_skeleton": 0,
+          "log_dropped": 0
+        },
+        "SECONDARY_COST": {
+          "matrices_written": 105200732,
+          "rejected": 0
+        },
+        "SECONDARY_INPUT": {
+          "consumed": 65261,
+          "drops": 0
+        },
+        "FACIAL_TOTAL": {
+          "blends": 3359,
+          "vertices_written": 31042854,
+          "native_stream_bindings": 652610,
+          "rejects": 0,
+          "ring_stalls": 334
+        }
+      },
+      "physics": {
+        "samples": 1080,
+        "first": {
+          "frame": 2166,
+          "frames": 6,
+          "substeps": 4,
+          "owned": 403,
+          "resets": 1,
+          "contacts": 91,
+          "body_enabled": 1,
+          "active_mask": 1,
+          "input_actual": 1,
+          "motion": 0.222104,
+          "swing_degrees": 85.0,
+          "segment_error": 8.345e-06,
+          "capsule_penetration": 0.0
+        },
+        "last": {
+          "frame": 67427,
+          "frames": 65267,
+          "substeps": 65331,
+          "owned": 403,
+          "resets": 1,
+          "contacts": 1189882,
+          "body_enabled": 1,
+          "active_mask": 1,
+          "input_actual": 1,
+          "motion": 0.281334,
+          "swing_degrees": 112.422,
+          "segment_error": 1.2577e-05,
+          "capsule_penetration": 0.0
+        },
+        "peaks": {
+          "swing_degrees": 112.422,
+          "motion": 0.281334,
+          "segment_error": 1.2577e-05,
+          "capsule_penetration": 0.0
+        },
+        "live_input_samples": 1080,
+        "active_samples": 1080
+      },
+      "warnings": [
+        "initial_swing_at_least_85_degrees"
+      ],
+      "facial": {
+        "owner_asset": {
+          "keys": 14,
+          "clips": 15
+        },
+        "clips_seen": {
+          "微笑": 13,
+          "无聊": 21,
+          "基础": 29,
+          "张嘴": 21
+        },
+        "manual": 0,
+        "automatic": 84,
+        "unrecognized": 0
+      }
+    }
+  ],
+  "scope": "Local Lily binds only. Clip names are verified against the authored list. Process counter deltas can include other actors between periodic samples. Reported peaks may be cumulative. No visual assessment is implied."
+}

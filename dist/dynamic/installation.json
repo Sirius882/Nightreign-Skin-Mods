@@ -1,0 +1,11 @@
+{
+  "backup": "E:\\NRskin\\backups\\physics-baseline",
+  "installed": {
+    "Lily-7900.json": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805",
+    "expressions/lily-morph.bin": "3d597292d662d6df13310e2ca4040881e8f0e318fa8bb39dd2e8cc91ac02fbda",
+    "expressions/faces.tsv": "e70861f558e1b0df05e4bfc8e70da36b85fe0aa7c59adbc9f59cf11bca065e28",
+    "config.toml": "0268c8cedf6f5eb63b0ddb4e7d824477e5d361e898fcd8ca58b0813acae60ed1",
+    "expressions/events.tsv": "4357bbadb18a8993b8b1860c39d0aa6087fa9f0e6f801d4829b2b6a628572a54"
+  },
+  "originalBackup": "E:\\NRskin\\backups\\physics-baseline"
+}

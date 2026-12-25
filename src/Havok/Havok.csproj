@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+  <TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings>
+  <SmithRoot Condition="'$(SmithRoot)'==''">F:\smithboxCLI\.cache\build\bin\Smithbox.Cli\debug-win_win-x64</SmithRoot>
+</PropertyGroup>
+<ItemGroup>
+  <Reference Include="Havok.HKLib"><HintPath>$(SmithRoot)\Havok.HKLib.dll</HintPath></Reference>
+  <Reference Include="Havok.HKLib.Reflection"><HintPath>$(SmithRoot)\Havok.HKLib.Reflection.dll</HintPath></Reference>
+  <Reference Include="Havok.HKLib.Serialization"><HintPath>$(SmithRoot)\Havok.HKLib.Serialization.dll</HintPath></Reference>
+  <None Include="$(SmithRoot)\Res\HavokTypeRegistry20180100.xml" Link="Res\HavokTypeRegistry20180100.xml" CopyToOutputDirectory="PreserveNewest" />
+  <Reference Include="Havok.Shared"><HintPath>$(SmithRoot)\Havok.Shared.dll</HintPath></Reference>
+</ItemGroup>
+</Project>

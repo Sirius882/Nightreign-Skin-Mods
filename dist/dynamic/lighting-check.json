@@ -1,0 +1,185 @@
+{
+  "model": 7900,
+  "affectsGlobalLighting": false,
+  "material": {
+    "material": "C[c4911]_FaceBody_Fever.matxml",
+    "shader": "C[AMSN]_Glow.spx",
+    "revision": 3,
+    "linearFill": {
+      "Face": 1.04,
+      "Eye": 1.28,
+      "Bangs": 1.32,
+      "Hair": 1.32,
+      "Braid": 1.28,
+      "Up": 1.1,
+      "Cloth": 1.04,
+      "Veil": 1.14,
+      "Down": 1.07,
+      "Gold": 0.86,
+      "Liquid": 1.0,
+      "InkFace": 1.03,
+      "InkBangs": 1.03,
+      "InkHair": 1.03,
+      "InkUp": 1.03,
+      "InkBraid": 1.03,
+      "InkCloth": 1.03,
+      "InkDown": 1.03,
+      "InkVeil": 1.03
+    },
+    "linearDiffuse": {
+      "Face": 0.16,
+      "Eye": 0.13,
+      "Bangs": 0.19,
+      "Hair": 0.2,
+      "Braid": 0.22,
+      "Up": 0.24,
+      "Cloth": 0.25,
+      "Veil": 0.23,
+      "Down": 0.18,
+      "Gold": 0.49,
+      "Liquid": 0.33,
+      "InkFace": 0.15,
+      "InkBangs": 0.15,
+      "InkHair": 0.15,
+      "InkUp": 0.15,
+      "InkBraid": 0.15,
+      "InkCloth": 0.15,
+      "InkDown": 0.15,
+      "InkVeil": 0.15
+    },
+    "darkFabricLift": {
+      "Cloth": 1.55,
+      "Veil": 1.35,
+      "Up": 0.65,
+      "Down": 0.45,
+      "Gold": 0.35
+    },
+    "ink": {
+      "InkFace": [
+        114,
+        66,
+        73
+      ],
+      "InkBangs": [
+        72,
+        49,
+        88
+      ],
+      "InkHair": [
+        69,
+        46,
+        85
+      ],
+      "InkUp": [
+        66,
+        46,
+        60
+      ],
+      "InkBraid": [
+        74,
+        51,
+        81
+      ],
+      "InkCloth": [
+        29,
+        21,
+        36
+      ],
+      "InkDown": [
+        90,
+        54,
+        65
+      ],
+      "InkVeil": [
+        38,
+        26,
+        48
+      ]
+    },
+    "samplerGain": [
+      12.0,
+      12.0,
+      12.0
+    ],
+    "unchanged": [
+      "Star"
+    ],
+    "skinTint": [
+      1.1200000047683716,
+      0.925000011920929,
+      0.875
+    ],
+    "hairSamplerGain": [
+      0.9829192161560059,
+      1.2038377523422241,
+      1.305438756942749
+    ],
+    "overrides": {
+      "Bangs": "C[c4670]_Horn_em.matxml",
+      "Hair": "C[c4670]_Horn_em.matxml",
+      "Braid": "C[c4670]_Horn_em.matxml"
+    }
+  },
+  "source": "SDR OBS frame 55, 2560x1440. Coordinates relative to crop [130,150,1280,1240]. Each box is 20x16. Linearized sRGB luma is a relative estimate only.",
+  "daniya": {
+    "points": [
+      [
+        567,
+        800
+      ],
+      [
+        635,
+        802
+      ],
+      [
+        680,
+        800
+      ],
+      [
+        628,
+        850
+      ]
+    ],
+    "relativeY": [
+      0.52827,
+      0.56813,
+      0.54455,
+      0.55491
+    ],
+    "average": 0.548965
+  },
+  "lily": {
+    "points": [
+      [
+        564,
+        802
+      ],
+      [
+        632,
+        805
+      ],
+      [
+        662,
+        801
+      ],
+      [
+        620,
+        851
+      ]
+    ],
+    "relativeY": [
+      0.57569,
+      0.57569,
+      0.57569,
+      0.56286
+    ],
+    "average": 0.5724825
+  },
+  "relativeDifference": 0.042839707449473075,
+  "files": {
+    "am_m_5050.partsbnd.dcx": "43982578d5e8d407cf0535317309e332a3cf5988b2ee1704461828e915b464a2",
+    "bd_m_5050.partsbnd.dcx": "090940700cfb2ab2f2509e2fb2b078c6ce8d0534b49067420e30500d8d600b1e",
+    "hd_m_5050.partsbnd.dcx": "9bb0663647bf82422445799c1fcb02f14af282f75215581a6fa90e0233df13e1",
+    "lg_m_5050.partsbnd.dcx": "96fb36675496bd126a9b3c3fa44e13d3dcc138f3430780ba9bab78aa65304be4"
+  }
+}

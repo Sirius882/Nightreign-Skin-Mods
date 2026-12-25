@@ -1,0 +1,168 @@
+{
+  "model": 7901,
+  "startup": {
+    "state": 1,
+    "animation_callback": 1,
+    "skin_consumer": 1,
+    "profiles": 28
+  },
+  "asset": {
+    "keys": 14,
+    "clips": 15,
+    "meshes": 2,
+    "vertices": 7851,
+    "deltas": 67087,
+    "skins": 10
+  },
+  "blink_scales": {
+    "基础": 1.0,
+    "笑": 0.0,
+    "大笑": 0.0,
+    "微笑": 0.79,
+    "怒": 0.79,
+    "悲": 0.88,
+    "惊": 1.0,
+    "慌张": 1.0,
+    "害怕": 1.0,
+    "得意": 0.86,
+    "认真": 0.88,
+    "无聊": 0.79,
+    "眨眼": 0.0,
+    "闭眼": 0.0,
+    "张嘴": 1.0
+  },
+  "sessions": [
+    {
+      "skin": 1720002,
+      "bind_frame": 21,
+      "bones": 556,
+      "parts": {
+        "2": {
+          "verified": true,
+          "bones": 556,
+          "skips": 0,
+          "sample_windows": 391,
+          "gx_readback": true
+        },
+        "3": {
+          "verified": true,
+          "bones": 556,
+          "skips": 1,
+          "sample_windows": 391,
+          "gx_readback": true
+        },
+        "4": {
+          "verified": true,
+          "bones": 556,
+          "skips": 0,
+          "sample_windows": 391,
+          "gx_readback": true
+        },
+        "5": {
+          "verified": true,
+          "bones": 556,
+          "skips": 0,
+          "sample_windows": 391,
+          "gx_readback": true
+        }
+      },
+      "all_four_verified": true,
+      "pose_snapshot_native_axes": 0,
+      "native_axes_event": false,
+      "last_actor": {
+        "writes": 23250,
+        "restores": 1,
+        "rejects": 0,
+        "body_enabled": 1
+      },
+      "process_counter_deltas": {
+        "SKIN_TOTAL": {
+          "matched": 92852,
+          "applied": 92852,
+          "rejects": 0,
+          "no_snapshot": 0,
+          "math_reject": 0,
+          "native_axes_rejects": 0
+        },
+        "TOTAL": {
+          "faults": 0,
+          "bad_skeleton": 0,
+          "log_dropped": 0
+        },
+        "SECONDARY_COST": {
+          "matrices_written": 37419356,
+          "rejected": 0
+        },
+        "SECONDARY_INPUT": {
+          "consumed": 23214,
+          "drops": 0
+        },
+        "FACIAL_TOTAL": {
+          "blends": 1060,
+          "vertices_written": 9829452,
+          "native_stream_bindings": 232396,
+          "rejects": 0,
+          "ring_stalls": 108
+        }
+      },
+      "physics": {
+        "samples": 387,
+        "first": {
+          "frame": 58,
+          "frames": 35,
+          "substeps": 34,
+          "owned": 403,
+          "resets": 1,
+          "contacts": 462,
+          "body_enabled": 1,
+          "active_mask": 1,
+          "input_actual": 1,
+          "motion": 0.058828,
+          "swing_degrees": 23.0,
+          "segment_error": 5.484e-06,
+          "capsule_penetration": 0.0
+        },
+        "last": {
+          "frame": 23295,
+          "frames": 23249,
+          "substeps": 23378,
+          "owned": 403,
+          "resets": 1,
+          "contacts": 151535,
+          "body_enabled": 1,
+          "active_mask": 1,
+          "input_actual": 1,
+          "motion": 0.062959,
+          "swing_degrees": 23.0,
+          "segment_error": 1.1683e-05,
+          "capsule_penetration": 0.0
+        },
+        "peaks": {
+          "swing_degrees": 23.0,
+          "motion": 0.062959,
+          "segment_error": 1.1683e-05,
+          "capsule_penetration": 0.0
+        },
+        "live_input_samples": 387,
+        "active_samples": 387
+      },
+      "warnings": [],
+      "facial": {
+        "owner_asset": {
+          "keys": 14,
+          "clips": 15
+        },
+        "clips_seen": {
+          "微笑": 1,
+          "无聊": 2,
+          "基础": 3,
+          "张嘴": 1
+        },
+        "manual": 0,
+        "automatic": 7,
+        "unrecognized": 0
+      }
+    }
+  ],
+  "scope": "Local Lily binds only. Clip names are verified against the authored list. Process counter deltas can include other actors between periodic samples. Reported peaks may be cumulative. No visual assessment is implied."
+}

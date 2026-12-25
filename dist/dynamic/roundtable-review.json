@@ -1,0 +1,204 @@
+{
+  "walk": {
+    "decoded_frames": 1034,
+    "nominal_fps": 60.00116056403412,
+    "advertised_frames": 1034,
+    "decoded_minus_advertised": 0,
+    "width": 2560,
+    "height": 1440,
+    "duration_s": 17.23367,
+    "roi": [
+      0.25,
+      0.08,
+      0.5,
+      0.86
+    ],
+    "timestamp_fallbacks": 0,
+    "timestamp_gaps": [],
+    "estimated_missing_intervals": 0,
+    "black": {
+      "frames": 0,
+      "runs": 0,
+      "minimum_listed_frames": 1,
+      "intervals": []
+    },
+    "identical_to_previous": {
+      "frames": 0,
+      "runs": 0,
+      "minimum_listed_frames": 1,
+      "intervals": []
+    },
+    "near_static": {
+      "frames": 87,
+      "runs": 28,
+      "minimum_listed_frames": 16,
+      "intervals": [
+        {
+          "first_frame": 71,
+          "start_s": 1.183,
+          "last_frame": 87,
+          "end_s": 1.46667
+        }
+      ]
+    },
+    "turn_candidates": [
+      {
+        "start_s": 1.667,
+        "first_frame": 100,
+        "end_s": 2.5,
+        "last_frame": 150,
+        "peak_s": 2.083,
+        "peak_frame": 125,
+        "peak_score": 1.25531,
+        "support_s": 0.749,
+        "screen_motion": "right"
+      },
+      {
+        "start_s": 2.917,
+        "first_frame": 175,
+        "end_s": 4.167,
+        "last_frame": 250,
+        "peak_s": 3.5,
+        "peak_frame": 210,
+        "peak_score": 0.46393,
+        "support_s": 1.25,
+        "screen_motion": "left"
+      },
+      {
+        "start_s": 4.583,
+        "first_frame": 275,
+        "end_s": 5.417,
+        "last_frame": 325,
+        "peak_s": 4.833,
+        "peak_frame": 290,
+        "peak_score": 0.38806,
+        "support_s": 0.751,
+        "screen_motion": "right"
+      },
+      {
+        "start_s": 6.167,
+        "first_frame": 370,
+        "end_s": 6.667,
+        "last_frame": 400,
+        "peak_s": 6.583,
+        "peak_frame": 395,
+        "peak_score": 1.23742,
+        "support_s": 0.417,
+        "screen_motion": "left"
+      },
+      {
+        "start_s": 9.917,
+        "first_frame": 595,
+        "end_s": 11.333,
+        "last_frame": 680,
+        "peak_s": 10.333,
+        "peak_frame": 620,
+        "peak_score": 0.44727,
+        "support_s": 1.333,
+        "screen_motion": "mixed"
+      }
+    ],
+    "method": [
+      "All decoded frames in sequence, zero-based frame IDs. Timestamps are relative to start.",
+      "OpenCV timestamps with nominal-FPS fallback. Gaps exceed 1.5 nominal frame intervals.",
+      "Frame counts may be estimates. Timing gaps and exact repeats do not prove OBS or game drops.",
+      "Black is reduced luma mean <=8 and 99.5% <=16. Near-static runs exclude black.",
+      "Mean and peak ROI changes are absolute 8-bit luma differences on a 384px-wide preview.",
+      "Horizontal optical flow at about 12 Hz selects possible turns, including camera pans.",
+      "Screen direction describes tracked texture motion. Check candidates in the original video."
+    ]
+  },
+  "turn": {
+    "decoded_frames": 807,
+    "nominal_fps": 60.004461298237786,
+    "advertised_frames": 807,
+    "decoded_minus_advertised": 0,
+    "width": 2560,
+    "height": 1440,
+    "duration_s": 13.44967,
+    "roi": [
+      0.25,
+      0.08,
+      0.5,
+      0.86
+    ],
+    "timestamp_fallbacks": 0,
+    "timestamp_gaps": [],
+    "estimated_missing_intervals": 0,
+    "black": {
+      "frames": 0,
+      "runs": 0,
+      "minimum_listed_frames": 1,
+      "intervals": []
+    },
+    "identical_to_previous": {
+      "frames": 0,
+      "runs": 0,
+      "minimum_listed_frames": 1,
+      "intervals": []
+    },
+    "near_static": {
+      "frames": 131,
+      "runs": 53,
+      "minimum_listed_frames": 16,
+      "intervals": [
+        {
+          "first_frame": 733,
+          "start_s": 12.217,
+          "last_frame": 749,
+          "end_s": 12.49967
+        },
+        {
+          "first_frame": 763,
+          "start_s": 12.717,
+          "last_frame": 779,
+          "end_s": 12.99967
+        }
+      ]
+    },
+    "turn_candidates": [
+      {
+        "start_s": 1.75,
+        "first_frame": 105,
+        "end_s": 4.25,
+        "last_frame": 255,
+        "peak_s": 2.167,
+        "peak_frame": 130,
+        "peak_score": 0.47695,
+        "support_s": 2.25,
+        "screen_motion": "mixed"
+      },
+      {
+        "start_s": 5.333,
+        "first_frame": 320,
+        "end_s": 5.583,
+        "last_frame": 335,
+        "peak_s": 5.417,
+        "peak_frame": 325,
+        "peak_score": 1.06961,
+        "support_s": 0.25,
+        "screen_motion": "left"
+      },
+      {
+        "start_s": 7.833,
+        "first_frame": 470,
+        "end_s": 9.083,
+        "last_frame": 545,
+        "peak_s": 8.083,
+        "peak_frame": 485,
+        "peak_score": 0.28414,
+        "support_s": 1.25,
+        "screen_motion": "mixed"
+      }
+    ],
+    "method": [
+      "All decoded frames in sequence, zero-based frame IDs. Timestamps are relative to start.",
+      "OpenCV timestamps with nominal-FPS fallback. Gaps exceed 1.5 nominal frame intervals.",
+      "Frame counts may be estimates. Timing gaps and exact repeats do not prove OBS or game drops.",
+      "Black is reduced luma mean <=8 and 99.5% <=16. Near-static runs exclude black.",
+      "Mean and peak ROI changes are absolute 8-bit luma differences on a 384px-wide preview.",
+      "Horizontal optical flow at about 12 Hz selects possible turns, including camera pans.",
+      "Screen direction describes tracked texture motion. Check candidates in the original video."
+    ]
+  }
+}

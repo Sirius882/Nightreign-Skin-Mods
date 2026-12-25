@@ -1,0 +1,463 @@
+{
+  "method": "Offline, 720 steps each at 60 Hz per direction. Values in mm are p95 of the largest tip displacement relative to animated rest, excluding initial settle.",
+  "limits": "Sensitivity only. Approximate angular limits and inertia, static bind radii. Excludes skirt interaction, dynamic colliders, the native solver and pixel/mesh intersection claims.",
+  "current": [
+    {
+      "Braid": {
+        "idle": 4.961,
+        "run": 52.525,
+        "turn": 148.193,
+        "jump": 49.564,
+        "recovered": 6.694,
+        "idle_range": 8.238
+      },
+      "Fringe": {
+        "idle": 1.867,
+        "run": 7.07,
+        "turn": 59.228,
+        "jump": 31.628,
+        "recovered": 3.166,
+        "idle_range": 3.58
+      },
+      "Hair": {
+        "idle": 3.502,
+        "run": 13.763,
+        "turn": 78.478,
+        "jump": 36.291,
+        "recovered": 5.818,
+        "idle_range": 6.931
+      },
+      "Lace": {
+        "idle": 2.788,
+        "run": 121.244,
+        "turn": 692.24,
+        "jump": 162.748,
+        "recovered": 1.494,
+        "idle_range": 5.953
+      },
+      "Rear": {
+        "idle": 6.313,
+        "run": 106.275,
+        "turn": 149.458,
+        "jump": 106.593,
+        "recovered": 9.719,
+        "idle_range": 11.191
+      },
+      "Sash": {
+        "idle": 3.437,
+        "run": 90.27,
+        "turn": 114.896,
+        "jump": 104.201,
+        "recovered": 4.767,
+        "idle_range": 6.435
+      },
+      "Sleeve": {
+        "idle": 4.788,
+        "run": 62.927,
+        "turn": 140.818,
+        "jump": 83.082,
+        "recovered": 8.92,
+        "idle_range": 9.479
+      },
+      "Train": {
+        "idle": 3.348,
+        "run": 8.7,
+        "turn": 124.508,
+        "jump": 17.958,
+        "recovered": 5.096,
+        "idle_range": 6.634
+      },
+      "Veil": {
+        "idle": 3.461,
+        "run": 49.888,
+        "turn": 65.381,
+        "jump": 51.286,
+        "recovered": 1.895,
+        "idle_range": 7.67
+      },
+      "sides": {
+        "front_z_max_mm": -60.66177161633906,
+        "rear_z_min_mm": 175.4189734239247,
+        "front_cross_frames": 0,
+        "rear_cross_frames": 0
+      },
+      "Sleeve547": {
+        "width_growth_p99_mm": 2.797,
+        "width_growth_max_mm": 5.522
+      },
+      "Sleeve659": {
+        "width_growth_p99_mm": 2.858,
+        "width_growth_max_mm": 8.583
+      },
+      "Lace870": {
+        "width_growth_p99_mm": 21.56,
+        "width_growth_max_mm": 89.45
+      },
+      "Lace909": {
+        "width_growth_p99_mm": 23.267,
+        "width_growth_max_mm": 52.932
+      }
+    },
+    {
+      "Braid": {
+        "idle": 4.961,
+        "run": 52.525,
+        "turn": 131.14,
+        "jump": 49.649,
+        "recovered": 7.343,
+        "idle_range": 8.238
+      },
+      "Fringe": {
+        "idle": 1.867,
+        "run": 7.07,
+        "turn": 58.441,
+        "jump": 31.67,
+        "recovered": 3.113,
+        "idle_range": 3.58
+      },
+      "Hair": {
+        "idle": 3.502,
+        "run": 13.763,
+        "turn": 74.407,
+        "jump": 36.428,
+        "recovered": 5.753,
+        "idle_range": 6.931
+      },
+      "Lace": {
+        "idle": 2.788,
+        "run": 121.244,
+        "turn": 666.933,
+        "jump": 162.586,
+        "recovered": 1.494,
+        "idle_range": 5.953
+      },
+      "Rear": {
+        "idle": 6.313,
+        "run": 106.275,
+        "turn": 157.916,
+        "jump": 106.575,
+        "recovered": 9.894,
+        "idle_range": 11.191
+      },
+      "Sash": {
+        "idle": 3.437,
+        "run": 90.27,
+        "turn": 111.665,
+        "jump": 104.201,
+        "recovered": 5.123,
+        "idle_range": 6.435
+      },
+      "Sleeve": {
+        "idle": 4.788,
+        "run": 62.927,
+        "turn": 139.483,
+        "jump": 83.098,
+        "recovered": 8.87,
+        "idle_range": 9.479
+      },
+      "Train": {
+        "idle": 3.348,
+        "run": 8.7,
+        "turn": 120.695,
+        "jump": 18.066,
+        "recovered": 5.237,
+        "idle_range": 6.634
+      },
+      "Veil": {
+        "idle": 3.461,
+        "run": 49.888,
+        "turn": 102.925,
+        "jump": 50.986,
+        "recovered": 1.895,
+        "idle_range": 7.67
+      },
+      "sides": {
+        "front_z_max_mm": -55.6273754586027,
+        "rear_z_min_mm": 174.32505275494077,
+        "front_cross_frames": 0,
+        "rear_cross_frames": 0
+      },
+      "Sleeve547": {
+        "width_growth_p99_mm": 2.86,
+        "width_growth_max_mm": 7.228
+      },
+      "Sleeve659": {
+        "width_growth_p99_mm": 3.023,
+        "width_growth_max_mm": 5.079
+      },
+      "Lace870": {
+        "width_growth_p99_mm": 19.494,
+        "width_growth_max_mm": 78.577
+      },
+      "Lace909": {
+        "width_growth_p99_mm": 21.872,
+        "width_growth_max_mm": 77.9
+      }
+    }
+  ],
+  "reference": [
+    {
+      "ReferenceRearHair": {
+        "idle": 4.523,
+        "run": 16.124,
+        "turn": 101.325,
+        "jump": 14.031,
+        "recovered": 6.892,
+        "idle_range": 8.952
+      },
+      "ReferenceRibbon": {
+        "idle": 6.184,
+        "run": 27.849,
+        "turn": 271.96,
+        "jump": 66.757,
+        "recovered": 9.541,
+        "idle_range": 12.242
+      },
+      "ReferenceShortHair": {
+        "idle": 2.89,
+        "run": 14.365,
+        "turn": 76.115,
+        "jump": 67.798,
+        "recovered": 4.541,
+        "idle_range": 5.353
+      },
+      "ReferenceSideHair": {
+        "idle": 7.768,
+        "run": 98.307,
+        "turn": 179.738,
+        "jump": 93.903,
+        "recovered": 11.28,
+        "idle_range": 15.051
+      }
+    },
+    {
+      "ReferenceRearHair": {
+        "idle": 4.523,
+        "run": 16.124,
+        "turn": 69.901,
+        "jump": 14.024,
+        "recovered": 6.716,
+        "idle_range": 8.952
+      },
+      "ReferenceRibbon": {
+        "idle": 6.184,
+        "run": 27.849,
+        "turn": 261.082,
+        "jump": 67.143,
+        "recovered": 9.402,
+        "idle_range": 12.242
+      },
+      "ReferenceShortHair": {
+        "idle": 2.89,
+        "run": 14.365,
+        "turn": 70.323,
+        "jump": 68.014,
+        "recovered": 4.49,
+        "idle_range": 5.353
+      },
+      "ReferenceSideHair": {
+        "idle": 7.768,
+        "run": 98.307,
+        "turn": 93.182,
+        "jump": 93.854,
+        "recovered": 11.105,
+        "idle_range": 15.051
+      }
+    }
+  ],
+  "baseline": [
+    {
+      "Braid": {
+        "idle": 1.114,
+        "run": 13.441,
+        "turn": 49.225,
+        "jump": 15.884,
+        "recovered": 1.562,
+        "idle_range": 2.1
+      },
+      "Fringe": {
+        "idle": 0.203,
+        "run": 2.463,
+        "turn": 20.377,
+        "jump": 13.888,
+        "recovered": 0.292,
+        "idle_range": 0.37
+      },
+      "Hair": {
+        "idle": 1.514,
+        "run": 11.646,
+        "turn": 47.103,
+        "jump": 20.713,
+        "recovered": 2.291,
+        "idle_range": 2.9
+      },
+      "Lace": {
+        "idle": 0.744,
+        "run": 3.565,
+        "turn": 55.729,
+        "jump": 13.401,
+        "recovered": 1.101,
+        "idle_range": 1.375
+      },
+      "Rear": {
+        "idle": 1.602,
+        "run": 9.891,
+        "turn": 58.77,
+        "jump": 23.997,
+        "recovered": 2.095,
+        "idle_range": 2.952
+      },
+      "Sash": {
+        "idle": 0.681,
+        "run": 33.344,
+        "turn": 46.097,
+        "jump": 51.394,
+        "recovered": 0.994,
+        "idle_range": 1.265
+      },
+      "Sleeve": {
+        "idle": 0.265,
+        "run": 23.876,
+        "turn": 68.087,
+        "jump": 33.429,
+        "recovered": 0.382,
+        "idle_range": 0.486
+      },
+      "Train": {
+        "idle": 0.785,
+        "run": 4.148,
+        "turn": 67.179,
+        "jump": 15.611,
+        "recovered": 1.142,
+        "idle_range": 1.465
+      },
+      "Veil": {
+        "idle": 0.304,
+        "run": 2.512,
+        "turn": 21.986,
+        "jump": 10.043,
+        "recovered": 0.436,
+        "idle_range": 0.555
+      },
+      "sides": {
+        "front_z_max_mm": -40.746863746479335,
+        "rear_z_min_mm": 100.03997961302738,
+        "front_cross_frames": 0,
+        "rear_cross_frames": 0
+      },
+      "Sleeve547": {
+        "width_growth_p99_mm": 2.047,
+        "width_growth_max_mm": 8.971
+      },
+      "Sleeve659": {
+        "width_growth_p99_mm": 2.155,
+        "width_growth_max_mm": 6.615
+      },
+      "Lace870": {
+        "width_growth_p99_mm": 6.197,
+        "width_growth_max_mm": 26.62
+      },
+      "Lace909": {
+        "width_growth_p99_mm": 6.037,
+        "width_growth_max_mm": 18.379
+      }
+    },
+    {
+      "Braid": {
+        "idle": 1.114,
+        "run": 13.441,
+        "turn": 48.54,
+        "jump": 15.835,
+        "recovered": 1.534,
+        "idle_range": 2.1
+      },
+      "Fringe": {
+        "idle": 0.203,
+        "run": 2.463,
+        "turn": 21.017,
+        "jump": 13.894,
+        "recovered": 0.286,
+        "idle_range": 0.37
+      },
+      "Hair": {
+        "idle": 1.514,
+        "run": 11.646,
+        "turn": 44.109,
+        "jump": 20.833,
+        "recovered": 2.222,
+        "idle_range": 2.9
+      },
+      "Lace": {
+        "idle": 0.744,
+        "run": 3.565,
+        "turn": 51.748,
+        "jump": 13.419,
+        "recovered": 1.082,
+        "idle_range": 1.375
+      },
+      "Rear": {
+        "idle": 1.602,
+        "run": 9.891,
+        "turn": 56.355,
+        "jump": 24.144,
+        "recovered": 2.089,
+        "idle_range": 2.952
+      },
+      "Sash": {
+        "idle": 0.681,
+        "run": 33.344,
+        "turn": 47.758,
+        "jump": 51.353,
+        "recovered": 0.975,
+        "idle_range": 1.265
+      },
+      "Sleeve": {
+        "idle": 0.265,
+        "run": 23.876,
+        "turn": 69.402,
+        "jump": 33.425,
+        "recovered": 0.375,
+        "idle_range": 0.486
+      },
+      "Train": {
+        "idle": 0.785,
+        "run": 4.148,
+        "turn": 64.66,
+        "jump": 15.601,
+        "recovered": 1.123,
+        "idle_range": 1.465
+      },
+      "Veil": {
+        "idle": 0.304,
+        "run": 2.512,
+        "turn": 20.181,
+        "jump": 10.067,
+        "recovered": 0.43,
+        "idle_range": 0.555
+      },
+      "sides": {
+        "front_z_max_mm": -28.139954676960656,
+        "rear_z_min_mm": 99.93701602631872,
+        "front_cross_frames": 0,
+        "rear_cross_frames": 0
+      },
+      "Sleeve547": {
+        "width_growth_p99_mm": 2.266,
+        "width_growth_max_mm": 6.759
+      },
+      "Sleeve659": {
+        "width_growth_p99_mm": 2.176,
+        "width_growth_max_mm": 4.817
+      },
+      "Lace870": {
+        "width_growth_p99_mm": 5.896,
+        "width_growth_max_mm": 8.98
+      },
+      "Lace909": {
+        "width_growth_p99_mm": 5.809,
+        "width_growth_max_mm": 9.535
+      }
+    }
+  ],
+  "profile_sha256": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805"
+}

@@ -1,0 +1,142 @@
+{
+  "scope": "Orthographic bind-pose checks, not in-game rendering",
+  "model": 7900,
+  "meshes": {
+    "Veil": {
+      "vertices": 3356,
+      "triangles": 6680,
+      "max_mm": 1.2601,
+      "matchedSkinAndUV": true,
+      "negativeCrossDotRatio": 0.5
+    },
+    "Bangs": {
+      "vertices": 17229,
+      "triangles": 27454,
+      "max_mm": 1.1201,
+      "matchedSkinAndUV": true,
+      "negativeCrossDotRatio": 0.99592
+    },
+    "Braid": {
+      "vertices": 7783,
+      "triangles": 13425,
+      "max_mm": 0.7801,
+      "matchedSkinAndUV": true,
+      "negativeCrossDotRatio": 0.99836
+    },
+    "Face": {
+      "vertices": 2088,
+      "triangles": 3300,
+      "max_mm": 1.4801,
+      "matchedSkinAndUV": true,
+      "negativeCrossDotRatio": 0.99242
+    },
+    "Hair": {
+      "vertices": 20594,
+      "triangles": 34802,
+      "max_mm": 1.2701,
+      "matchedSkinAndUV": true,
+      "negativeCrossDotRatio": 0.99546
+    },
+    "Up": {
+      "vertices": 12628,
+      "triangles": 14677,
+      "max_mm": 0.9001,
+      "matchedSkinAndUV": true,
+      "negativeCrossDotRatio": 0.99939
+    },
+    "Cloth": {
+      "vertices": 18999,
+      "triangles": 23489,
+      "max_mm": 1.5201,
+      "matchedSkinAndUV": true,
+      "negativeCrossDotRatio": 0.99604
+    },
+    "Down": {
+      "vertices": 16980,
+      "triangles": 24476,
+      "max_mm": 1.5701,
+      "matchedSkinAndUV": true,
+      "negativeCrossDotRatio": 0.99604
+    }
+  },
+  "morphReadback": [
+    "基础",
+    "笑",
+    "大笑",
+    "微笑",
+    "怒",
+    "悲",
+    "惊",
+    "慌张",
+    "害怕",
+    "得意",
+    "认真",
+    "无聊",
+    "眨眼",
+    "闭眼",
+    "张嘴"
+  ],
+  "imageHeight": 1600,
+  "views": [
+    {
+      "angle": 0,
+      "visibleInkRatio": 0.05179,
+      "largestInkRadiusPx": 2.0
+    },
+    {
+      "angle": 30,
+      "visibleInkRatio": 0.05588,
+      "largestInkRadiusPx": 2.0
+    },
+    {
+      "angle": 60,
+      "visibleInkRatio": 0.04821,
+      "largestInkRadiusPx": 2.0
+    },
+    {
+      "angle": 90,
+      "visibleInkRatio": 0.05328,
+      "largestInkRadiusPx": 2.197
+    },
+    {
+      "angle": 120,
+      "visibleInkRatio": 0.03788,
+      "largestInkRadiusPx": 2.0
+    },
+    {
+      "angle": 150,
+      "visibleInkRatio": 0.03721,
+      "largestInkRadiusPx": 2.0
+    },
+    {
+      "angle": 180,
+      "visibleInkRatio": 0.03387,
+      "largestInkRadiusPx": 2.0
+    },
+    {
+      "angle": 210,
+      "visibleInkRatio": 0.0351,
+      "largestInkRadiusPx": 2.197
+    },
+    {
+      "angle": 240,
+      "visibleInkRatio": 0.03642,
+      "largestInkRadiusPx": 2.0
+    },
+    {
+      "angle": 270,
+      "visibleInkRatio": 0.05047,
+      "largestInkRadiusPx": 2.197
+    },
+    {
+      "angle": 300,
+      "visibleInkRatio": 0.04687,
+      "largestInkRadiusPx": 2.197
+    },
+    {
+      "angle": 330,
+      "visibleInkRatio": 0.05388,
+      "largestInkRadiusPx": 2.0
+    }
+  ]
+}

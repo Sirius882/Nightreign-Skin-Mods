@@ -1,0 +1,172 @@
+{
+  "model": 7900,
+  "startup": {
+    "state": 1,
+    "animation_callback": 1,
+    "skin_consumer": 1,
+    "profiles": 62
+  },
+  "asset": {
+    "keys": 14,
+    "clips": 15,
+    "meshes": 2,
+    "vertices": 7851,
+    "deltas": 67087,
+    "skins": 10
+  },
+  "blink_scales": null,
+  "sessions": [
+    {
+      "skin": 1720601,
+      "bind_frame": 21,
+      "bones": 556,
+      "parts": {
+        "2": {
+          "verified": true,
+          "bones": 556,
+          "skips": 0,
+          "sample_windows": 282,
+          "gx_readback": true
+        },
+        "3": {
+          "verified": true,
+          "bones": 556,
+          "skips": 1,
+          "sample_windows": 282,
+          "gx_readback": true
+        },
+        "4": {
+          "verified": true,
+          "bones": 556,
+          "skips": 0,
+          "sample_windows": 282,
+          "gx_readback": true
+        },
+        "5": {
+          "verified": true,
+          "bones": 556,
+          "skips": 0,
+          "sample_windows": 282,
+          "gx_readback": true
+        }
+      },
+      "all_four_verified": true,
+      "pose_snapshot_native_axes": 0,
+      "native_axes_event": true,
+      "last_actor": {
+        "writes": 16741,
+        "restores": 1,
+        "rejects": 0,
+        "body_enabled": 1
+      },
+      "process_counter_deltas": {
+        "SKIN_TOTAL": {
+          "matched": 66824,
+          "applied": 66824,
+          "rejects": 0,
+          "no_snapshot": 0,
+          "math_reject": 0,
+          "native_axes_rejects": 0
+        },
+        "TOTAL": {
+          "faults": 0,
+          "bad_skeleton": 0,
+          "log_dropped": 0
+        },
+        "SECONDARY_COST": {
+          "matrices_written": 26930072,
+          "rejected": 0
+        },
+        "SECONDARY_INPUT": {
+          "consumed": 16707,
+          "drops": 0
+        },
+        "FACIAL_TOTAL": {
+          "blends": 769,
+          "vertices_written": 7089453,
+          "native_stream_bindings": 167518,
+          "rejects": 0,
+          "ring_stalls": 208
+        }
+      },
+      "physics": {
+        "samples": 280,
+        "first": {
+          "frame": 56,
+          "frames": 33,
+          "substeps": 33,
+          "owned": 403,
+          "resets": 1,
+          "contacts": 1724,
+          "body_enabled": 1,
+          "active_mask": 1,
+          "input_actual": 1,
+          "motion": 0.074662,
+          "swing_degrees": 41.219,
+          "segment_error": 1.0788e-05,
+          "capsule_penetration": 0.0
+        },
+        "last": {
+          "frame": 16770,
+          "frames": 16740,
+          "substeps": 16866,
+          "owned": 403,
+          "resets": 1,
+          "contacts": 845532,
+          "body_enabled": 1,
+          "active_mask": 1,
+          "input_actual": 1,
+          "motion": 0.101122,
+          "swing_degrees": 47.0,
+          "segment_error": 1.2636e-05,
+          "capsule_penetration": 0.0
+        },
+        "peaks": {
+          "swing_degrees": 47.0,
+          "motion": 0.101122,
+          "segment_error": 1.2636e-05,
+          "capsule_penetration": 0.0
+        },
+        "live_input_samples": 280,
+        "active_samples": 280
+      },
+      "warnings": [],
+      "facial": {
+        "owner_asset": {
+          "keys": 14,
+          "clips": 15
+        },
+        "clips_seen": {
+          "无聊": 1,
+          "基础": 1
+        },
+        "manual": 0,
+        "automatic": 2,
+        "unrecognized": 0
+      }
+    }
+  ],
+  "facial_disabled": [],
+  "scope": "Local Lily binds only. Clip names are verified against the authored list. Process counter deltas can include other actors between periodic samples. Reported peaks may be cumulative. No visual assessment is implied.",
+  "process": 45356,
+  "date_local": "2026-12-24",
+  "scene": "Solo Roundtable Hold",
+  "mapped_heroes": 10,
+  "verified_in_game": [
+    1720601
+  ],
+  "skin_cards": 1,
+  "limb_roll": true,
+  "exit_check": {
+    "phase": "quit-cleanup",
+    "code": "0xC0000374",
+    "event_local": "2026-12-24 15:41:28",
+    "save_last_write_local": "2026-12-24 15:41:23",
+    "save_reloaded": false,
+    "previous_pids_same_code": [
+      14272,
+      52672
+    ]
+  },
+  "profile_sha256": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805"
+}

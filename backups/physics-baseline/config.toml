@@ -1,0 +1,222 @@
+schema = "EldenNR.PoseRetarget.Config.v1"
+enabled = true
+secondaryCanonicalInputProfiles = []
+secondaryInputFromRender = true
+bodyToggleKeepsPhysics = true
+
+[[profiles]]
+file = "Hiro-7800.json"
+sha256 = "a611163baee2f223b3f490379018647aab4008d4dbe6ffcd95db08ae76d142ad"
+
+[[profiles]]
+file = "Xiaoyu-7801.json"
+sha256 = "63d6ec427789bfdb3c8249ff9a04db86d29505271f1de61f7cfb48f75cc32140"
+
+[[profiles]]
+file = "Fuluoluo-7802.json"
+sha256 = "746807536714a4f0b9ec7f5bab570e82384a2bb75816748f47157dbd53e0d419"
+
+[[profiles]]
+file = "Fuluoluo-7803.json"
+sha256 = "b558bc365e5a8b8031384532f76d697715074a8b7fe0779cba0fb7ab47f096c3"
+
+[[profiles]]
+file = "Fuluoluo-7804.json"
+sha256 = "30231d8920056410fd11a693d64009dc1186dceff17a6a9beff0a5d2eb3a1b59"
+
+[[profiles]]
+file = "Selestia-7805.json"
+sha256 = "8b2e1fa95da632590b85da52e93a41c33a3274dbd7029a808708dbfefda249d6"
+
+[[profiles]]
+file = "Selestia-7806.json"
+sha256 = "585db70410da32a0fef88a71c551621bdaa239b2e5fd55528ecbd6f31c18e234"
+
+[[profiles]]
+file = "Huonuonuo-Xyh-7808.json"
+sha256 = "6f006aba8ba78c41df5010234267633bb27360988d1b42b5cf4d83263483170a"
+
+[[profiles]]
+file = "Huonuonuo-Xyh-7810.json"
+sha256 = "855f3d53991a72173588881fa5897c19f68593fb5faf83cdf6fc69733b7156ac"
+
+[[profiles]]
+file = "Xinyuehu.json"
+sha256 = "e7bf2f6f1c28f4ceb983f19d80a56b52e4e3d2cad8ddab1a7b35335bb0521701"
+
+[[profiles]]
+file = "Xinyuehu-Other.json"
+sha256 = "79152ce33decf3c9c7dc0482588df01c96b3c8b1e5aca6781462560c2919099a"
+
+[[profiles]]
+file = "Chisa-7807.json"
+sha256 = "f8d6ad3ae4ca64eca783b8bd75801ba49afc54937cbb6b0862b991a22fe6ec4b"
+
+[[profiles]]
+file = "Eku-7811.json"
+sha256 = "c05a1c7215fa5b0fe0ca6168ded14a0ab069ac2c575bcc013cb63618d6dee2f4"
+
+[[profiles]]
+file = "Manuka-7814.json"
+sha256 = "b1bccd620c7898128aed5fcd9cb9e64fec7a0aafc104df46f43fa2998e5ea81f"
+
+[[profiles]]
+file = "Luluka-7816.json"
+sha256 = "f7e0ed0f5806cdf8ee635579b41635aa86b7f2b8f405a91597a18c9527ec5de2"
+
+[[profiles]]
+file = "Airi-SELESTIA-7820.json"
+sha256 = "462a8bc1f6be8cadfc9ea532257ff139ad30b9bc3aa8f53dc45ffae97217eea6"
+
+[[profiles]]
+file = "Airi-SELESTIA-7821.json"
+sha256 = "4b37ff93added05806286bd6e4713fb985fe4078f430cf36a5640f46d76d628a"
+
+[[profiles]]
+file = "Cantarella-7818.json"
+sha256 = "4e73ed899e3a139c2e0bb7dbcd12040f1a7b68647eed72c8e38432c47073c496"
+
+[[profiles]]
+file = "Feixue-7815.json"
+sha256 = "5125ee38561a034a71eefa60a288046c528ed8dc22326fa9c3cd7b469bb81be2"
+
+[[profiles]]
+file = "Feixue-Yuechenshuang-7825.json"
+sha256 = "cf8997a5aa26a8a810136c5a84649af1eedf1347393c95d091861978513fb98d"
+
+[[profiles]]
+file = "Xigelika-7826.json"
+sha256 = "1bf288389b33b9b1051330ec1ecaae0fa648ff07eb424d32a19be03ccb462d76"
+
+[[profiles]]
+file = "Eku-SilkKitsune-7827.json"
+sha256 = "b573f636a2712a230615db308489e1c8b2f7f6d6aa4136b9cf7e32cc75e7a7a2"
+
+[[profiles]]
+file = "Manuka-SilkKitsune-7828.json"
+sha256 = "f7b8ab507e7654329490efb35a17ba9f9f46891f0f810df995a08b8c41b1d832"
+
+[[profiles]]
+file = "Luluka-SilkKitsune-7829.json"
+sha256 = "4e27de4fb186357f3cbd3664c0ca2ac5bbdcd8eb129d0b682facee9d45d922a9"
+
+[[profiles]]
+file = "Daniya-7840.json"
+sha256 = "da4ae62b6670ac19d7803242761e79a2314929d1fa15df40cc9895a4ac040ba5"
+
+[[profiles]]
+file = "Daniya-Black-7841.json"
+sha256 = "e8aa86139b4528e750726ba9fff0b2119ab6d8cf6bcaec9edd68b24b4950ab7b"
+
+[[profiles]]
+file = "Younuo-7837.json"
+sha256 = "a0d537965f6a22122f157201cc3c504d6dee3551c4048e87bf21f478d4947740"
+
+[[profiles]]
+file = "Claude-7844.json"
+sha256 = "cf44b4bf98113c9e53b6ff7598b71504a10a141a919df5cf6a9194aecec75016"
+
+[[profiles]]
+file = "Suoming-7838.json"
+sha256 = "97699118632ede0a0c9356850e1e23fd9bd6c52e9ceb22791ad98592663ebe62"
+
+[[profiles]]
+file = "Fuludelisi-7831.json"
+sha256 = "32944b83c046f110fec402edaf149b4b7164c91e60625552a871ab7f90ec3618"
+
+[[profiles]]
+file = "Si-7842.json"
+sha256 = "a972efef802e934d4ad07fda7fbc6d8ea9ea38f3fd5f1aa0a84ced7ef7e8f632"
+
+[[profiles]]
+file = "Feibi-7817.json"
+sha256 = "e5e37faf8faaf9bf392823fc5dacc0fb4c6f34c8435f4e38df8d988de204bda5"
+
+[[profiles]]
+file = "DaFeiYu-7843.json"
+sha256 = "9b436efe9a5de35e140169d7c27cca7b55f7de7ef640af42e412ead9b45092c0"
+
+[[profiles]]
+file = "Katixiya-7830.json"
+sha256 = "826972206e0d4c712b9b083fba82374c2f09d446f4f5acd25009f05fdf9fa509"
+
+[[profiles]]
+file = "Libra-7819.json"
+sha256 = "399d718ef0d5792d53b9d2aac1c310fc1f31dab7045d4b5410d447243499e003"
+
+[[profiles]]
+file = "Aimisi-7836.json"
+sha256 = "69d6add38fe86b9dcecdd1d435c35e89bd46ac51ea145dc3fd9ccb371bd18690"
+
+[[profiles]]
+file = "AimisiYeyong-7851.json"
+sha256 = "cd3cb7b2e9d024e617dc177e6eb66da2dd6a3ac5c5f4e8dc92a85cfa52928fa8"
+
+[[profiles]]
+file = "Xiaowanzhou-7856.json"
+sha256 = "ad5ff984fcbf8625c3d39d11675878f19f20e94f810980c555956a103dde97e8"
+
+[[profiles]]
+file = "Xiaowanzhou-Moonlit-7857.json"
+sha256 = "3fe2445f55e0f1b2bb78f2d030d33538ec1efc25a7579600cfac60f37ba66b99"
+
+[[profiles]]
+file = "Xiaoke-7847.json"
+sha256 = "909d08fd7f79e002aecf706ea1c2cab1953b1df6652db07d6ee89876d5bd7fb1"
+
+[[profiles]]
+file = "Luoxi-7848.json"
+sha256 = "f763c7ee5800095b9d9228541555a8849328d8f3ecdb6901df1a396ce156a87a"
+
+[[profiles]]
+file = "Endminf-7849.json"
+sha256 = "7aa941b167ede4afba00cc11af7fa6f51ce636e0a3f6bae5725334414be9d2a1"
+
+[[profiles]]
+file = "Remielle-7823.json"
+sha256 = "44f13fa8f720b577fa4aa968c335ebf13138d768cd7e6063a447d54a25cbcd5b"
+
+[[profiles]]
+file = "Remielle-7822.json"
+sha256 = "593d09fa37d9009aafd28aaac968ff020538a5754278815ae29e841cd18102aa"
+
+[[profiles]]
+file = "Remielle-7824.json"
+sha256 = "c2c089422dc5cb966dc24583ff63c1a679973a4dfd02dbc8d3e06781f01843d9"
+
+[[profiles]]
+file = "FeibiMelodia-7855.json"
+sha256 = "ba5d8153e79c4601f404ec6381d5e57ff90f3092b83e6f23da46da116a647e5d"
+
+[[profiles]]
+file = "Shouanren-7845.json"
+sha256 = "ef5944cf2f0cba03c64bd3214d8304b1acd0efcaec9121573ce430c300c23214"
+
+[[profiles]]
+file = "HiroKimono-7850.json"
+sha256 = "baf22b6d7a21ea88891fdd9e4807aff88ccd0edb123c8966a2809d91db57b187"
+
+[[profiles]]
+file = "Furina-8712.json"
+sha256 = "3f279c7fb9408d816a35207b328ffc7594f2dacff081883690513fe6b6539f43"
+
+[[profiles]]
+file = "Furina-8713.json"
+sha256 = "6b9f0e9dd6d3b37fdbf028dd2946fa46acd9e40635e57e4057e28e7fc7036577"
+
+[[profiles]]
+file = "Mika-8714.json"
+sha256 = "3dbe5f0524f3163ee48dd4a114877741661130445a2ed6c520f23968986a20c7"
+
+[[profiles]]
+file = "Mika-8715.json"
+sha256 = "144b0ddfa25108c0903b4a01380f870ebaff0f4a99a0d8b2ed0155c49133e152"
+
+[[profiles]]
+file = "Eris-8716.json"
+sha256 = "16c861c70211d5d12cb4d78789aee879db1e1c3aa24a13ccf91231d6c2f7b3d0"
+
+
+[[profiles]]
+file = "Ashley-7862.json"
+sha256 = "91059bc5ecb28de335d56eb668bb2f17e35019d86fcec1fb5025514eb575e64d"

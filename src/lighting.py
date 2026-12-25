@@ -1,0 +1,125 @@
+"""Lily dynamic materials. All lighting coefficients refer to linear RGB."""
+
+from PIL import Image
+import json
+import numpy as np
+
+
+# The stock base-game C[AMSN]_Glow preset is opaque, casts shadows, has
+# neutral albedo, no metallic offset and a separate RGB emissive sampler.
+# Its pixel shader multiplies E by 15 * float_1 * color_1 before exposure.
+# Neutral white, glow scale W=.05. No blue-green correction on this preset.
+MATERIAL = "C[c4911]_FaceBody_Fever.matxml"
+GAIN = np.full(3, 15 * .8, np.float32)
+HAIR = ("Bangs", "Hair", "Braid")
+HAIR_MATERIAL = "C[c4670]_Horn_em.matxml"
+HAIR_GAIN = 15 * .15 * np.array([.436853, .535039, .580195], np.float32)
+
+# Proportion of the painted color to add in shadow, before exposure. No
+# additive gray pedestal: true black details (e.g. lashes) must stay black.
+# The Star mesh is entirely black and keeps its original three-map shader.
+# 18:54 comparison: cheek relative luminance .197 vs .551, leg .110
+# vs .520. Down includes exposed skin, white lace and footwear.
+FILL = dict(Face=1.04, Eye=1.28, Bangs=1.32, Hair=1.32, Braid=1.28, Up=1.10,
+            Cloth=1.04, Veil=1.14, Down=1.07, Gold=.86, Liquid=1.0)
+SKIN = np.array([1.12, .925, .875], np.float32)
+SHADOW_LIFT = dict(Cloth=1.55, Veil=1.35, Up=.65, Down=.45, Gold=.35)
+# Leave a little directionality for the sun and lamps. Specular highlights
+# and cast shadows remain separate from the painted self-light layer.
+DIFFUSE = dict(Face=.16, Eye=.13, Bangs=.19, Hair=.20, Braid=.22, Up=.24,
+               Cloth=.25, Veil=.23, Down=.18, Gold=.49, Liquid=.33)
+
+# Tinted contours keep the pale skin and lavender hair separate from the
+# black fabric. No baked outline on the texture islands or moving eyelids.
+INK = dict(InkFace=(114,66,73), InkBangs=(72,49,88), InkHair=(69,46,85),
+           InkUp=(66,46,60), InkBraid=(74,51,81), InkCloth=(29,21,36),
+           InkDown=(90,54,65), InkVeil=(38,26,48))
+FILL.update({key:1.03 for key in INK})
+DIFFUSE.update({key:.15 for key in INK})
+
+
+def linear(codes):
+    s = np.asarray(codes, np.float32) / 255
+    return np.where(s <= .04045, s / 12.92, ((s + .055) / 1.055) ** 2.4)
+
+
+def srgb(rgb):
+    v = np.clip(rgb, 0, 1)
+    return np.rint(255 * np.where(v <= .0031308, 12.92*v,
+                                  1.055*v**(1/2.4) - .055)).astype(np.uint8)
+
+
+def fill_map(name, image):
+    rgb = linear(image.convert("RGB"))
+    if name in ("Face","Down"):
+        # Restrict warmth to the skin. White lace and boots share Down.
+        mask = np.clip((rgb[...,0]-rgb[...,2])/.078,0,1)[...,None]
+        rgb *= 1 + mask*(SKIN-1)
+    if name in SHADOW_LIFT:
+        # Fade the extra lift out before midtones. Use one multiplier per
+        # texel so dark violet folds retain the painted hue.
+        peak = rgb.max(axis=2, keepdims=True)
+        rgb *= 1 + SHADOW_LIFT[name] / (1 + (peak / .068)**1.65)
+    if name in HAIR:
+        rgb *= FILL[name] / HAIR_GAIN
+        # Preserve the hue of highlights when one channel reaches full scale.
+        rgb /= np.maximum(1.,rgb.max(axis=2,keepdims=True))
+        return Image.fromarray(srgb(rgb))
+    return Image.fromarray(srgb(rgb * (FILL[name] / GAIN)))
+
+
+def diffuse_map(name, image):
+    rgb = linear(image.convert("RGB"))
+    return Image.fromarray(srgb(rgb * DIFFUSE[name]))
+
+
+def fabric_response(name, image, normal):
+    if name not in ("Cloth", "Veil", "Down", "Bangs", "Hair"):
+        return normal
+    n = np.asarray(normal, np.float32).copy()
+    # N.xy stores tangent offsets. N.b is smoothness, not normal Z.
+    if name in ("Hair", "Bangs"):
+        n[..., 2] = np.clip(103 + (n[..., 2] - 133)*.54, 90, 137)
+    else:
+        n[..., :2] = 128 + (n[..., :2]-128) * {
+            "Cloth": .67, "Veil": .50, "Down": .58}[name]
+        luma = np.asarray(image.convert("L"), np.float32)/255
+        if name == "Veil":
+            n[..., 2] = 69 + 26*luma
+        elif name == "Cloth":
+            n[..., 2] = 71 + 24*luma
+        else:
+            n[..., 2] = 90 - 29*luma
+    return Image.fromarray(n.round().clip(0, 255).astype(np.uint8))
+
+
+def settings():
+    if __package__:
+        from .veil_fabric import PARAMS
+    else:
+        from veil_fabric import PARAMS
+    return dict(material=MATERIAL, shader="C[AMSN]_Glow.spx",
+                revision=4, veilFabric=PARAMS, linearFill=FILL, linearDiffuse=DIFFUSE, darkFabricLift=SHADOW_LIFT, ink=INK,
+                samplerGain=GAIN.tolist(), unchanged=["Star"], skinTint=SKIN.tolist(),
+                hairSamplerGain=HAIR_GAIN.tolist(), overrides={key:HAIR_MATERIAL for key in HAIR})
+
+
+def verify_materials(folder, model, expected):
+    """Validate the actual four FLVER material tables, including the dark Star."""
+    rows = [entry for part in ("bd", "am", "hd", "lg")
+            for entry in json.loads((folder / f"{part}_m_{model}.materials.json").read_text("utf8"))]
+    names = set(expected["linearFill"])
+    if sorted(e["Name"] for e in rows) != sorted("Lily_"+n for n in names.union(expected["unchanged"])):
+        raise ValueError("Unexpected Lily material set")
+    for entry in rows:
+        name = entry["Name"]
+        lit = name[5:] in names
+        shader = expected["material"] if lit else "C[AMSN].matxml"
+        shader = expected.get("overrides",{}).get(name[5:],shader)
+        if entry["MTD"].lower() != shader.lower():
+            raise ValueError(f"Unexpected material on {name}")
+        if lit and entry["maps"].get("C_AMSN__Glow_snp_Texture2D_1_EmissiveMap") != name+"_E":
+            raise ValueError(f"Missing fill on {name}")
+    # Offline previews reconstruct the source palette from reduced albedo.
+    (folder / "lily-lighting.json").write_text(json.dumps(expected, indent=2), encoding="utf8")
+    return len(names)

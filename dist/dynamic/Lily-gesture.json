@@ -1,0 +1,518 @@
+{
+  "profile": "Lily-7900",
+  "bones": 556,
+  "parts": {
+    "am": {
+      "mesh": "am_m_7900",
+      "order": 2,
+      "vertices": 10711,
+      "triangles": 15972,
+      "weighted_bones": 153
+    },
+    "bd": {
+      "mesh": "bd_m_7900",
+      "order": 0,
+      "vertices": 126620,
+      "triangles": 196716,
+      "weighted_bones": 110
+    },
+    "hd": {
+      "mesh": "hd_m_7900",
+      "order": 1,
+      "vertices": 38021,
+      "triangles": 47125,
+      "weighted_bones": 197
+    },
+    "lg": {
+      "mesh": "lg_m_7900",
+      "order": 3,
+      "vertices": 34038,
+      "triangles": 49114,
+      "weighted_bones": 78
+    }
+  },
+  "method": "Decoded FLVER skin weights and XYZ rotations in degrees about bind-pose pivots.",
+  "limits": "Offline linear skinning only. No game, secondary physics or collision response.",
+  "edge_metric": "Each triangle contributes three edges. The 18 mm flag is a review aid.",
+  "contact_metric": "Selected noncoplanar triangle pairs crossing before physics. Regions use a >5% joint weight at any corner. Counts depend on tessellation.",
+  "bind_intersections": {
+    "skirt_thigh": 0,
+    "sash_thigh": 0,
+    "skirt_forearm_hand": 0,
+    "sleeve_forearm_hand": 0,
+    "veil_shoulder": 0
+  },
+  "samples": {
+    "elbow": {
+      "view_deg": 0,
+      "joint_xyz_deg": {
+        "Head": [
+          0,
+          30,
+          0
+        ],
+        "L_UpperArm": [
+          5,
+          0,
+          -24
+        ],
+        "R_UpperArm": [
+          -12,
+          0,
+          22
+        ],
+        "L_Forearm": [
+          68,
+          0,
+          -16
+        ],
+        "R_Forearm": [
+          30,
+          0,
+          15
+        ]
+      },
+      "edge_growth": {
+        "Lily_Gold_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_InkVeil_D": {
+          "max_mm": 22.3915,
+          "p999_mm": 12.3073,
+          "over_18mm": 8
+        },
+        "Lily_Liquid_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_Star_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_Veil_D": {
+          "max_mm": 31.7647,
+          "p999_mm": 22.0224,
+          "over_18mm": 43
+        },
+        "Lily_Bangs_D": {
+          "max_mm": 1.1001,
+          "p999_mm": 0.3676,
+          "over_18mm": 0
+        },
+        "Lily_Braid_D": {
+          "max_mm": 0.2528,
+          "p999_mm": 0.18,
+          "over_18mm": 0
+        },
+        "Lily_Eye_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_Face_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_Hair_D": {
+          "max_mm": 2.0466,
+          "p999_mm": 0.9485,
+          "over_18mm": 0
+        },
+        "Lily_InkBangs_D": {
+          "max_mm": 1.0622,
+          "p999_mm": 0.3435,
+          "over_18mm": 0
+        },
+        "Lily_InkBraid_D": {
+          "max_mm": 0.2531,
+          "p999_mm": 0.1859,
+          "over_18mm": 0
+        },
+        "Lily_InkFace_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_InkHair_D": {
+          "max_mm": 2.0616,
+          "p999_mm": 0.9109,
+          "over_18mm": 0
+        },
+        "Lily_InkUp_D": {
+          "max_mm": 21.912,
+          "p999_mm": 10.483,
+          "over_18mm": 22
+        },
+        "Lily_Up_D": {
+          "max_mm": 21.8152,
+          "p999_mm": 10.5126,
+          "over_18mm": 24
+        },
+        "Lily_Cloth_D": {
+          "max_mm": 8.7677,
+          "p999_mm": 5.3644,
+          "over_18mm": 0
+        },
+        "Lily_InkCloth_D": {
+          "max_mm": 8.9025,
+          "p999_mm": 5.4533,
+          "over_18mm": 0
+        },
+        "Lily_Down_D": {
+          "max_mm": 6.5516,
+          "p999_mm": 2.6552,
+          "over_18mm": 0
+        },
+        "Lily_InkDown_D": {
+          "max_mm": 7.219,
+          "p999_mm": 2.8164,
+          "over_18mm": 0
+        }
+      },
+      "max_edge_growth_mm": 31.7647,
+      "intersections": {
+        "skirt_thigh": 0,
+        "sash_thigh": 0,
+        "skirt_forearm_hand": 128,
+        "sleeve_forearm_hand": 0,
+        "veil_shoulder": 0
+      }
+    },
+    "stride": {
+      "view_deg": -50,
+      "joint_xyz_deg": {
+        "Spine2": [
+          0,
+          -10,
+          0
+        ],
+        "Head": [
+          0,
+          -26,
+          0
+        ],
+        "L_UpperArm": [
+          -16,
+          0,
+          -20
+        ],
+        "R_UpperArm": [
+          32,
+          0,
+          28
+        ],
+        "L_Forearm": [
+          15,
+          0,
+          0
+        ],
+        "R_Forearm": [
+          48,
+          0,
+          0
+        ],
+        "L_Thigh": [
+          42,
+          0,
+          0
+        ],
+        "R_Thigh": [
+          -17,
+          0,
+          0
+        ],
+        "L_Calf": [
+          -50,
+          0,
+          0
+        ],
+        "R_Calf": [
+          -16,
+          0,
+          0
+        ]
+      },
+      "edge_growth": {
+        "Lily_Gold_D": {
+          "max_mm": 1.654,
+          "p999_mm": 1.6534,
+          "over_18mm": 0
+        },
+        "Lily_InkVeil_D": {
+          "max_mm": 18.2466,
+          "p999_mm": 11.0395,
+          "over_18mm": 4
+        },
+        "Lily_Liquid_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_Star_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_Veil_D": {
+          "max_mm": 27.6267,
+          "p999_mm": 18.7374,
+          "over_18mm": 25
+        },
+        "Lily_Bangs_D": {
+          "max_mm": 0.2505,
+          "p999_mm": 0.1486,
+          "over_18mm": 0
+        },
+        "Lily_Braid_D": {
+          "max_mm": 0.2423,
+          "p999_mm": 0.1722,
+          "over_18mm": 0
+        },
+        "Lily_Eye_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_Face_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_Hair_D": {
+          "max_mm": 1.0186,
+          "p999_mm": 0.4069,
+          "over_18mm": 0
+        },
+        "Lily_InkBangs_D": {
+          "max_mm": 0.261,
+          "p999_mm": 0.1496,
+          "over_18mm": 0
+        },
+        "Lily_InkBraid_D": {
+          "max_mm": 0.2563,
+          "p999_mm": 0.1716,
+          "over_18mm": 0
+        },
+        "Lily_InkFace_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_InkHair_D": {
+          "max_mm": 1.0112,
+          "p999_mm": 0.4148,
+          "over_18mm": 0
+        },
+        "Lily_InkUp_D": {
+          "max_mm": 18.954,
+          "p999_mm": 8.8184,
+          "over_18mm": 10
+        },
+        "Lily_Up_D": {
+          "max_mm": 18.8686,
+          "p999_mm": 8.8232,
+          "over_18mm": 10
+        },
+        "Lily_Cloth_D": {
+          "max_mm": 7.9996,
+          "p999_mm": 5.5743,
+          "over_18mm": 0
+        },
+        "Lily_InkCloth_D": {
+          "max_mm": 8.0931,
+          "p999_mm": 5.5906,
+          "over_18mm": 0
+        },
+        "Lily_Down_D": {
+          "max_mm": 14.9715,
+          "p999_mm": 5.6922,
+          "over_18mm": 0
+        },
+        "Lily_InkDown_D": {
+          "max_mm": 15.2914,
+          "p999_mm": 5.9155,
+          "over_18mm": 0
+        }
+      },
+      "max_edge_growth_mm": 27.6267,
+      "intersections": {
+        "skirt_thigh": 195,
+        "sash_thigh": 38,
+        "skirt_forearm_hand": 286,
+        "sleeve_forearm_hand": 0,
+        "veil_shoulder": 0
+      }
+    },
+    "turn": {
+      "view_deg": 166,
+      "joint_xyz_deg": {
+        "Spine2": [
+          2,
+          -12,
+          0
+        ],
+        "Head": [
+          0,
+          -20,
+          0
+        ],
+        "L_UpperArm": [
+          22,
+          0,
+          -30
+        ],
+        "R_UpperArm": [
+          -24,
+          0,
+          14
+        ],
+        "L_Forearm": [
+          52,
+          0,
+          0
+        ],
+        "R_Forearm": [
+          13,
+          0,
+          0
+        ],
+        "L_Thigh": [
+          -15,
+          0,
+          0
+        ],
+        "R_Thigh": [
+          32,
+          0,
+          0
+        ],
+        "L_Calf": [
+          -14,
+          0,
+          0
+        ],
+        "R_Calf": [
+          -34,
+          0,
+          0
+        ]
+      },
+      "edge_growth": {
+        "Lily_Gold_D": {
+          "max_mm": 2.299,
+          "p999_mm": 2.2812,
+          "over_18mm": 0
+        },
+        "Lily_InkVeil_D": {
+          "max_mm": 13.3014,
+          "p999_mm": 6.8488,
+          "over_18mm": 0
+        },
+        "Lily_Liquid_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_Star_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_Veil_D": {
+          "max_mm": 21.34,
+          "p999_mm": 13.5191,
+          "over_18mm": 4
+        },
+        "Lily_Bangs_D": {
+          "max_mm": 0.1826,
+          "p999_mm": 0.1138,
+          "over_18mm": 0
+        },
+        "Lily_Braid_D": {
+          "max_mm": 0.1819,
+          "p999_mm": 0.1286,
+          "over_18mm": 0
+        },
+        "Lily_Eye_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_Face_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_Hair_D": {
+          "max_mm": 0.7825,
+          "p999_mm": 0.3154,
+          "over_18mm": 0
+        },
+        "Lily_InkBangs_D": {
+          "max_mm": 0.2021,
+          "p999_mm": 0.1144,
+          "over_18mm": 0
+        },
+        "Lily_InkBraid_D": {
+          "max_mm": 0.1976,
+          "p999_mm": 0.1316,
+          "over_18mm": 0
+        },
+        "Lily_InkFace_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
+        "Lily_InkHair_D": {
+          "max_mm": 0.7744,
+          "p999_mm": 0.3261,
+          "over_18mm": 0
+        },
+        "Lily_InkUp_D": {
+          "max_mm": 14.4808,
+          "p999_mm": 6.6436,
+          "over_18mm": 0
+        },
+        "Lily_Up_D": {
+          "max_mm": 14.4129,
+          "p999_mm": 6.6319,
+          "over_18mm": 0
+        },
+        "Lily_Cloth_D": {
+          "max_mm": 7.0981,
+          "p999_mm": 4.8303,
+          "over_18mm": 0
+        },
+        "Lily_InkCloth_D": {
+          "max_mm": 7.2221,
+          "p999_mm": 4.8486,
+          "over_18mm": 0
+        },
+        "Lily_Down_D": {
+          "max_mm": 12.7985,
+          "p999_mm": 4.4637,
+          "over_18mm": 0
+        },
+        "Lily_InkDown_D": {
+          "max_mm": 13.085,
+          "p999_mm": 4.5533,
+          "over_18mm": 0
+        }
+      },
+      "max_edge_growth_mm": 21.34,
+      "intersections": {
+        "skirt_thigh": 180,
+        "sash_thigh": 0,
+        "skirt_forearm_hand": 713,
+        "sleeve_forearm_hand": 0,
+        "veil_shoulder": 0
+      }
+    }
+  },
+  "profile_sha256": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805"
+}

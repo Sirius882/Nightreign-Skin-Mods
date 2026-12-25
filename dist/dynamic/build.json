@@ -1,0 +1,409 @@
+{
+  "skin": "Lily-7900",
+  "model": 7900,
+  "heroSkinIds": [
+    1720001,
+    1720101,
+    1720201,
+    1720301,
+    1720401,
+    1720501,
+    1720601,
+    1720701,
+    1720801,
+    1720901
+  ],
+  "source": 5050,
+  "credit": "鸣潮 / 1010浣",
+  "meshes": [
+    {
+      "Part": "bd",
+      "Atlas": "Bangs",
+      "Material": 0,
+      "Vertices": 17293,
+      "Faces": 27676
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Hair",
+      "Material": 1,
+      "Vertices": 20659,
+      "Faces": 35196
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Face",
+      "Material": 2,
+      "Vertices": 6663,
+      "Faces": 10252
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Up",
+      "Material": 3,
+      "Vertices": 12686,
+      "Faces": 14728
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Braid",
+      "Material": 4,
+      "Vertices": 7809,
+      "Faces": 13536
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Eye",
+      "Material": 5,
+      "Vertices": 1188,
+      "Faces": 1670
+    },
+    {
+      "Part": "hd",
+      "Atlas": "Cloth",
+      "Material": 0,
+      "Vertices": 19022,
+      "Faces": 23636
+    },
+    {
+      "Part": "am",
+      "Atlas": "Veil",
+      "Material": 0,
+      "Vertices": 4831,
+      "Faces": 6936
+    },
+    {
+      "Part": "am",
+      "Atlas": "Gold",
+      "Material": 1,
+      "Vertices": 1002,
+      "Faces": 888
+    },
+    {
+      "Part": "am",
+      "Atlas": "Liquid",
+      "Material": 2,
+      "Vertices": 204,
+      "Faces": 192
+    },
+    {
+      "Part": "am",
+      "Atlas": "Star",
+      "Material": 3,
+      "Vertices": 1318,
+      "Faces": 1276
+    },
+    {
+      "Part": "lg",
+      "Atlas": "Down",
+      "Material": 0,
+      "Vertices": 17058,
+      "Faces": 24638
+    },
+    {
+      "Part": "bd",
+      "Atlas": "InkBangs",
+      "Material": 6,
+      "Vertices": 17229,
+      "Faces": 27454
+    },
+    {
+      "Part": "bd",
+      "Atlas": "InkHair",
+      "Material": 7,
+      "Vertices": 20594,
+      "Faces": 34802
+    },
+    {
+      "Part": "bd",
+      "Atlas": "InkFace",
+      "Material": 8,
+      "Vertices": 2088,
+      "Faces": 3300
+    },
+    {
+      "Part": "bd",
+      "Atlas": "InkUp",
+      "Material": 9,
+      "Vertices": 12628,
+      "Faces": 14677
+    },
+    {
+      "Part": "bd",
+      "Atlas": "InkBraid",
+      "Material": 10,
+      "Vertices": 7783,
+      "Faces": 13425
+    },
+    {
+      "Part": "hd",
+      "Atlas": "InkCloth",
+      "Material": 1,
+      "Vertices": 18999,
+      "Faces": 23489
+    },
+    {
+      "Part": "am",
+      "Atlas": "InkVeil",
+      "Material": 4,
+      "Vertices": 3356,
+      "Faces": 6680
+    },
+    {
+      "Part": "lg",
+      "Atlas": "InkDown",
+      "Material": 1,
+      "Vertices": 16980,
+      "Faces": 24476
+    }
+  ],
+  "triangles": 308927,
+  "nodes": 556,
+  "chains": 58,
+  "chainNodes": 219,
+  "colliders": 114,
+  "cloth": {
+    "name": "lily-skirt",
+    "vertices": 480,
+    "triangles": 880,
+    "pinned": 40,
+    "bones": 100,
+    "colliders": [
+      "LUpperArm",
+      "LForearm",
+      "LPalm",
+      "RUpperArm",
+      "RForearm",
+      "RPalm",
+      "Section0",
+      "Section1",
+      "Section2",
+      "Section3",
+      "Section4",
+      "Section5",
+      "Section6",
+      "Section7",
+      "LLeg0",
+      "LLeg1",
+      "LLeg2",
+      "LLeg3",
+      "LCalf",
+      "RLeg0",
+      "RLeg1",
+      "RLeg2",
+      "RLeg3",
+      "RCalf"
+    ],
+    "restLimits": 49,
+    "veil": {
+      "name": "lily-veil",
+      "vertices": 297,
+      "triangles": 480,
+      "pinned": 13,
+      "bones": 84,
+      "colliders": [
+        "LUpperArmVeil",
+        "LForearmVeil",
+        "LPalmVeil",
+        "RUpperArmVeil",
+        "RForearmVeil",
+        "RPalmVeil",
+        "Section0",
+        "Section1",
+        "Section2",
+        "Section3",
+        "Section4",
+        "Section5",
+        "Section6",
+        "Section7",
+        "NeckBase",
+        "Scalp",
+        "LLeg0",
+        "LLeg1",
+        "LLeg2",
+        "LLeg3",
+        "LCalf",
+        "RLeg0",
+        "RLeg1",
+        "RLeg2",
+        "RLeg3",
+        "RCalf",
+        "VeilYokeL",
+        "VeilWingL",
+        "VeilCuffL",
+        "VeilYokeR",
+        "VeilWingR",
+        "VeilCuffR"
+      ],
+      "restLimits": 24,
+      "freePanels": 2,
+      "freeRows": 18
+    }
+  },
+  "expressions": {
+    "name": "lily",
+    "keys": 14,
+    "clips": 15,
+    "meshes": 2,
+    "vertices": 7851,
+    "deltas": 67087,
+    "skinIds": [
+      1720001,
+      1720101,
+      1720201,
+      1720301,
+      1720401,
+      1720501,
+      1720601,
+      1720701,
+      1720801,
+      1720901
+    ]
+  },
+  "sha256": {
+    "am_m_5050.partsbnd.dcx": "02d7541842af444a979c453989186d99c7a88c4031cdbf124a5c7810c6e5acee",
+    "bd_m_5050.partsbnd.dcx": "5ed3fd9a7968fb41da092efb9c4a11345ea0e2bbe93e37e22d5541834346b8d5",
+    "hd_m_5050.partsbnd.dcx": "e2d733c28d13eb0993a4d4a1081e9fd61e79187bb8528164c2f5d2e894067b13",
+    "lg_m_5050.partsbnd.dcx": "e4010cbd01ea8c442b1544edbf2ebbe2e75e74d607a0df061bd17cb0affcb2dd"
+  },
+  "lighting": {
+    "material": "C[c4911]_FaceBody_Fever.matxml",
+    "shader": "C[AMSN]_Glow.spx",
+    "revision": 4,
+    "veilFabric": {
+      "fabric": "matte",
+      "seed": 771870909,
+      "smoothness": [
+        13,
+        29
+      ],
+      "threadPitch": [
+        4.85,
+        5.65
+      ],
+      "foldContrast": 0.73,
+      "lift": [
+        5.0,
+        5.0,
+        9.0
+      ],
+      "highlightGuard": 14,
+      "normalRelief": 3.6,
+      "seamPad": 20
+    },
+    "linearFill": {
+      "Face": 1.04,
+      "Eye": 1.28,
+      "Bangs": 1.32,
+      "Hair": 1.32,
+      "Braid": 1.28,
+      "Up": 1.1,
+      "Cloth": 1.04,
+      "Veil": 1.14,
+      "Down": 1.07,
+      "Gold": 0.86,
+      "Liquid": 1.0,
+      "InkFace": 1.03,
+      "InkBangs": 1.03,
+      "InkHair": 1.03,
+      "InkUp": 1.03,
+      "InkBraid": 1.03,
+      "InkCloth": 1.03,
+      "InkDown": 1.03,
+      "InkVeil": 1.03
+    },
+    "linearDiffuse": {
+      "Face": 0.16,
+      "Eye": 0.13,
+      "Bangs": 0.19,
+      "Hair": 0.2,
+      "Braid": 0.22,
+      "Up": 0.24,
+      "Cloth": 0.25,
+      "Veil": 0.23,
+      "Down": 0.18,
+      "Gold": 0.49,
+      "Liquid": 0.33,
+      "InkFace": 0.15,
+      "InkBangs": 0.15,
+      "InkHair": 0.15,
+      "InkUp": 0.15,
+      "InkBraid": 0.15,
+      "InkCloth": 0.15,
+      "InkDown": 0.15,
+      "InkVeil": 0.15
+    },
+    "darkFabricLift": {
+      "Cloth": 1.55,
+      "Veil": 1.35,
+      "Up": 0.65,
+      "Down": 0.45,
+      "Gold": 0.35
+    },
+    "ink": {
+      "InkFace": [
+        114,
+        66,
+        73
+      ],
+      "InkBangs": [
+        72,
+        49,
+        88
+      ],
+      "InkHair": [
+        69,
+        46,
+        85
+      ],
+      "InkUp": [
+        66,
+        46,
+        60
+      ],
+      "InkBraid": [
+        74,
+        51,
+        81
+      ],
+      "InkCloth": [
+        29,
+        21,
+        36
+      ],
+      "InkDown": [
+        90,
+        54,
+        65
+      ],
+      "InkVeil": [
+        38,
+        26,
+        48
+      ]
+    },
+    "samplerGain": [
+      12.0,
+      12.0,
+      12.0
+    ],
+    "unchanged": [
+      "Star"
+    ],
+    "skinTint": [
+      1.1200000047683716,
+      0.925000011920929,
+      0.875
+    ],
+    "hairSamplerGain": [
+      0.9829192161560059,
+      1.2038377523422241,
+      1.305438756942749
+    ],
+    "overrides": {
+      "Bangs": "C[c4670]_Horn_em.matxml",
+      "Hair": "C[c4670]_Horn_em.matxml",
+      "Braid": "C[c4670]_Horn_em.matxml"
+    }
+  }
+}

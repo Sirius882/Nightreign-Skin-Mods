@@ -1,0 +1,605 @@
+# Clips each face situation picks from at random: asset[,asset] TAB kind TAB clip[*weight] TAB ...
+# 1 standing, 2 attack, 3 HP loss, 4 skill/ult, 5 HP 0, 6 revived, 7 roll/backstep, 8 sprint, 9 drink, 10 empty flask,
+# 11 gesture, 12 low HP, 13 bored. 0 (moving) and unlisted kinds keep the asset's own trigger clip; kinds are in events.tsv.
+# Gestures: "gesture TAB group TAB GestureParam rows"; kind "11:group" is that group's list. Rows in no group, or an
+# asset without the list, use the plain 11. Row names: Tools/Nightreign-Regulation-CLI (GestureParam).
+gesture	行礼	0,1,2,3,4,5,10,131
+gesture	招呼	6,7,8,23,114,130,135,137
+gesture	欢喜	60,70,71,72,133
+gesture	得意	9,73
+gesture	威风	50,51,52,53,54,111,136
+gesture	指引	20,21,22
+gesture	慌张	24,25,134
+gesture	悲伤	40,41,80,101,132,138
+gesture	闭目	94,100,103,104,105,106,108,109,112,113,115,116
+gesture	闲坐	91,92,93,95
+gesture	畏缩	90,97
+gesture	思索	30
+gesture	惊叹	102,140,141
+gesture	不屑	98
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	1	基础*4	微笑
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	2	怒*2	认真*2	得意
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	3	慌张*2	害怕	怒
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	4	得意*2	认真	大笑
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	5	闭眼
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	6	惊	微笑
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	7	认真*2	张嘴
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	8	认真*2	基础
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	9	微笑*2	张嘴
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	10	悲	慌张
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11	微笑*2	笑	基础
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:行礼	微笑*2	闭眼	基础
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:招呼	笑*2	微笑	眨眼
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:欢喜	大笑*2	笑
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:得意	得意*2	眨眼
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:威风	认真*2	怒	得意
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:指引	认真*2	得意
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:慌张	慌张*2	惊
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:悲伤	悲*2	害怕
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:闭目	闭眼
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:闲坐	无聊*2	微笑	基础
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:畏缩	害怕*2	慌张
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:思索	认真	无聊
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:惊叹	张嘴*2	惊
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	11:不屑	无聊	得意
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	12	害怕	悲	慌张
+cantarella,chisa,daniya-black,daniya-white,feixue,huonuonuo,xigelika,younuo,yuechenshuang,suoming,fuludelisi,katixiya,aimisi,aimisi-yeyong	13	无聊*3	张嘴
+hiro	1	基础*4	和缓
+hiro	2	怒*2	认真*2	敌意	呵斥
+hiro	3	苦恼*3	恐怖
+hiro	4	指认*2	坏笑	认真	斥责
+hiro	5	闭眼
+hiro	6	惊	和缓
+hiro	7	认真*2	惊
+hiro	8	认真*2	基础
+hiro	9	和缓*2	喜
+hiro	10	苦恼	嫌弃
+hiro	11	喜*2	笑眼	眨眼	坏笑
+hiro	11:行礼	和缓*2	闭眼	基础
+hiro	11:招呼	喜*2	笑眼	眨眼
+hiro	11:欢喜	喜*2	笑眼
+hiro	11:得意	坏笑*2	自证
+hiro	11:威风	认真*2	敌意	呵斥
+hiro	11:指引	指认*2	认真
+hiro	11:慌张	苦恼*2	惊
+hiro	11:悲伤	悲*2	崩溃	苦恼
+hiro	11:闭目	闭眼*3	和缓
+hiro	11:闲坐	半眼	和缓	基础
+hiro	11:畏缩	恐怖*2	苦恼
+hiro	11:思索	思考
+hiro	11:惊叹	惊
+hiro	11:不屑	嫌弃*2	半眼
+hiro	12	苦恼	悲	恐怖
+hiro	13	半眼*2	思考	嫌弃
+xiaoyu	1	基础*4	微笑
+xiaoyu	2	生气*2	认真*2	喊
+xiaoyu	3	吃痛*3	难过
+xiaoyu	4	喊*2	得意	认真
+xiaoyu	5	闭眼
+xiaoyu	6	惊讶	微笑
+xiaoyu	7	认真*2	张嘴
+xiaoyu	8	认真*2	基础
+xiaoyu	9	微笑*2	开心
+xiaoyu	10	难过	惊讶
+xiaoyu	11	开心*2	笑眼	眨眼	害羞
+xiaoyu	11:行礼	微笑*2	闭眼	害羞
+xiaoyu	11:招呼	开心*2	微笑	眨眼
+xiaoyu	11:欢喜	开心*2	笑眼
+xiaoyu	11:得意	得意*2	眨眼
+xiaoyu	11:威风	认真*2	喊
+xiaoyu	11:指引	认真*2	得意
+xiaoyu	11:慌张	惊讶*2	害羞
+xiaoyu	11:悲伤	难过*2	吃痛
+xiaoyu	11:闭目	闭眼
+xiaoyu	11:闲坐	微笑	基础	张嘴
+xiaoyu	11:畏缩	难过	吃痛
+xiaoyu	11:思索	认真
+xiaoyu	11:惊叹	惊讶	张嘴
+xiaoyu	11:不屑	生气	得意
+xiaoyu	12	吃痛	难过
+xiaoyu	13	张嘴
+xinyuehu,xinyuehu_shen	1	基础*4	微笑
+xinyuehu,xinyuehu_shen	2	怒*2	认真*2	得意
+xinyuehu,xinyuehu_shen	3	慌张*2	害怕	怒
+xinyuehu,xinyuehu_shen	4	得意*2	认真	大笑
+xinyuehu,xinyuehu_shen	5	闭眼
+xinyuehu,xinyuehu_shen	6	惊	微笑
+xinyuehu,xinyuehu_shen	7	认真*2	张嘴
+xinyuehu,xinyuehu_shen	8	认真*2	基础
+xinyuehu,xinyuehu_shen	9	微笑*2	张嘴
+xinyuehu,xinyuehu_shen	10	悲	慌张
+xinyuehu,xinyuehu_shen	11	微笑*2	笑	基础
+xinyuehu,xinyuehu_shen	11:行礼	微笑*2	闭眼	基础
+xinyuehu,xinyuehu_shen	11:招呼	笑*2	微笑	眨眼
+xinyuehu,xinyuehu_shen	11:欢喜	大笑*2	笑
+xinyuehu,xinyuehu_shen	11:得意	得意*2	眨眼
+xinyuehu,xinyuehu_shen	11:威风	认真*2	怒	得意
+xinyuehu,xinyuehu_shen	11:指引	认真*2	得意
+xinyuehu,xinyuehu_shen	11:慌张	慌张*2	惊
+xinyuehu,xinyuehu_shen	11:悲伤	悲*2	害怕
+xinyuehu,xinyuehu_shen	11:闭目	闭眼
+xinyuehu,xinyuehu_shen	11:闲坐	无聊*2	微笑	基础
+xinyuehu,xinyuehu_shen	11:畏缩	害怕*2	慌张
+xinyuehu,xinyuehu_shen	11:思索	认真	无聊
+xinyuehu,xinyuehu_shen	11:惊叹	张嘴*2	惊
+xinyuehu,xinyuehu_shen	11:不屑	无聊	得意
+xinyuehu,xinyuehu_shen	12	害怕	悲	慌张
+xinyuehu,xinyuehu_shen	13	无聊*3	张嘴
+selestia	1	Basic facial*4	Nagomi	Niko
+selestia	2	Angry*2	Gyao	Doya
+selestia	3	Awawa*2	Surprised	Kimo
+selestia	4	Doya*2	Mesugaki	Gyao	Kirakira
+selestia	5	Close eye
+selestia	6	Surprised	Niko
+selestia	7	Jito	Basic facial
+selestia	8	Doya	Basic facial
+selestia	9	Nagomi*2	Niko
+selestia	10	Sad	O_O
+selestia	11	Smile*2	Niko	Wink	Hau	Heart
+selestia	11:行礼	Nagomi*2	Close eye	Smile
+selestia	11:招呼	Smile*2	Niko	Wink
+selestia	11:欢喜	Kirakira*2	Niko	Heart
+selestia	11:得意	Doya*2	Mesugaki	Good
+selestia	11:威风	Doya	Angry	Gyao
+selestia	11:指引	Doya	Good
+selestia	11:慌张	Awawa*2	Confused	Hau
+selestia	11:悲伤	Sad
+selestia	11:闭目	Close eye*2	Nagomi
+selestia	11:闲坐	Daru*2	Nagomi	Neko
+selestia	11:畏缩	Awawa	Sad	Hau
+selestia	11:思索	Jito	Confused
+selestia	11:惊叹	O_O	Surprised	Kirakira
+selestia	11:不屑	Jito*2	Doya
+selestia	12	Sad	Awawa
+selestia	13	Daru*2	Jito	O_O	Neko
+airi-r14-source	1	Source default*4	Face_Open
+airi-r14-source	2	Face_RockNRoll*2	Face_Fist	Face_Hate
+airi-r14-source	3	Face_Panic*2	Face_Sad
+airi-r14-source	4	Face_RockNRoll	Face_Point	Face_Happy
+airi-r14-source	5	Face_Sad
+airi-r14-source	6	Face_Happy	Face_Point
+airi-r14-source	7	Source default	Face_Gun
+airi-r14-source	8	Source default*2	Face_RockNRoll
+airi-r14-source	9	Face_Open*2	Face_Peace
+airi-r14-source	10	Face_Sad	Face_Tired
+airi-r14-source	11	Face_Happy	Face_Peace	Face_Open	Face_Heart	Face_Point
+airi-r14-source	11:行礼	Face_Shy	Face_Happy	Source default
+airi-r14-source	11:招呼	Face_Happy*2	Face_Peace	Face_Open
+airi-r14-source	11:欢喜	Face_Happy*2	Face_Heart	Face_RockNRoll
+airi-r14-source	11:得意	Face_Thumbs up*2	Face_Gun	Face_Peace
+airi-r14-source	11:威风	Face_Fist*2	Face_RockNRoll
+airi-r14-source	11:指引	Face_Point
+airi-r14-source	11:慌张	Face_Panic
+airi-r14-source	11:悲伤	Face_Sad*2	Face_Tired
+airi-r14-source	11:闭目	Face_Tired	Face_Shy
+airi-r14-source	11:闲坐	Face_Tired	Source default	Face_Open
+airi-r14-source	11:畏缩	Face_Panic	Face_Sad
+airi-r14-source	11:思索	Source default	Face_Tired
+airi-r14-source	11:惊叹	Face_Open
+airi-r14-source	11:不屑	Face_Hate
+airi-r14-source	12	Face_Panic	Face_Tired	Face_Sad
+airi-r14-source	13	Face_Tired*2	Face_Thumbs up	Face_Shy
+eku7811-source	1	Source default*4	Smile 2	Chill
+eku7811-source	2	Angry*2	Angry 3*2
+eku7811-source	3	Shocked*2	Cry	Confused
+eku7811-source	4	Excited*2	Satisfied	Joy
+eku7811-source	5	Depressed
+eku7811-source	6	Smile	Confused 2
+eku7811-source	7	Angry 3	Source default
+eku7811-source	8	Source default	Satisfied
+eku7811-source	9	Smile	Satisfied	Chill
+eku7811-source	10	Cry	Shocked
+eku7811-source	11	Joy	Smile	Wink	Wink 2	Wink 3	Excited
+eku7811-source	11:行礼	Smile 2*2	Satisfied	Chill
+eku7811-source	11:招呼	Smile*2	Joy	Wink
+eku7811-source	11:欢喜	Excited*2	Joy
+eku7811-source	11:得意	Satisfied*2	Wink 3
+eku7811-source	11:威风	Angry	Excited
+eku7811-source	11:指引	Curious	Satisfied
+eku7811-source	11:慌张	Confused*2	Shocked
+eku7811-source	11:悲伤	Depressed	Cry	Cry 2
+eku7811-source	11:闭目	Chill
+eku7811-source	11:闲坐	Chill*2	Blank
+eku7811-source	11:畏缩	Shocked	Cry
+eku7811-source	11:思索	Puzzled*2	Curious
+eku7811-source	11:惊叹	Shocked	Curious
+eku7811-source	11:不屑	Puzzled	Angry 3
+eku7811-source	12	Cry 2	Cry	Puzzled
+eku7811-source	13	Blank*2	Chill	Curious	Puzzled
+manuka7814-source	1	Source default*4	Nagomi
+manuka7814-source	2	Angry*2	Niyari
+manuka7814-source	3	O_O*2	Despair
+manuka7814-source	4	Joy 2	Niyari
+manuka7814-source	5	Despair
+manuka7814-source	6	Nagomi	O_O
+manuka7814-source	7	Angry	Source default
+manuka7814-source	8	Source default	Niyari
+manuka7814-source	9	Nagomi
+manuka7814-source	10	Despair	O_O
+manuka7814-source	11	Joy 2*2	Niyari	Nagomi
+manuka7814-source	11:行礼	Nagomi*2	Source default
+manuka7814-source	11:招呼	Joy 2*2	Nagomi
+manuka7814-source	11:欢喜	Joy 2
+manuka7814-source	11:得意	Niyari
+manuka7814-source	11:威风	Angry	Niyari
+manuka7814-source	11:指引	Source default	Niyari
+manuka7814-source	11:慌张	O_O
+manuka7814-source	11:悲伤	Despair
+manuka7814-source	11:闭目	Nagomi
+manuka7814-source	11:闲坐	Nagomi	Source default
+manuka7814-source	11:畏缩	O_O	Despair
+manuka7814-source	11:思索	Source default
+manuka7814-source	11:惊叹	O_O
+manuka7814-source	11:不屑	Niyari
+manuka7814-source	12	Despair
+manuka7814-source	13	O_O	Nagomi
+luluka7816-source	1	neutral*4	shy
+luluka7816-source	2	angry
+luluka7816-source	3	amazed	sad
+luluka7816-source	4	happy	angry
+luluka7816-source	5	blink*2	sad
+luluka7816-source	6	amazed	happy
+luluka7816-source	7	angry	neutral
+luluka7816-source	8	neutral
+luluka7816-source	9	happy	shy
+luluka7816-source	10	sad
+luluka7816-source	11	happy*2	shy
+luluka7816-source	11:行礼	shy*2	neutral
+luluka7816-source	11:招呼	happy*2	shy
+luluka7816-source	11:欢喜	happy*2	amazed
+luluka7816-source	11:得意	happy	shy
+luluka7816-source	11:威风	angry
+luluka7816-source	11:指引	neutral
+luluka7816-source	11:慌张	amazed
+luluka7816-source	11:悲伤	sad
+luluka7816-source	11:闭目	blink
+luluka7816-source	11:闲坐	neutral	shy
+luluka7816-source	11:畏缩	sad	amazed
+luluka7816-source	11:思索	neutral
+luluka7816-source	11:惊叹	amazed
+luluka7816-source	11:不屑	angry
+luluka7816-source	12	sad
+luluka7816-source	13	shy	blink
+
+claude	1	基础*4	微笑
+claude	2	怒*2	认真*2	得意
+claude	3	慌张*2	害怕	怒
+claude	4	得意*2	认真	大笑
+claude	5	闭眼
+claude	6	惊	微笑
+claude	7	认真*2	张嘴
+claude	8	认真*2	基础
+claude	9	微笑*2	张嘴
+claude	10	悲	慌张
+claude	11	微笑*2	笑	基础
+claude	11:行礼	微笑*2	闭眼	基础
+claude	11:招呼	笑*2	微笑	眨眼
+claude	11:欢喜	大笑*2	笑
+claude	11:得意	得意*2	眨眼
+claude	11:威风	认真*2	怒	得意
+claude	11:指引	认真*2	得意
+claude	11:慌张	慌张*2	惊
+claude	11:悲伤	悲*2	害怕
+claude	11:闭目	闭眼
+claude	11:闲坐	无聊*2	微笑	基础
+claude	11:畏缩	害怕*2	慌张
+claude	11:思索	认真	无聊
+claude	11:惊叹	张嘴*2	惊
+claude	11:不屑	无聊	得意
+claude	12	害怕	悲	慌张
+claude	13	无聊*3	张嘴
+
+jsspsi	0	静止
+jsspsi	1	静止
+jsspsi	2	静止
+jsspsi	3	战斗
+jsspsi	4	战斗
+jsspsi	5	战斗
+jsspsi	7	眨眼
+jsspsi	9	收礼
+jsspsi	11	收礼
+jsspsi	13	眨眼
+
+feibi,FeibiMelodia-7855	1	基础*4	微笑
+feibi,FeibiMelodia-7855	2	怒*2	认真*2	得意
+feibi,FeibiMelodia-7855	3	慌张*2	害怕	怒
+feibi,FeibiMelodia-7855	4	得意*2	认真	大笑
+feibi,FeibiMelodia-7855	5	闭眼
+feibi,FeibiMelodia-7855	6	惊	微笑
+feibi,FeibiMelodia-7855	7	认真*2	张嘴
+feibi,FeibiMelodia-7855	8	认真*2	基础
+feibi,FeibiMelodia-7855	9	微笑*2	张嘴
+feibi,FeibiMelodia-7855	10	悲	慌张
+feibi,FeibiMelodia-7855	11	微笑*2	笑	基础
+feibi,FeibiMelodia-7855	11:行礼	微笑*2	闭眼	基础
+feibi,FeibiMelodia-7855	11:招呼	笑*2	微笑	眨眼
+feibi,FeibiMelodia-7855	11:欢喜	大笑*2	笑
+feibi,FeibiMelodia-7855	11:得意	得意*2	眨眼
+feibi,FeibiMelodia-7855	11:威风	认真*2	怒	得意
+feibi,FeibiMelodia-7855	11:指引	认真*2	得意
+feibi,FeibiMelodia-7855	11:慌张	慌张*2	惊
+feibi,FeibiMelodia-7855	11:悲伤	悲*2	害怕
+feibi,FeibiMelodia-7855	11:闭目	闭眼
+feibi,FeibiMelodia-7855	11:闲坐	无聊*2	微笑	基础
+feibi,FeibiMelodia-7855	11:畏缩	害怕*2	慌张
+feibi,FeibiMelodia-7855	11:思索	认真	无聊
+feibi,FeibiMelodia-7855	11:惊叹	张嘴*2	惊
+feibi,FeibiMelodia-7855	11:不屑	无聊	得意
+feibi,FeibiMelodia-7855	12	害怕	悲	慌张
+feibi,FeibiMelodia-7855	13	无聊*3	张嘴
+
+dafeiyu	1	基础*4	微笑
+dafeiyu	2	怒*2	认真*2	得意
+dafeiyu	3	慌张*2	害怕	怒
+dafeiyu	4	得意*2	认真	大笑
+dafeiyu	5	闭眼
+dafeiyu	6	惊	微笑
+dafeiyu	7	认真*2	张嘴
+dafeiyu	8	认真*2	基础
+dafeiyu	9	微笑*2	张嘴
+dafeiyu	10	悲	慌张
+dafeiyu	11	微笑*2	笑	基础
+dafeiyu	11:行礼	微笑*2	闭眼	基础
+dafeiyu	11:招呼	笑*2	微笑	眨眼
+dafeiyu	11:欢喜	大笑*2	笑
+dafeiyu	11:得意	得意*2	眨眼
+dafeiyu	11:威风	认真*2	怒	得意
+dafeiyu	11:指引	认真*2	得意
+dafeiyu	11:慌张	慌张*2	惊
+dafeiyu	11:悲伤	悲*2	害怕
+dafeiyu	11:闭目	闭眼
+dafeiyu	11:闲坐	无聊*2	微笑	基础
+dafeiyu	11:畏缩	害怕*2	慌张
+dafeiyu	11:思索	认真	无聊
+dafeiyu	11:惊叹	张嘴*2	惊
+dafeiyu	11:不屑	无聊	得意
+dafeiyu	12	害怕	悲	慌张
+dafeiyu	13	无聊*3	张嘴
+libra	1	基础*4	微笑
+libra	2	怒*2	认真*2	得意
+libra	3	慌张*2	害怕	怒
+libra	4	得意*2	认真	大笑
+libra	5	闭眼
+libra	6	惊	微笑
+libra	7	认真*2	张嘴
+libra	8	认真*2	基础
+libra	9	微笑*2	张嘴
+libra	10	悲	慌张
+libra	11	微笑*2	笑	基础
+libra	11:行礼	微笑*2	闭眼	基础
+libra	11:招呼	笑*2	微笑	眨眼
+libra	11:欢喜	大笑*2	笑
+libra	11:得意	得意*2	眨眼
+libra	11:威风	认真*2	怒	得意
+libra	11:指引	认真*2	得意
+libra	11:慌张	慌张*2	惊
+libra	11:悲伤	悲*2	害怕
+libra	11:闭目	闭眼
+libra	11:闲坐	无聊*2	微笑	基础
+libra	11:畏缩	害怕*2	慌张
+libra	11:思索	认真	无聊
+libra	11:惊叹	张嘴*2	惊
+libra	11:不屑	无聊	得意
+libra	12	害怕	悲	慌张
+libra	13	无聊*3	张嘴
+
+xiaowanzhou,xiaowanzhou_moonlit	1	基础*4	微笑
+xiaowanzhou,xiaowanzhou_moonlit	2	认真*2	基础*2	怒
+xiaowanzhou,xiaowanzhou_moonlit	3	慌张*2	害怕	怒
+xiaowanzhou,xiaowanzhou_moonlit	4	得意*2	认真	大笑
+xiaowanzhou,xiaowanzhou_moonlit	5	闭眼
+xiaowanzhou,xiaowanzhou_moonlit	6	惊	微笑
+xiaowanzhou,xiaowanzhou_moonlit	7	认真*2	张嘴
+xiaowanzhou,xiaowanzhou_moonlit	8	认真*2	基础
+xiaowanzhou,xiaowanzhou_moonlit	9	微笑*2	张嘴
+xiaowanzhou,xiaowanzhou_moonlit	10	悲	慌张
+xiaowanzhou,xiaowanzhou_moonlit	11	微笑*2	笑	基础
+xiaowanzhou,xiaowanzhou_moonlit	11:行礼	微笑*2	闭眼	基础
+xiaowanzhou,xiaowanzhou_moonlit	11:招呼	笑*2	微笑	眨眼
+xiaowanzhou,xiaowanzhou_moonlit	11:欢喜	大笑*2	笑
+xiaowanzhou,xiaowanzhou_moonlit	11:得意	得意*2	眨眼
+xiaowanzhou,xiaowanzhou_moonlit	11:威风	认真*2	怒	得意
+xiaowanzhou,xiaowanzhou_moonlit	11:指引	认真*2	得意
+xiaowanzhou,xiaowanzhou_moonlit	11:慌张	慌张*2	惊
+xiaowanzhou,xiaowanzhou_moonlit	11:悲伤	悲*2	害怕
+xiaowanzhou,xiaowanzhou_moonlit	11:闭目	闭眼
+xiaowanzhou,xiaowanzhou_moonlit	11:闲坐	无聊*2	微笑	基础
+xiaowanzhou,xiaowanzhou_moonlit	11:畏缩	害怕*2	慌张
+xiaowanzhou,xiaowanzhou_moonlit	11:思索	思索*2	认真	无聊
+xiaowanzhou,xiaowanzhou_moonlit	11:惊叹	张嘴*2	惊
+xiaowanzhou,xiaowanzhou_moonlit	11:不屑	无聊	得意
+xiaowanzhou,xiaowanzhou_moonlit	12	害怕	悲	慌张
+xiaowanzhou,xiaowanzhou_moonlit	13	无聊*3	张嘴
+xiaoke	0	静止
+xiaoke	1	静止
+xiaoke	2	静止
+xiaoke	3	生气
+xiaoke	4	生气
+xiaoke	5	生气
+xiaoke	7	眨眼
+xiaoke	9	开心
+xiaoke	11	开心
+xiaoke	13	眨眼
+luoxi	0	静止
+luoxi	1	静止
+luoxi	2	静止
+luoxi	3	生气
+luoxi	4	生气
+luoxi	5	生气
+luoxi	7	眨眼
+luoxi	9	开心
+luoxi	11	开心
+luoxi	13	眨眼
+endminf	0	静止
+endminf	1	静止
+endminf	2	静止
+endminf	3	生气
+endminf	4	生气
+endminf	5	生气
+endminf	7	眨眼
+endminf	9	开心
+endminf	11	开心
+endminf	13	眨眼
+shouanren	1	基础*4	微笑
+shouanren	2	怒*2	认真*2	得意
+shouanren	3	慌张*2	害怕	怒
+shouanren	4	得意*2	认真	大笑
+shouanren	5	闭眼
+shouanren	6	惊	微笑
+shouanren	7	认真*2	张嘴
+shouanren	8	认真*2	基础
+shouanren	9	微笑*2	张嘴
+shouanren	10	悲	慌张
+shouanren	11	微笑*2	笑	基础
+shouanren	11:行礼	微笑*2	闭眼	基础
+shouanren	11:招呼	笑*2	微笑	眨眼
+shouanren	11:欢喜	大笑*2	笑
+shouanren	11:得意	得意*2	眨眼
+shouanren	11:威风	认真*2	怒	得意
+shouanren	11:指引	认真*2	得意
+shouanren	11:慌张	慌张*2	惊
+shouanren	11:悲伤	悲*2	害怕
+shouanren	11:闭目	闭眼
+shouanren	11:闲坐	无聊*2	微笑	基础
+shouanren	11:畏缩	害怕*2	慌张
+shouanren	11:思索	认真	无聊
+shouanren	11:惊叹	张嘴*2	惊
+shouanren	11:不屑	无聊	得意
+shouanren	12	害怕	悲	慌张
+shouanren	13	无聊*3	张嘴
+hiro-kimono	1	基础
+hiro-kimono	2	基础
+hiro-kimono	3	慌张*2	害怕	怒
+hiro-kimono	4	得意*2	认真	大笑
+hiro-kimono	5	闭眼
+hiro-kimono	6	惊	微笑
+hiro-kimono	7	认真*2	张嘴
+hiro-kimono	8	认真*2	基础
+hiro-kimono	9	微笑*2	张嘴
+hiro-kimono	10	悲	慌张
+hiro-kimono	11	微笑*2	笑	基础
+hiro-kimono	11:行礼	微笑*2	闭眼	基础
+hiro-kimono	11:招呼	笑*2	微笑	眨眼
+hiro-kimono	11:欢喜	大笑*2	笑
+hiro-kimono	11:得意	得意*2	眨眼
+hiro-kimono	11:威风	认真*2	怒	得意
+hiro-kimono	11:指引	认真*2	得意
+hiro-kimono	11:慌张	慌张*2	惊
+hiro-kimono	11:悲伤	悲*2	害怕
+hiro-kimono	11:闭目	闭眼
+hiro-kimono	11:闲坐	无聊*2	微笑	基础
+hiro-kimono	11:畏缩	害羞	害怕
+hiro-kimono	11:思索	认真	无聊
+hiro-kimono	11:惊叹	张嘴*2	惊
+hiro-kimono	11:不屑	无聊	得意
+hiro-kimono	12	害怕	悲	慌张
+hiro-kimono	13	无聊*3	张嘴
+furina_pneuma,furina_ousia	1	基础*4	微笑
+furina_pneuma,furina_ousia	2	怒*2	认真*2	得意
+furina_pneuma,furina_ousia	3	慌张*2	害怕	怒
+furina_pneuma,furina_ousia	4	得意*2	认真	大笑
+furina_pneuma,furina_ousia	5	闭眼
+furina_pneuma,furina_ousia	6	惊	微笑
+furina_pneuma,furina_ousia	7	认真*2	张嘴
+furina_pneuma,furina_ousia	8	认真*2	基础
+furina_pneuma,furina_ousia	9	微笑*2	张嘴
+furina_pneuma,furina_ousia	10	悲	慌张
+furina_pneuma,furina_ousia	11	微笑*2	笑	基础
+furina_pneuma,furina_ousia	11:行礼	微笑*2	闭眼	基础
+furina_pneuma,furina_ousia	11:招呼	笑*2	微笑	眨眼
+furina_pneuma,furina_ousia	11:欢喜	大笑*2	笑
+furina_pneuma,furina_ousia	11:得意	得意*2	眨眼
+furina_pneuma,furina_ousia	11:威风	认真*2	怒	得意
+furina_pneuma,furina_ousia	11:指引	认真*2	得意
+furina_pneuma,furina_ousia	11:慌张	慌张*2	惊
+furina_pneuma,furina_ousia	11:悲伤	悲*2	害怕
+furina_pneuma,furina_ousia	11:闭目	闭眼
+furina_pneuma,furina_ousia	11:闲坐	无聊*2	微笑	基础
+furina_pneuma,furina_ousia	11:畏缩	害怕*2	慌张
+furina_pneuma,furina_ousia	11:思索	认真	无聊
+furina_pneuma,furina_ousia	11:惊叹	张嘴*2	惊
+furina_pneuma,furina_ousia	11:不屑	无聊	得意
+furina_pneuma,furina_ousia	12	害怕	悲	慌张
+furina_pneuma,furina_ousia	13	无聊*3	张嘴
+mika_full,mika_light	1	基础*4	微笑
+mika_full,mika_light	2	怒*2	认真*2	得意
+mika_full,mika_light	3	慌张*2	害怕	怒
+mika_full,mika_light	4	得意*2	认真	大笑
+mika_full,mika_light	5	闭眼
+mika_full,mika_light	6	惊	微笑
+mika_full,mika_light	7	认真*2	张嘴
+mika_full,mika_light	8	认真*2	基础
+mika_full,mika_light	9	微笑*2	张嘴
+mika_full,mika_light	10	悲	慌张
+mika_full,mika_light	11	微笑*2	笑	基础
+mika_full,mika_light	11:行礼	微笑*2	闭眼	基础
+mika_full,mika_light	11:招呼	笑*2	微笑	眨眼
+mika_full,mika_light	11:欢喜	大笑*2	笑
+mika_full,mika_light	11:得意	得意*2	眨眼
+mika_full,mika_light	11:威风	认真*2	怒	得意
+mika_full,mika_light	11:指引	认真*2	得意
+mika_full,mika_light	11:慌张	慌张*2	惊
+mika_full,mika_light	11:悲伤	悲*2	害怕
+mika_full,mika_light	11:闭目	闭眼
+mika_full,mika_light	11:闲坐	无聊*2	微笑	基础
+mika_full,mika_light	11:畏缩	害怕*2	慌张
+mika_full,mika_light	11:思索	认真	无聊
+mika_full,mika_light	11:惊叹	张嘴*2	惊
+mika_full,mika_light	11:不屑	无聊	得意
+mika_full,mika_light	12	害怕	悲	慌张
+mika_full,mika_light	13	无聊*3	张嘴
+eris_8716	1	基础*4	微笑
+eris_8716	2	怒*2	基础
+eris_8716	3	惊	悲
+eris_8716	4	怒	微笑
+eris_8716	5	闭眼
+eris_8716	6	惊	微笑
+eris_8716	7	基础	张嘴
+eris_8716	8	基础*3	怒
+eris_8716	9	微笑	张嘴
+eris_8716	10	悲	惊
+eris_8716	11	微笑	笑	基础
+eris_8716	11:行礼	微笑	闭眼	基础
+eris_8716	11:招呼	笑	微笑	眨眼
+eris_8716	11:欢喜	笑*2	微笑
+eris_8716	11:得意	微笑	眨眼
+eris_8716	11:威风	基础	怒
+eris_8716	11:指引	基础	微笑
+eris_8716	11:慌张	惊*2	悲
+eris_8716	11:悲伤	悲
+eris_8716	11:闭目	闭眼
+eris_8716	11:闲坐	基础*3	微笑
+eris_8716	11:畏缩	悲	惊
+eris_8716	11:思索	基础	微笑
+eris_8716	11:惊叹	张嘴	惊
+eris_8716	11:不屑	怒	基础
+eris_8716	12	悲	惊
+eris_8716	13	基础	微笑
+
+ashley_7862	1	基础*4	微笑
+ashley_7862	2	认真*2	基础*2	怒
+ashley_7862	3	慌张*2	害怕	怒
+ashley_7862	4	得意*2	认真	大笑
+ashley_7862	5	闭眼
+ashley_7862	6	惊	微笑
+ashley_7862	7	认真*2	张嘴
+ashley_7862	8	认真*2	基础
+ashley_7862	9	微笑*2	张嘴
+ashley_7862	10	悲	慌张
+ashley_7862	11	微笑*2	笑	基础
+ashley_7862	11:行礼	微笑*2	闭眼	基础
+ashley_7862	11:招呼	笑*2	微笑	眨眼
+ashley_7862	11:欢喜	大笑*2	笑
+ashley_7862	11:得意	得意*2	眨眼
+ashley_7862	11:威风	认真*2	怒	得意
+ashley_7862	11:指引	认真*2	得意
+ashley_7862	11:慌张	慌张*2	惊
+ashley_7862	11:悲伤	悲*2	害怕
+ashley_7862	11:闭目	闭眼
+ashley_7862	11:闲坐	无聊*2	微笑	基础
+ashley_7862	11:畏缩	害怕*2	慌张
+ashley_7862	11:思索	思索*2	认真	无聊
+ashley_7862	11:惊叹	张嘴*2	惊
+ashley_7862	11:不屑	无聊	得意
+ashley_7862	12	害怕	悲	慌张
+ashley_7862	13	无聊*3	张嘴

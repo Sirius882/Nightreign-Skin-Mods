@@ -1,0 +1,99 @@
+{
+  "model": "鳴潮_Lily",
+  "credit": "鸣潮 / 1010浣",
+  "source": "C:\\Users\\qhd\\Downloads\\莉莉\\莉莉1.05.pmx",
+  "reference": "E:\\NRChimi\\Launcher\\App\\Data\\Mods\\d1874da9dbf5d910c45c906665239c00\\payload\\mod\\parts",
+  "triangles": 160624,
+  "sections": [
+    {
+      "Part": "bd",
+      "Atlas": "Bangs",
+      "Material": 0,
+      "Vertices": 17293,
+      "Faces": 27676
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Hair",
+      "Material": 1,
+      "Vertices": 20659,
+      "Faces": 35196
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Face",
+      "Material": 2,
+      "Vertices": 6663,
+      "Faces": 10252
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Up",
+      "Material": 3,
+      "Vertices": 12686,
+      "Faces": 14728
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Braid",
+      "Material": 4,
+      "Vertices": 7809,
+      "Faces": 13536
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Eye",
+      "Material": 5,
+      "Vertices": 1188,
+      "Faces": 1670
+    },
+    {
+      "Part": "hd",
+      "Atlas": "Cloth",
+      "Material": 0,
+      "Vertices": 19022,
+      "Faces": 23636
+    },
+    {
+      "Part": "hd",
+      "Atlas": "Veil",
+      "Material": 1,
+      "Vertices": 4831,
+      "Faces": 6936
+    },
+    {
+      "Part": "lg",
+      "Atlas": "Down",
+      "Material": 0,
+      "Vertices": 17058,
+      "Faces": 24638
+    },
+    {
+      "Part": "am",
+      "Atlas": "Gold",
+      "Material": 0,
+      "Vertices": 1002,
+      "Faces": 888
+    },
+    {
+      "Part": "am",
+      "Atlas": "Liquid",
+      "Material": 1,
+      "Vertices": 204,
+      "Faces": 192
+    },
+    {
+      "Part": "am",
+      "Atlas": "Star",
+      "Material": 2,
+      "Vertices": 1318,
+      "Faces": 1276
+    }
+  ],
+  "sha256": {
+    "am_m_5050.partsbnd.dcx": "c4b2047d4ef419d92df6e9cc62a7e25503956d546043b9184d0433632323c4a2",
+    "bd_m_5050.partsbnd.dcx": "822e669dcc9968aeb9ef6105e531856b97dd91681085a4fa37f0dc26ca8c0cf2",
+    "hd_m_5050.partsbnd.dcx": "1cc8ef350060dbb644c81e494328cdc3fd025a803cc56c73453a02f73b115438",
+    "lg_m_5050.partsbnd.dcx": "5e8268dfac6a969756f64024e9b1c805394b913066046ef65c4b748203af6c1d"
+  }
+}

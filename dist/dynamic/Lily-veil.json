@@ -1,0 +1,196 @@
+{
+  "source": "43982578d5e8d407cf0535317309e332a3cf5988b2ee1704461828e915b464a2",
+  "updated": "9ec1dc62d56d2227f26d79aceb80d980247b7d02a70c0026f0aaea58f86dcafe",
+  "lighting": {
+    "material": "C[c4911]_FaceBody_Fever.matxml",
+    "shader": "C[AMSN]_Glow.spx",
+    "revision": 4,
+    "veilFabric": {
+      "fabric": "matte",
+      "seed": 771870909,
+      "smoothness": [
+        13,
+        29
+      ],
+      "threadPitch": [
+        4.85,
+        5.65
+      ],
+      "foldContrast": 0.73,
+      "lift": [
+        5.0,
+        5.0,
+        9.0
+      ],
+      "highlightGuard": 14,
+      "normalRelief": 3.6,
+      "seamPad": 20
+    },
+    "linearFill": {
+      "Face": 1.04,
+      "Eye": 1.28,
+      "Bangs": 1.32,
+      "Hair": 1.32,
+      "Braid": 1.28,
+      "Up": 1.1,
+      "Cloth": 1.04,
+      "Veil": 1.14,
+      "Down": 1.07,
+      "Gold": 0.86,
+      "Liquid": 1.0,
+      "InkFace": 1.03,
+      "InkBangs": 1.03,
+      "InkHair": 1.03,
+      "InkUp": 1.03,
+      "InkBraid": 1.03,
+      "InkCloth": 1.03,
+      "InkDown": 1.03,
+      "InkVeil": 1.03
+    },
+    "linearDiffuse": {
+      "Face": 0.16,
+      "Eye": 0.13,
+      "Bangs": 0.19,
+      "Hair": 0.2,
+      "Braid": 0.22,
+      "Up": 0.24,
+      "Cloth": 0.25,
+      "Veil": 0.23,
+      "Down": 0.18,
+      "Gold": 0.49,
+      "Liquid": 0.33,
+      "InkFace": 0.15,
+      "InkBangs": 0.15,
+      "InkHair": 0.15,
+      "InkUp": 0.15,
+      "InkBraid": 0.15,
+      "InkCloth": 0.15,
+      "InkDown": 0.15,
+      "InkVeil": 0.15
+    },
+    "darkFabricLift": {
+      "Cloth": 1.55,
+      "Veil": 1.35,
+      "Up": 0.65,
+      "Down": 0.45,
+      "Gold": 0.35
+    },
+    "ink": {
+      "InkFace": [
+        114,
+        66,
+        73
+      ],
+      "InkBangs": [
+        72,
+        49,
+        88
+      ],
+      "InkHair": [
+        69,
+        46,
+        85
+      ],
+      "InkUp": [
+        66,
+        46,
+        60
+      ],
+      "InkBraid": [
+        74,
+        51,
+        81
+      ],
+      "InkCloth": [
+        29,
+        21,
+        36
+      ],
+      "InkDown": [
+        90,
+        54,
+        65
+      ],
+      "InkVeil": [
+        38,
+        26,
+        48
+      ]
+    },
+    "samplerGain": [
+      12.0,
+      12.0,
+      12.0
+    ],
+    "unchanged": [
+      "Star"
+    ],
+    "skinTint": [
+      1.1200000047683716,
+      0.925000011920929,
+      0.875
+    ],
+    "hairSamplerGain": [
+      0.9829192161560059,
+      1.2038377523422241,
+      1.305438756942749
+    ],
+    "overrides": {
+      "Bangs": "C[c4670]_Horn_em.matxml",
+      "Hair": "C[c4670]_Horn_em.matxml",
+      "Braid": "C[c4670]_Horn_em.matxml"
+    }
+  },
+  "model": 7900,
+  "textures": {
+    "Lily_Veil_D.dds": {
+      "sha256": "fcf89283fee903b0814376fc8918d1ee2a2c4683b7ed3b6e01198be9ef1dce62",
+      "changedOnVeil": 1561534,
+      "changedOnOtherIslands": 0,
+      "mips": 12,
+      "installedMatch": true
+    },
+    "Lily_Veil_E.dds": {
+      "sha256": "0cb379da1aad733f07423f444e034314ac56882a0459185bef392b16297917e4",
+      "changedOnVeil": 1492338,
+      "changedOnOtherIslands": 0,
+      "mips": 12,
+      "installedMatch": true
+    },
+    "Lily_Veil_N.dds": {
+      "sha256": "dd33b388911737f11e12fcee676e5a68d21060732d28239636397d4506bec08f",
+      "changedOnVeil": 1805981,
+      "changedOnOtherIslands": 0,
+      "mips": 12,
+      "from": [
+        70.0,
+        78.0,
+        94.0
+      ],
+      "to": [
+        16.0,
+        20.0,
+        28.0
+      ],
+      "installedMatch": true
+    }
+  },
+  "scope": "Alpha1 Head / Veil / Lace, top mip comparison",
+  "inGame": {
+    "previous": {
+      "veil": 84.25789999999999,
+      "shoulder": 207.78589999999997
+    },
+    "current": {
+      "veil": 34.03949999999999,
+      "shoulder": 208.5352
+    },
+    "process": 34488,
+    "unit": "Median gamma-encoded display values (BT.709 weights, 0..255) in 17x24 px veil and 24x22 px shoulder ROIs.",
+    "coverage": "Solo Roundtable. 3840x2160 game window. Same actor, lighting location and motion settings. Small stance changes are expected. Not calibrated reflectance.",
+    "motion": [
+      "compare",
+      "runjump"
+    ]
+  }
+}

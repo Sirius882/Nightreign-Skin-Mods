@@ -1,0 +1,47 @@
+{
+  "verified": "2026-12-15T08:13:16+08:00",
+  "name": "莉莉",
+  "source": 5050,
+  "slot": 0,
+  "model": 7900,
+  "installedAt": "E:\\NRChimi\\Launcher\\App\\Data\\Skins\\_user\\content\\parts",
+  "imported": "2026-12-14T23:18:54.2213361+00:00",
+  "triangles": 160624,
+  "buildSha256": {
+    "am_m_5050.partsbnd.dcx": "c4b2047d4ef419d92df6e9cc62a7e25503956d546043b9184d0433632323c4a2",
+    "bd_m_5050.partsbnd.dcx": "822e669dcc9968aeb9ef6105e531856b97dd91681085a4fa37f0dc26ca8c0cf2",
+    "hd_m_5050.partsbnd.dcx": "1cc8ef350060dbb644c81e494328cdc3fd025a803cc56c73453a02f73b115438",
+    "lg_m_5050.partsbnd.dcx": "5e8268dfac6a969756f64024e9b1c805394b913066046ef65c4b748203af6c1d"
+  },
+  "installationSha256": {
+    "hd_m_7900.partsbnd.dcx": "8e5cdcf10fd7b8bee13547151889f779127e660ac725c26599dfcfa55b017844",
+    "bd_m_7900.partsbnd.dcx": "34c9721c591c1ac7ae77bdc9b4d1f8d3a93a6df2d64818401b7236e40cf63eb0",
+    "am_m_7900.partsbnd.dcx": "99a41031bf0e72272ab36bc8bb38ba1e15ef4c73f3313fd7fb526e13817d4232",
+    "lg_m_7900.partsbnd.dcx": "74971f6d852a504b11d2b992e976d7b54d9facdd053bdccb82668ba03667d336",
+    "hd_m_7900_l.partsbnd.dcx": "8e5cdcf10fd7b8bee13547151889f779127e660ac725c26599dfcfa55b017844",
+    "bd_m_7900_l.partsbnd.dcx": "34c9721c591c1ac7ae77bdc9b4d1f8d3a93a6df2d64818401b7236e40cf63eb0",
+    "am_m_7900_l.partsbnd.dcx": "99a41031bf0e72272ab36bc8bb38ba1e15ef4c73f3313fd7fb526e13817d4232",
+    "lg_m_7900_l.partsbnd.dcx": "74971f6d852a504b11d2b992e976d7b54d9facdd053bdccb82668ba03667d336"
+  },
+  "identicalPayloadsSha256": {
+    "100": "TPF",
+    "200": "FLVER",
+    "hd": {
+      "100": "1CE320223C03F3E3CF520BABB47296CE890BBF385B8EF605A272FE65EB782AE9",
+      "200": "BB242854C23A98D868808D50A86AEE21EA78577B5A9202F9E65EE4D65080857E"
+    },
+    "bd": {
+      "100": "5553E7D4FCDC91F69DB392033423F8164D3C1181CEA652B6CABF139546BE8C0B",
+      "200": "FDD3899C6382C16B6DB77A53168AFEC32A344DBDAD97CC6D1D53EE97A371EE53"
+    },
+    "am": {
+      "100": "90C65C7E584818C883FA3FBE49458A5D65CCFC169B8785324E222BBC46E5A248",
+      "200": "7DC9A7BD331019DF474DAE26D078CD59E9E8FB704D14001DFF16A1AAA0300AB7"
+    },
+    "lg": {
+      "100": "0189FB73DEBF41F459F94B9FD22B77BD90C6B64B7FCE845EA6609C4C45CF1903",
+      "200": "7F1AA0E1B7A0EE8FE6180852D8590271CFDC964AF24D8AF6CDA2EB03263ECED6"
+    }
+  },
+  "gameTested": false
+}

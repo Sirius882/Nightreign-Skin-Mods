@@ -1,0 +1,246 @@
+{
+  "method": "Compare root, middle and lower-hem timing in external coordinates.\n\nOnly an offline change detector. No inference about native collision ordering,\nrun wind, verticalInertia or drag from the size of these simulated distances.\n",
+  "profiles": [
+    {
+      "name": "Lily-7900",
+      "sha256": "a1ed1ec888ad639924a99b6836d71d7805b23cd550d3264f643b3133299ab6ef",
+      "motions": [
+        {
+          "turn_ms": [
+            [
+              -21.2,
+              12.8,
+              30.5
+            ],
+            [
+              -16.0,
+              14.4,
+              33.5
+            ]
+          ],
+          "delay_from_kinematic_ms": [
+            [
+              6.6,
+              41.6,
+              59.7
+            ],
+            [
+              11.0,
+              42.3,
+              61.7
+            ]
+          ],
+          "start_lag_mm": 46.33,
+          "run_depth_range_mm": 127.51,
+          "run_bend_mm": 19.13,
+          "turn_bend_mm": 104.89,
+          "turn_tip_max_m_s": 10.683,
+          "turn_tip_max_m_s2": 186.22,
+          "jump_height_range_mm": 130.99,
+          "jump_bend_mm": 29.22,
+          "stop_forward_mm": 44.97,
+          "stop_bend_mm": 26.9,
+          "settled_speed_mm_s": 0.04
+        },
+        {
+          "turn_ms": [
+            [
+              2.6,
+              33.9,
+              52.9
+            ],
+            [
+              6.3,
+              36.5,
+              55.0
+            ]
+          ],
+          "delay_from_kinematic_ms": [
+            [
+              9.6,
+              43.3,
+              63.0
+            ],
+            [
+              10.5,
+              43.6,
+              63.0
+            ]
+          ],
+          "start_lag_mm": 46.33,
+          "run_depth_range_mm": 127.51,
+          "run_bend_mm": 19.13,
+          "turn_bend_mm": 100.4,
+          "turn_tip_max_m_s": 10.183,
+          "turn_tip_max_m_s2": 172.4,
+          "jump_height_range_mm": 130.99,
+          "jump_bend_mm": 29.81,
+          "stop_forward_mm": 43.91,
+          "stop_bend_mm": 26.9,
+          "settled_speed_mm_s": 0.04
+        }
+      ]
+    },
+    {
+      "name": "Lily-7900",
+      "sha256": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805",
+      "motions": [
+        {
+          "turn_ms": [
+            [
+              -18.0,
+              19.8,
+              40.6
+            ],
+            [
+              -13.6,
+              20.4,
+              42.2
+            ]
+          ],
+          "delay_from_kinematic_ms": [
+            [
+              9.8,
+              48.7,
+              69.8
+            ],
+            [
+              13.4,
+              48.2,
+              70.4
+            ]
+          ],
+          "start_lag_mm": 41.19,
+          "run_depth_range_mm": 111.55,
+          "run_bend_mm": 21.89,
+          "turn_bend_mm": 98.25,
+          "turn_tip_max_m_s": 8.39,
+          "turn_tip_max_m_s2": 135.71,
+          "jump_height_range_mm": 135.96,
+          "jump_bend_mm": 31.88,
+          "stop_forward_mm": 43.0,
+          "stop_bend_mm": 33.75,
+          "settled_speed_mm_s": 0.03
+        },
+        {
+          "turn_ms": [
+            [
+              5.6,
+              39.8,
+              61.7
+            ],
+            [
+              9.1,
+              42.8,
+              63.6
+            ]
+          ],
+          "delay_from_kinematic_ms": [
+            [
+              12.6,
+              49.3,
+              71.9
+            ],
+            [
+              13.3,
+              49.9,
+              71.6
+            ]
+          ],
+          "start_lag_mm": 41.19,
+          "run_depth_range_mm": 111.55,
+          "run_bend_mm": 21.89,
+          "turn_bend_mm": 109.08,
+          "turn_tip_max_m_s": 8.202,
+          "turn_tip_max_m_s2": 124.15,
+          "jump_height_range_mm": 135.96,
+          "jump_bend_mm": 31.87,
+          "stop_forward_mm": 36.6,
+          "stop_bend_mm": 33.75,
+          "settled_speed_mm_s": 0.03
+        }
+      ]
+    },
+    {
+      "name": "Daniya-7840",
+      "sha256": "da4ae62b6670ac19d7803242761e79a2314929d1fa15df40cc9895a4ac040ba5",
+      "motions": [
+        {
+          "turn_ms": [
+            [
+              -8.8,
+              0.4,
+              4.2
+            ],
+            [
+              -9.3,
+              0.2,
+              4.5
+            ]
+          ],
+          "delay_from_kinematic_ms": [
+            [
+              -5.8,
+              3.6,
+              7.3
+            ],
+            [
+              -5.1,
+              4.5,
+              8.8
+            ]
+          ],
+          "start_lag_mm": 72.55,
+          "run_depth_range_mm": 49.92,
+          "run_bend_mm": 54.23,
+          "turn_bend_mm": 55.46,
+          "turn_tip_max_m_s": 8.681,
+          "turn_tip_max_m_s2": 141.02,
+          "jump_height_range_mm": 108.54,
+          "jump_bend_mm": 67.49,
+          "stop_forward_mm": 84.39,
+          "stop_bend_mm": 62.93,
+          "settled_speed_mm_s": 18.77
+        },
+        {
+          "turn_ms": [
+            [
+              -1.3,
+              8.5,
+              12.2
+            ],
+            [
+              -0.3,
+              8.7,
+              12.9
+            ]
+          ],
+          "delay_from_kinematic_ms": [
+            [
+              -4.1,
+              5.6,
+              9.3
+            ],
+            [
+              -4.7,
+              4.3,
+              8.4
+            ]
+          ],
+          "start_lag_mm": 72.55,
+          "run_depth_range_mm": 49.92,
+          "run_bend_mm": 54.23,
+          "turn_bend_mm": 56.2,
+          "turn_tip_max_m_s": 8.457,
+          "turn_tip_max_m_s2": 137.0,
+          "jump_height_range_mm": 108.67,
+          "jump_bend_mm": 67.25,
+          "stop_forward_mm": 84.93,
+          "stop_bend_mm": 62.96,
+          "settled_speed_mm_s": 18.88
+        }
+      ]
+    }
+  ],
+  "profile_sha256": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805"
+}
