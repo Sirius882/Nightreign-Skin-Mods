@@ -6,6 +6,8 @@
 
 用户优先看原速下跑、转、跳、停的整体惯性和美感。左辫居前、右辫居后，避免持续穿入和明显的跳变。接受武器穿模和个别帧轻微擦碰。以下各轮的计数、临时文件名和试验结果按当时状态记录。不要把试验配置装回当前骨架。
 
+更新自制mod时，可以直接改NRChimi mod的自制mod注册表文件和对应目录
+
 ### 2026-12-24 达妮娅动作绑定查阅
 
 - [白黑两版骨骼索引和动作样本](docs/Daniya-binding.html) 可离线查 623 根目标骨、各部件局部序号、正权重、父子关系和物理分组。工作区无需保留解出的模型或动画。达妮娅 1.1.0 的八个主包和对应八个 `_l` 包中，部件 anibnd 都只有 skeleton.hkx。bd 用 target 骨序，hd 用该版 partBoneOrders[0]，lg 和空的 am 用 [1]。白版和黑版的头栏都是外衣，骨序不同，头发与脸在 bd。
@@ -166,7 +168,22 @@ FFmpeg 的采集源使用 `gfxcapture=window_exe='(?i)^nightreign[.]exe$':captur
 - **`skin.json`（2.8.2 beta7 之后的版本开放）。** 可选，UTF-8，放在皮肤包最外层或各套子文件夹（每套取最近一份）。支持 `name`（皮肤名，最多 40 字，默认文件夹名）、`parts.<部件>.name`（部件名，最多 16 字，默认头部/身体/手臂/腿部）和 `parts.<部件>.removable`（外观面板可脱下，默认 `false`；`bd` 不可脱下，脱下后不补身体，需先确认 `bd` 无缺口）。导入提示「skin.json 有误」时会写出行号或部件，有误项不生效但皮肤仍可导入。2026-12-25 已在 [莉莉·精调/skin.json](dist/dynamic/莉莉·精调/skin.json) 配置中文部件名（注意与启动器内部清单 `Skins/daniya/skin.json` 的 `files` 格式区分）；经实体渲染核查前裙中片位于 `am`（`Lily_Veil`）内，脱下 `am` 会暴露骨盆缺口，故 `hd`、`am`、`lg` 均显式保持 `removable: false`。
 - **布料。** 游戏自带布料随部件一起导入，须保留 `.partsbnd.dcx` 内的 `*_c.hkx`、`*_c.clm2`、`*.anibnd`；改动布料部分的顶点或骨骼后需重做 `*_c.hkx`。本项目动态版由 [Dynamic.cs](src/Parts/Dynamic.cs) 写入条目 400（`.anibnd` 内 `skeleton.hkx`），并在带布料部件写入 700（`*_c.clm2`）和 900（`*_c.hkx`），运行时物理另依赖 `SponsorPose`；旧普通版打包器移除了布料与动画文件。
 - **材质与发光。** 皮肤包可在 `material/` 放入部件用到的 `.matbin` 或 `*.matbinbnd.dcx`。`.flver` 材质文件名须与 `.matbin` 一致（长度 6–96 字符），每套最多 64 份、单份不超过 1 MB，着色器限原版部件使用的种类，不同皮肤包重名互不影响；提示「部分材质无法使用」时检查文件名长度和着色器。发光使用 `C[AMSN]_Glow`（布料用 `C[AMSN]_Glow_cloth`），可用上游 [make_matbin.py](https://github.com/aa903061825/NightreignModSource/blob/main/workshop/tools/make_matbin.py)（`--color`、`--strength` 从 `0.01–0.06` 起试、`--halo` 默认 `0.2`、`--cloth`）生成，或用 WitchyBND 编辑 `C_AMSN__Glow_snp_0_color_1`、`C_AMSN__Glow_snp_0_float_1`、`g_GlowScale`、`GXFT_Emissive`；贴图通道依次为 `C_AMSN__Glow_snp_Texture2D_2_AlbedoMap_0`、`C_AMSN__Glow_snp_Texture2D_0_MetallicMap_0`、`C_AMSN__Glow_snp_Texture2D_7_NormalMap_4`、`C_AMSN__Glow_snp_Texture2D_1_EmissiveMap`（放部件自己的 `.tpf`，黑色不发光，顶点格式同 `C[AMSN]`）。2026-12-25 已通过 [matbin.py](src/matbin.py) 和 [restyle_materials.py](src/restyle_materials.py) 将本地成品包迁移至自带材质 `material/Lily_Fill_Glow.matbin`（维持 `float_1=0.8`、白光、`g_GlowScale.w=0.05`）与 `material/Lily_Hair_Glow.matbin`（保留 `g_GlowScale.w=0.6` 柔光，改为白光 `color_1=1` 与 `float_1=0.10`，`HAIR_GAIN=1.50`），并重烘 `Lily_Bangs_E`、`Lily_Hair_E`、`Lily_Braid_E` 消除原借用 `C[c4670]_Horn_em` 造成的 11.8%–16.7% 高光裁切与花瓣偏青问题。
-- **待重导与运行态补记（2026-12-25）。** 本地 `dist/dynamic/莉莉·精调/` 已更新至 `lighting.revision=5`（`parts`、`material`、`skin.json`），尚未重新导入启动器 7900 槽；2026-12-25 09:22 启动器更新后 `config.toml` 与 `expressions/faces.tsv` 再次缺失莉莉注册（`dynamic_install.py plan` 报告 `Pending: ['expressions/faces.tsv', 'config.toml']`），需在游戏关闭时移除旧动效、用启动器重导 `dist/dynamic/莉莉·精调/` 后再执行 `install` 与 `check` 并实机验证。另已修正 [dynamic_build.py](src/dynamic_build.py) 的源模型路径为 `model_materials/莉莉/莉莉.pmx`。
+- **待重导与运行态补记（2026-12-25）。** 2026-12-25 13:05 已通过启动器将 `lighting.revision=5` 的 [莉莉·精调](dist/dynamic/莉莉·精调/)（含 `parts/`、`material/` 与 `skin.json`）重新导入 7900 槽，证实新版 2.8.2 启动器已同时支持 `material/` 与 `skin.json`。因 2026-12-25 09:22 启动器更新后 `config.toml` 与 `expressions/faces.tsv` 再次缺失莉莉行，且启动器导入时会把自定义材质名改写为 14 位 `<key>.matxml`，[dynamic_install.py](src/dynamic_install.py)、[lighting.py](src/lighting.py) 和 [Program.cs](src/Parts/Program.cs) 尚未适配该映射（当前 `dynamic_install.py plan` 在 `verify-dynamic` 处报 `Missing shader`），需补上 `user-skins.json` 的 `materials` 键映射后再执行 `install` 与 `check`。另已修正 [dynamic_build.py](src/dynamic_build.py) 的源模型路径为 `model_materials/莉莉/莉莉.pmx`。
+
+#### 启动器自制皮肤注册表实测格式（`EldenNR.UserSkins.v1`，2026-12-25）
+
+导入 [莉莉·精调](dist/dynamic/莉莉·精调/) 后，从 `E:\NRChimi\Launcher\App\Data\Skins\_user\` 实测读取到的完整落盘结构如下：
+
+- **目录布局**
+  - `user-skins.json`：注册表主文件（`schema: "EldenNR.UserSkins.v1"`）。
+  - `content\parts\{hd,bd,am,lg}_m_<model>{,_l}.partsbnd.dcx`：8 个改号后的部件文件（`_l` 与主包同内容）。
+  - `materials\<key>.matbin`：位于 `_user\materials\`（**复数 `materials`、无 `content\` 前缀**）。文件内容与源 `.matbin` 原样一致（SHA-256 相同，内部 `SourcePath` 仍保留原名如 `Lily_Fill_Glow.matxml`），仅文件名改为 14 位小写字母数字 `<key>`（本次 `Lily_Fill_Glow.matbin` → `q512rr9bzw4jgr.matbin`，`Lily_Hair_Glow.matbin` → `qoddypb2oy51om.matbin`）。导入时未修改整合包内的 `allmaterial.matbinbnd.dcx`。
+- **`user-skins.json` 的 `skins[]` 字段**
+  - 基础字段：`slot`、`model`、`name`、`source`、`hero`、`print`（32 位十六进制指纹，本次 `8c8fd89dcf59b7c055c999fc39b0fcaf`）、`parts`、`imported`（UTC ISO 时间）、`files`（8 项 `{ "name", "length", "sha256" }`）。
+  - `materials`：`[{ "key": "<14位键>", "shader": "C[AMSN]_Glow", "sha256": "<源matbin的sha256>" }]`（`shader` 不带 `.spx` 扩展名）。
+  - `partInfo`：从 `skin.json` 提取的对象，按部件键存放显示名，如 `"hd": { "name": "裙装与双袖" }`（默认 `removable: false` 被省略；若启用 `removable: true`，应另行导入一次实测字段名）。
+  - `glow`：布尔值 `true`（含发光材质时写入）。
+- **部件 FLVER 联动改写**：导入器会把 `content\parts\*_m_<model>.partsbnd.dcx` 中自定义材质的 `MTD` 同步改为 `<key>.matxml`（本次 `Lily_Fill_Glow.matxml` → `q512rr9bzw4jgr.matxml`、`Lily_Hair_Glow.matxml` → `qoddypb2oy51om.matxml`），`Lily_Star` 的原版 `C[AMSN].matxml` 保留并转为小写 `c[amsn].matxml`。直接改注册表时，`user-skins.json`、`materials\<key>.matbin` 与 FLVER 内的 `MTD` 三处必须一致。
 - **表情（无需插件方案）。** 原生眨眼与口型通过绑定 6 根骨骼驱动：`L_eyeA`、`R_eyeA`（上眼皮，父 `Head`）、`L_eyeB`、`R_eyeB`（下眼皮，父 `Head`）、`Jaw`（下巴，父 `Head`）、`Lips_Lower`（下唇，父 `Jaw`），需从英雄原版身体部件复制并保持名称和位置，其余脸部绑 `Head`。因各英雄骨骼位置不同，绑了这些骨的皮肤在其他英雄上会错位，需注明适用英雄；若要求全英雄通用，整张脸只绑 `Head`（无原生眨眼与口型），更多表情须另做插件。本项目动态版采用 `SponsorPose` 的 `NRMORPH2` 顶点变形二进制（7,851 个脸/眼顶点）实现全英雄共用的眨眼与表情，未采用原生 6 骨方案；普通版不含表情。
 
 ### 制作方法
