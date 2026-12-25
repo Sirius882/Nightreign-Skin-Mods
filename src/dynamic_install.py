@@ -43,6 +43,21 @@ def check_files():
         fn=f'{k}_m_5050.partsbnd.dcx'
         require(digest(EXPORT/fn)==build['sha256'][fn],fn)
         require(digest(installed/f'{k}_m_{n}.partsbnd.dcx')==digest(installed/f'{k}_m_{n}_l.partsbnd.dcx'),k)
+    if build.get('materials'):
+        mat_dir=EXPORT.parent/'material'
+        require(len(build['materials'])<=64,'Too many custom materials')
+        for fn,expected_sha in build['materials'].items():
+            mp=mat_dir/fn
+            require(mp.is_file() and mp.stat().st_size<=1024*1024 and 6<=len(mp.stem)<=96 and digest(mp)==expected_sha,str(mp))
+    skin_json=EXPORT.parent/'skin.json'
+    if skin_json.is_file():
+        meta=load(skin_json)
+        require(len(meta.get('name',''))<=40,'skin.json name exceeds 40 chars')
+        for k,v in meta.get('parts',{}).items():
+            require(k in parts and len(v.get('name',''))<=16,f'Invalid skin.json part: {k}')
+            require(not (k=='bd' and v.get('removable')),'bd cannot be removable')
+        if build.get('skinJson'):
+            require(digest(skin_json)==build['skinJson'],'skin.json hash mismatch')
     daniya=U.parent/'daniya'
     for row in load(daniya/'skin.json')['files']:matches(daniya/row['path'],row)
     run('build',ROOT/'src/Parts','--artifacts-path',ART,'-v:q')

@@ -5,15 +5,22 @@ import json
 import numpy as np
 
 
-# The stock base-game C[AMSN]_Glow preset is opaque, casts shadows, has
-# neutral albedo, no metallic offset and a separate RGB emissive sampler.
-# Its pixel shader multiplies E by 15 * float_1 * color_1 before exposure.
-# Neutral white, glow scale W=.05. No blue-green correction on this preset.
-MATERIAL = "C[c4911]_FaceBody_Fever.matxml"
-GAIN = np.full(3, 15 * .8, np.float32)
+# Standalone C[AMSN]_Glow.spx materials shipped in material/ alongside parts/.
+# The pixel shader multiplies E by 15 * float_1 * color_1 before exposure.
+# Lily_Fill_Glow matches the prior stock C[c4911]_FaceBody_Fever parameters
+# (neutral white, float_1=0.8, glow scale W=0.05) without depending on it.
+# Lily_Hair_Glow keeps the soft hair halo (W=0.6) while switching color_1 to
+# neutral white and float_1=0.10 (GAIN=1.50), eliminating the 11.8%-16.7%
+# emissive clipping caused by borrowing C[c4670]_Horn_em's cyan tint.
+MATERIAL = "Lily_Fill_Glow.matxml"
+FILL_FLOAT_1 = 0.8
+FILL_GLOW_SCALE = (1.0, 1.0, 1.0, 0.05)
+GAIN = np.full(3, 15 * FILL_FLOAT_1, np.float32)
 HAIR = ("Bangs", "Hair", "Braid")
-HAIR_MATERIAL = "C[c4670]_Horn_em.matxml"
-HAIR_GAIN = 15 * .15 * np.array([.436853, .535039, .580195], np.float32)
+HAIR_MATERIAL = "Lily_Hair_Glow.matxml"
+HAIR_FLOAT_1 = 0.10
+HAIR_GLOW_SCALE = (1.0, 1.0, 1.0, 0.6)
+HAIR_GAIN = np.full(3, 15 * HAIR_FLOAT_1, np.float32)
 
 # Proportion of the painted color to add in shadow, before exposure. No
 # additive gray pedestal: true black details (e.g. lashes) must stay black.
@@ -99,9 +106,11 @@ def settings():
     else:
         from veil_fabric import PARAMS
     return dict(material=MATERIAL, shader="C[AMSN]_Glow.spx",
-                revision=4, veilFabric=PARAMS, linearFill=FILL, linearDiffuse=DIFFUSE, darkFabricLift=SHADOW_LIFT, ink=INK,
+                revision=5, veilFabric=PARAMS, linearFill=FILL, linearDiffuse=DIFFUSE, darkFabricLift=SHADOW_LIFT, ink=INK,
                 samplerGain=GAIN.tolist(), unchanged=["Star"], skinTint=SKIN.tolist(),
-                hairSamplerGain=HAIR_GAIN.tolist(), overrides={key:HAIR_MATERIAL for key in HAIR})
+                hairSamplerGain=HAIR_GAIN.tolist(), overrides={key:HAIR_MATERIAL for key in HAIR},
+                customMaterials=[MATERIAL.replace(".matxml", ".matbin"), HAIR_MATERIAL.replace(".matxml", ".matbin")],
+                fillGlowScale=list(FILL_GLOW_SCALE), hairGlowScale=list(HAIR_GLOW_SCALE))
 
 
 def verify_materials(folder, model, expected):

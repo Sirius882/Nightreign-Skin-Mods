@@ -261,15 +261,15 @@
     ]
   },
   "sha256": {
-    "am_m_5050.partsbnd.dcx": "02d7541842af444a979c453989186d99c7a88c4031cdbf124a5c7810c6e5acee",
-    "bd_m_5050.partsbnd.dcx": "5ed3fd9a7968fb41da092efb9c4a11345ea0e2bbe93e37e22d5541834346b8d5",
-    "hd_m_5050.partsbnd.dcx": "e2d733c28d13eb0993a4d4a1081e9fd61e79187bb8528164c2f5d2e894067b13",
-    "lg_m_5050.partsbnd.dcx": "e4010cbd01ea8c442b1544edbf2ebbe2e75e74d607a0df061bd17cb0affcb2dd"
+    "am_m_5050.partsbnd.dcx": "4eaf5f4966a507d20f57da4821ab7b2c176ec4aaaedacf6680a86740d13eb72d",
+    "bd_m_5050.partsbnd.dcx": "3861a51a636dbe5186ce61a02505710bf8cf0aaa5318ea0ace92c0ba4be82d93",
+    "hd_m_5050.partsbnd.dcx": "f9940221e015290a38f15c46c1895a8bc6d44615f95d03317a9b73b7f58a9d68",
+    "lg_m_5050.partsbnd.dcx": "5c1ccc5c8a40a69f575c0301a673cf3e1a4f5c27668e34350c7e0b021e967a46"
   },
   "lighting": {
-    "material": "C[c4911]_FaceBody_Fever.matxml",
+    "material": "Lily_Fill_Glow.matxml",
     "shader": "C[AMSN]_Glow.spx",
-    "revision": 4,
+    "revision": 5,
     "veilFabric": {
       "fabric": "matte",
       "seed": 771870909,
@@ -396,14 +396,52 @@
       0.875
     ],
     "hairSamplerGain": [
-      0.9829192161560059,
-      1.2038377523422241,
-      1.305438756942749
+      1.5,
+      1.5,
+      1.5
     ],
     "overrides": {
-      "Bangs": "C[c4670]_Horn_em.matxml",
-      "Hair": "C[c4670]_Horn_em.matxml",
-      "Braid": "C[c4670]_Horn_em.matxml"
+      "Bangs": "Lily_Hair_Glow.matxml",
+      "Hair": "Lily_Hair_Glow.matxml",
+      "Braid": "Lily_Hair_Glow.matxml"
+    },
+    "customMaterials": [
+      "Lily_Fill_Glow.matbin",
+      "Lily_Hair_Glow.matbin"
+    ],
+    "fillGlowScale": [
+      1.0,
+      1.0,
+      1.0,
+      0.05
+    ],
+    "hairGlowScale": [
+      1.0,
+      1.0,
+      1.0,
+      0.6
+    ]
+  },
+  "materials": {
+    "Lily_Fill_Glow.matbin": "ceb949b63f63519b8f8c943758cf2bd2d8687a795c485b3d34d70d9128b01ba6",
+    "Lily_Hair_Glow.matbin": "3e3cc19d4685bf4aa82229b5f0ee7bfba0d984b07c3f97980488f9c99f5bac7e"
+  },
+  "skinJson": "2dae7de021805fa12db37621817e74dc4205cf1ce6ffbf855799223706eed31e",
+  "hairEmissiveFix": {
+    "Bangs": {
+      "newRawMax": 0.88,
+      "oldClippedFraction": 0.119,
+      "maxChannelDelta": 0.3371
+    },
+    "Hair": {
+      "newRawMax": 0.8566,
+      "oldClippedFraction": 0.1182,
+      "maxChannelDelta": 0.2562
+    },
+    "Braid": {
+      "newRawMax": 0.8307,
+      "oldClippedFraction": 0.1669,
+      "maxChannelDelta": 0.2631
     }
   }
 }

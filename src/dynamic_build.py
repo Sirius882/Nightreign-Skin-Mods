@@ -6,6 +6,7 @@ from pmx import read_pmx
 from pmx_extra import read_extra
 from maps import build_maps
 from lighting import settings as lighting_settings, verify_materials
+from matbin import write_lily_materials
 from secondary import Physics,write_json,fitted,chain_axes
 from cutout import cutout
 from morphbin import write_morph
@@ -32,7 +33,16 @@ if not SDK.is_file():
     SDK=next((p for p in (ROOT/'tools/dotnet10/dotnet.exe',Path(r'D:\Backup\smithboxCLI\.cache\sdk\dotnet10\dotnet.exe'))
               if p.exists()),Path(shutil.which('dotnet') or 'dotnet'))
 SMITH=Path(r'F:\smithboxCLI\Smithbox\Smithbox.Release\Output')
-MODEL=ROOT/'model_materials/莉莉.pmx'
+MODEL=ROOT/'model_materials/莉莉/莉莉.pmx'
+SKIN_META={
+    'name':'莉莉·精调',
+    'parts':{
+        'hd':{'name':'裙装与双袖','removable':False},
+        'bd':{'name':'面容发辫与上身'},
+        'am':{'name':'头纱裙片与星饰','removable':False},
+        'lg':{'name':'腿部与短靴','removable':False},
+    },
+}
 PARTS=ART/'bin/Parts/debug/Parts.dll'
 HAVOK=ART/'bin/Havok/debug/Havok.dll'
 
@@ -187,7 +197,9 @@ def build():
             maps=WORK/'maps'
             build_maps(model,maps,dynamic=True)
         out=WORK/'export'
-        run(PARTS,'dynamic',BASE,GEO,maps,out)
+        mat_dir=DEST/'莉莉·精调/material'
+        mat_files=write_lily_materials(mat_dir)
+        run(PARTS,'dynamic',BASE,GEO,maps,out,5050,mat_dir)
         run(PARTS,'verify-dynamic',out,CHECK,5050)
         verify_materials(CHECK,5050,lighting_settings())
         total=unpack(CHECK,GEO)
@@ -197,6 +209,8 @@ def build():
         EXPORT.mkdir(parents=True,exist_ok=True)
         for file in out.glob('*_5050.partsbnd.dcx'):
             shutil.copy2(file,EXPORT/file.name)
+        skin_json=DEST/'莉莉·精调/skin.json'
+        skin_json.write_text(json.dumps(SKIN_META,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         sheet(CHECK,DEST/'Lily-preview.png',pattern='*_5050.npz',height=1600,ss=2)
     else:
         profile=json.loads((WORK/'profile.json').read_text('utf8'))
@@ -230,6 +244,12 @@ def build():
                 chainNodes=sum(len(x['nodes']) for x in profile['secondaryMotion']['chains']),
                 colliders=len(profile['secondaryMotion']['colliders']),cloth=cloth,expressions=face,
                 sha256={f.name:digest(f) for f in sorted(EXPORT.glob('*_5050.partsbnd.dcx'))})
+    mat_dir=DEST/'莉莉·精调/material'
+    if mat_dir.is_dir():
+        report['materials']={f.name:digest(f) for f in sorted(mat_dir.glob('*.matbin'))}
+    skin_json=DEST/'莉莉·精调/skin.json'
+    if skin_json.is_file():
+        report['skinJson']=digest(skin_json)
     light=previous.get('lighting') if args.runtime_only else lighting_settings()
     if light:report['lighting']=light
     (DEST/'build.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')

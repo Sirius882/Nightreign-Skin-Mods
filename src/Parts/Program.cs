@@ -13,39 +13,107 @@ partial class Program
     }
     static BinderFile FileOf(BND4 b, int id) => b.Files.Single(x=>x.ID==id);
     const string BaseFile = "bd_m_7229.partsbnd.dcx";
-    const string FillMaterial = "C[c4911]_FaceBody_Fever.matxml";
-    const string HairMaterial = "C[c4670]_Horn_em.matxml";
+    const string FillMaterial = "Lily_Fill_Glow.matxml";
+    const string HairMaterial = "Lily_Hair_Glow.matxml";
+    const string LegacyFillMaterial = "C[c4911]_FaceBody_Fever.matxml";
+    const string LegacyHairMaterial = "C[c4670]_Horn_em.matxml";
     static readonly string[] FillSlots = {
         "C_AMSN__Glow_snp_Texture2D_2_AlbedoMap_0",
         "C_AMSN__Glow_snp_Texture2D_0_MetallicMap_0",
         "C_AMSN__Glow_snp_Texture2D_7_NormalMap_4",
         "C_AMSN__Glow_snp_Texture2D_1_EmissiveMap"
     };
-    static void CheckFillTemplate(string reference) {
-        var library=BND4.Read(Path.Combine(reference,"..","material","allmaterial.matbinbnd.dcx"));
-        var hair=MATBIN.Read(library.Files.Single(x=>Stem(x.Name).Equals(Stem(HairMaterial),StringComparison.OrdinalIgnoreCase)).Bytes);
-        object H(string key)=>hair.Params.Single(x=>x.Name==key).Value;
-        Check(Path.GetFileName(hair.ShaderPath)=="C[AMSN]_Glow.spx"
-            && hair.Samplers.Select(s=>s.Type).SequenceEqual(FillSlots)
-            && H("g_GX_bDisableShadowCasting") is false && H("GXFT_Emissive") is true && H("g_BlendMode") is 0
-            && H("C_AMSN__Glow_snp_0_float_1") is .15f && H("C_AMSN__Glow_snp_0_float_0") is 0f
-            && H("C_AMSN__Glow_snp_0_color_1") is float[] ht && ht.SequenceEqual(new[]{.436853f,.535039f,.580195f,1f,1f})
-            && H("g_GlowScale") is float[] hg && hg.SequenceEqual(new[]{1f,1f,1f,.6f}),"Unexpected hair material");
-        var file=library.Files.Single(x=>Stem(x.Name).Equals(Stem(FillMaterial),StringComparison.OrdinalIgnoreCase));
-        var mat=MATBIN.Read(file.Bytes);
-        object Parameter(string key)=>mat.Params.Single(x=>x.Name==key).Value;
-        Check(Path.GetFileName(mat.ShaderPath)=="C[AMSN]_Glow.spx"
-            && mat.Samplers.Select(s=>s.Type).SequenceEqual(FillSlots)
+    static void CheckCustomMaterial(string path, float expectedStrength, float[] expectedColor, float[] expectedHalo) {
+        string stem = Stem(path);
+        Check(stem.Length is >= 6 and <= 96, "Material name must be 6-96 chars: " + stem);
+        var info = new FileInfo(path);
+        Check(info.Exists && info.Length <= 1024 * 1024, "Missing or oversized matbin: " + path);
+        var mat = MATBIN.Read(path);
+        object Parameter(string key) => mat.Params.Single(x => x.Name == key).Value;
+        Check(Path.GetFileName(mat.ShaderPath) == "C[AMSN]_Glow.spx"
+            && mat.SourcePath.Equals(stem + ".matxml", StringComparison.OrdinalIgnoreCase)
+            && mat.Samplers.Select(s => s.Type).SequenceEqual(FillSlots)
             && Parameter("GXFT_Emissive") is true && Parameter("g_BlendMode") is 0
             && Parameter("g_GX_bDisableShadowCasting") is false
-            && Parameter("g_DiffuseMapColor") is float[] d && d.SequenceEqual(new[]{1f,1f,1f})
+            && Parameter("g_DiffuseMapColor") is float[] d && d.SequenceEqual(new[] { 1f, 1f, 1f })
             && Parameter("C_AMSN__Glow_snp_0_float_0") is 0f
-            && Parameter("C_AMSN__Glow_snp_0_float_1") is .8f
-            && Parameter("g_GlowScale") is float[] g && g.SequenceEqual(new[]{1f,1f,1f,.05f})
-            && Parameter("C_AMSN__Glow_snp_0_color_0") is float[] c && c.All(v=>v==1f)
-            && Parameter("C_AMSN__Glow_snp_0_color_1") is float[] e
-            && e.SequenceEqual(new[]{1f,1f,1f,1f,1f}),
-            "Stock glow material changed. Review lighting.py before packing.");
+            && Parameter("C_AMSN__Glow_snp_0_float_1") is float f1 && Math.Abs(f1 - expectedStrength) < 1e-6f
+            && Parameter("g_GlowScale") is float[] g && g.Length == 4 && g.Zip(expectedHalo).All(p => Math.Abs(p.First - p.Second) < 1e-6f)
+            && Parameter("C_AMSN__Glow_snp_0_color_0") is float[] c && c.All(v => v == 1f)
+            && Parameter("C_AMSN__Glow_snp_0_color_1") is float[] e && e.Length == 5 && e.Zip(expectedColor).All(p => Math.Abs(p.First - p.Second) < 1e-6f),
+            "Unexpected custom Lily material: " + path);
+    }
+    static void CheckCustomMaterials(string materialDir) {
+        CheckCustomMaterial(Path.Combine(materialDir, Stem(FillMaterial) + ".matbin"), 0.8f,
+            new[] { 1f, 1f, 1f, 1f, 1f }, new[] { 1f, 1f, 1f, 0.05f });
+        CheckCustomMaterial(Path.Combine(materialDir, Stem(HairMaterial) + ".matbin"), 0.10f,
+            new[] { 1f, 1f, 1f, 1f, 1f }, new[] { 1f, 1f, 1f, 0.6f });
+    }
+    static void RestyleMaterials(string source, string materialDir, string maps, string dest) {
+        Check(!Path.GetFullPath(source).Equals(Path.GetFullPath(dest), StringComparison.OrdinalIgnoreCase),
+            "Use a separate staging directory");
+        CheckCustomMaterials(materialDir);
+        Directory.CreateDirectory(dest);
+        var hairKeys = new HashSet<string>(StringComparer.Ordinal) { "Lily_Bangs_E", "Lily_Hair_E", "Lily_Braid_E" };
+        foreach (string part in Parts) {
+            string fileName = $"{part}_m_5050.partsbnd.dcx";
+            string srcPath = Path.Combine(source, fileName);
+            string dstPath = Path.Combine(dest, fileName);
+            var origBnd = BND4.Read(srcPath);
+            var bnd = BND4.Read(srcPath);
+            var flver = FLVER2.Read(FileOf(bnd, 200).Bytes);
+            int changedMtd = 0;
+            foreach (var mat in flver.Materials) {
+                if (mat.Name == "Lily_Star") {
+                    Check(mat.MTD.Equals("C[AMSN].matxml", StringComparison.OrdinalIgnoreCase), "Unexpected Lily_Star material");
+                    continue;
+                }
+                bool isHair = mat.Name is "Lily_Bangs" or "Lily_Hair" or "Lily_Braid";
+                string expectedOld = isHair ? LegacyHairMaterial : LegacyFillMaterial;
+                string expectedNew = isHair ? HairMaterial : FillMaterial;
+                Check(mat.MTD.Equals(expectedOld, StringComparison.OrdinalIgnoreCase)
+                    || mat.MTD.Equals(expectedNew, StringComparison.OrdinalIgnoreCase),
+                    $"Unexpected MTD on {mat.Name}: {mat.MTD}");
+                mat.MTD = expectedNew;
+                changedMtd++;
+            }
+            var tpf = TPF.Read(FileOf(bnd, 100).Bytes);
+            int replacedTex = 0;
+            if (part == "bd") {
+                foreach (var key in hairKeys) {
+                    var tex = tpf.Textures.Single(t => t.Name == key);
+                    var dds = File.ReadAllBytes(Path.Combine(maps, key + ".dds"));
+                    Check(dds.Length == tex.Bytes.Length && dds.AsSpan(0, 148).SequenceEqual(tex.Bytes.AsSpan(0, 148)),
+                        "Hair E DDS format or mip count changed: " + key);
+                    tex.Bytes = dds;
+                    replacedTex++;
+                }
+                FileOf(bnd, 100).Bytes = tpf.Write();
+            }
+            FileOf(bnd, 200).Bytes = flver.Write();
+            bnd.Write(dstPath);
+            ValidateWrittenPart(dstPath, bnd, flver);
+            var actualBnd = BND4.Read(dstPath);
+            Check(actualBnd.Files.Select(f => f.ID).SequenceEqual(origBnd.Files.Select(f => f.ID)), "Archive IDs changed");
+            foreach (var file in origBnd.Files.Where(f => f.ID != 100 && f.ID != 200))
+                Check(FileOf(actualBnd, file.ID).Bytes.Span.SequenceEqual(file.Bytes.Span),
+                    $"Non-material entry changed in {fileName} [{file.ID}]");
+            if (part != "bd")
+                Check(FileOf(actualBnd, 100).Bytes.Span.SequenceEqual(FileOf(origBnd, 100).Bytes.Span),
+                    $"TPF changed unexpectedly in {fileName}");
+            else {
+                var oldTpf = TPF.Read(FileOf(origBnd, 100).Bytes);
+                var newTpf = TPF.Read(FileOf(actualBnd, 100).Bytes);
+                Check(oldTpf.Textures.Count == newTpf.Textures.Count, "Texture count changed");
+                foreach (var ot in oldTpf.Textures) {
+                    var nt = newTpf.Textures.Single(t => t.Name == ot.Name);
+                    Check(ot.Format == nt.Format && ot.Mipmaps == nt.Mipmaps, "Texture header changed: " + ot.Name);
+                    if (!hairKeys.Contains(ot.Name))
+                        Check(ot.Bytes.AsSpan().SequenceEqual(nt.Bytes), "Unrelated texture changed: " + ot.Name);
+                }
+            }
+            WriteLine($"Restyled {fileName}: {changedMtd} materials, {replacedTex} textures replaced.");
+        }
     }
     static readonly string[] Names = ("Master RootPos Pelvis RootRotY RootRotXZ Spine Spine1 Spine2 Neck Head L_Thigh R_Thigh L_Clavicle L_UpperArm L_Forearm L_Hand R_Clavicle R_UpperArm R_Forearm R_Hand L_Calf L_Foot L_Toe0 L_Finger0 L_Finger01 L_Finger02 L_Finger1 L_Finger11 L_Finger2 L_Finger21 L_Finger3 L_Finger31 L_Finger4 L_Finger41 L_Finger12 L_Finger22 L_Finger32 L_Finger42 R_Calf R_Foot R_Toe0 R_Finger0 R_Finger01 R_Finger02 R_Finger1 R_Finger11 R_Finger2 R_Finger21 R_Finger3 R_Finger31 R_Finger4 R_Finger41 R_Finger12 R_Finger22 R_Finger32 R_Finger42").Split(' ');
     static readonly int[] Parents = {-1,0,1,1,3,4,5,6,7,8,2,2,7,12,13,14,7,16,17,18,10,20,21,15,23,24,15,26,15,28,15,30,15,32,27,29,31,33,11,38,39,19,41,42,19,44,19,46,19,48,19,50,45,47,49,51};
@@ -126,12 +194,12 @@ partial class Program
         f.Nodes[f.Meshes[0].NodeIndex].BoundingBoxMax=f.Header.BoundingBoxMax;
     }
 
-    static void Pack(string reference,string src,string maps,string output,bool animated=false,string model="5050") {
+    static void Pack(string reference,string src,string maps,string output,bool animated=false,string model="5050",string materialDir=null) {
         Check(model.Length==4 && model.All(char.IsAsciiDigit),"Expected a four-digit parts ID");
         Directory.CreateDirectory(output);
         var sections=JsonSerializer.Deserialize<List<Section>>(File.ReadAllText(Path.Combine(src,"mesh.json")));
         var rig=animated ? DynamicRig.Read(src) : null;
-        if (animated) CheckFillTemplate(reference);
+        if (animated) CheckCustomMaterials(materialDir ?? Path.Combine(output,"..","material"));
         foreach(string part in Parts){
             var bnd=BND4.Read(Path.Combine(reference,BaseFile));
             // Never bring another outfit's Havok or cloth mappings into Lily.
@@ -279,11 +347,12 @@ partial class Program
 
 
             case "veil-maps":VeilMaps(args[1],args[2],args[3]);break;
+            case "restyle-materials":RestyleMaterials(args[1],args[2],args[3],args[4]);break;
             case "slots":Slots(args[1],args[2],args[3]);break;
             case "rig":Rig(args[1],args[2]);break;
             case "pack":Pack(args[1],args[2],args[3],args[4]);break;
             case "verify":Verify(args[1],args[2],args.Length>3?args[3]:"5050");break;
-            case "dynamic":Pack(args[1],args[2],args[3],args[4],true,args.Length>5?args[5]:"5050");break;
+            case "dynamic":Pack(args[1],args[2],args[3],args[4],true,args.Length>5?args[5]:"5050",args.Length>6?args[6]:null);break;
             case "verify-dynamic":Verify(args[1],args[2],args.Length>3?args[3]:"5050",true);break;
             default:throw new ArgumentException("Use rig, pack, verify, dynamic or verify-dynamic");
         }
