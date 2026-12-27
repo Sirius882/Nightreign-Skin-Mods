@@ -18,7 +18,7 @@
   "installed": {
     "slot": 0,
     "model": 7900,
-    "name": "莉莉·精调",
+    "name": "莉莉",
     "source": 5050,
     "hero": 5,
     "print": "5ed0f3468bd87c27b6cc24629bdcb9f5",
@@ -266,7 +266,7 @@
   },
   "referenceFilesMatch": true,
   "shared": true,
-  "sharedModel": 7900,
+  "sharedModel": 7901,
   "installedMaterials": {
     "Lily_Fill_Glow.matxml": "q512rr9bzw4jgr.matxml",
     "Lily_Hair_Glow.matxml": "qoddypb2oy51om.matxml"
@@ -447,7 +447,7 @@
       0.6
     ]
   },
-  "verified": "2026-12-27T18:50:46.991887+08:00",
+  "verified": "2026-12-27T19:09:26.154737+08:00",
   "profileCount": 65,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {

@@ -133,7 +133,7 @@ def install_registry():
     for k, v in meta['parts'].items():
         info = {'name': v['name']}
         if v.get('removable') is True:
-            info['removable'] = True
+            info['hide'] = True
         part_info[k] = info
 
     entry = {
@@ -207,6 +207,12 @@ def check_files():
     mtd_map = {}
     by_sha = {r['sha256'].lower(): r for r in skin.get('materials', [])}
     require(skin.get('glow') is True and len(by_sha) == len(build['materials']), 'Material registry mismatch')
+    meta = load(config.SKIN_DIR / 'skin.json')
+    part_info = skin.get('partInfo', {})
+    for k, v in meta.get('parts', {}).items():
+        require(part_info.get(k, {}).get('name') == v.get('name'), f'partInfo mismatch for {k}')
+        if v.get('removable') is True:
+            require(part_info.get(k, {}).get('hide') is True, f'partInfo hide mismatch for {k}')
     for fn, expected_sha in build['materials'].items():
         mp = config.SKIN_DIR / 'material' / fn
         require(mp.is_file() and digest(mp) == expected_sha, str(mp))

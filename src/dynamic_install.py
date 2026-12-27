@@ -68,6 +68,8 @@ def check_files():
             require(k in parts and len(v.get('name',''))<=16,f'Invalid skin.json part: {k}')
             require(not (k=='bd' and v.get('removable')),'bd cannot be removable')
             require(part_info.get(k,{}).get('name')==v.get('name'),f'partInfo mismatch for {k}')
+            if v.get('removable') is True:
+                require(part_info.get(k,{}).get('hide') is True,f'partInfo hide mismatch for {k}')
         if build.get('skinJson'):
             require(digest(skin_json)==build['skinJson'],'skin.json hash mismatch')
     daniya=U.parent/'daniya'
