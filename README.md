@@ -1,10 +1,6 @@
 # 黑夜君临自制皮肤（NRChimi / 基米包）
 
-> **更新说明（修复 [Issue #1](https://github.com/Sirius882/Nightreign-Skin-Mods/issues/1)）**：
-> - 旧版 `v1.7z` 仅打包了已重命名材质的 `.partsbnd.dcx`，缺少对应的自定义 `.matbin` 文件导致模型隐身，且物理 JSON / 表情 BIN 写死了作者本机的 `slot 0/1` ID。
-> - 新版 **`v2.7z`** 已改为完整的启动器源包（同时包含 `parts/`、`material/*.matbin`、`skin.json`），并附带自动槽位适配脚本 [`tools/install_skin_pose.py`](tools/install_skin_pose.py)（双击 `安装物理和表情.bat` 即可）。
-
-## 使用方法（v2 推荐）
+## 使用方法
 
 1. **退出游戏**，解压对应的 `v2.7z` 压缩包。
 2. 若之前导入过旧版 `v1` 卡片，请先在启动器里删除旧卡片。
