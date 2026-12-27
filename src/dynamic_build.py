@@ -68,16 +68,20 @@ def geometry(model,extra,slot,*,surface=False):
     if surface:
         import veil_cloth
         veil_cloth.flatten(phy)
-    # Split MI_Down1: keep body, arms, hands, thighs, stockings (+ synthesized closed-toe
-    # stocking feet) in bd so removing lg leaves seamless thigh-high stockings; keep ONLY
-    # the boots in removable lg. Down sits after Eye so morph streams [12, 30] stay fixed.
+    # Split MI_Down1: keep body, arms, hands, thighs, stockings in bd (Down) with repaired
+    # calf cuff normals, append dedicated sheer-stocking 5-toed feet (StockingFoot) with
+    # baked 1024x1024 translucency atlas, and keep ONLY the boots in removable lg (Shoes).
+    # Both Down and StockingFoot sit after Eye so morph streams [12, 30] stay fixed.
     down_body_tris, boot_tris = lily_feet.split_down_tris(model, 15)
+    repaired_norm = lily_feet.repair_calf_ring_normals(model, down_body_tris)
     n_orig = len(model.pos)
-    sf_p, sf_n, sf_u, sf_b, sf_w, sf_t = lily_feet.build_stocking_feet(model, boot_tris)
+    sf_p, sf_n, sf_u, sf_b, sf_w, sf_t, _ = lily_feet.build_stocking_feet(
+        model, boot_tris, tex_out_dir=WORK / 'stocking_tex',
+    )
     aug_model = replace(
         model,
         pos=np.vstack((model.pos, sf_p)),
-        norm=np.vstack((model.norm, sf_n)),
+        norm=np.vstack((repaired_norm, sf_n)),
         uv=np.vstack((model.uv, sf_u)),
         bone_ids=np.vstack((model.bone_ids, sf_b)),
         weights=np.vstack((model.weights, sf_w)),
@@ -90,12 +94,15 @@ def geometry(model,extra,slot,*,surface=False):
             groups.append(('am', a, ms))
         elif a == 'Down':
             groups.append(('bd', 'Down', ms))
+            groups.append(('bd', 'StockingFoot', ms))
             groups.append(('lg', 'Shoes', ms))
         else:
             groups.append((p, a, ms))
     def faces(atlas, indices):
         if atlas == 'Down':
-            return np.vstack((down_body_tris, sf_t + n_orig))
+            return down_body_tris
+        if atlas == 'StockingFoot':
+            return sf_t + n_orig
         if atlas == 'Shoes':
             return boot_tris
         return np.concatenate([model.tri[m.start:m.start+m.count] for m in [model.materials[i] for i in indices]])
@@ -138,7 +145,7 @@ def geometry(model,extra,slot,*,surface=False):
             tangents=rig.tangent_space(p,n,uv,tri)
             if surface and atlas=='Veil':w=veil_cloth.paint(p,w,order,phy.world)
             bones,weights=rig.quantize(w)
-            if (part,atlas) in (('hd','Cloth'),('bd','Down'),('lg','Shoes')):
+            if (part,atlas) in (('hd','Cloth'),('bd','Down'),('bd','StockingFoot'),('lg','Shoes')):
                 # Only re-quantize edited vertices. Preserve ties at unchanged
                 # seams and the exact stored weights on physics joints.
                 pad=np.zeros((len(w),256),np.float32)
@@ -230,7 +237,7 @@ def build():
         maps=args.use_maps
         if not maps:
             maps=WORK/'maps'
-            build_maps(model,maps,dynamic=True)
+            build_maps(model,maps,dynamic=True,stocking_dir=WORK/'stocking_tex')
         out=WORK/'export'
         mat_dir=DEST/'莉莉·精调/material'
         mat_files=write_lily_materials(mat_dir)

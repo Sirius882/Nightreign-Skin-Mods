@@ -21,14 +21,14 @@
     "name": "Lily Grace",
     "source": 5050,
     "hero": 5,
-    "print": "4a78397690b24cbbdc8ceb44b14ccb33",
+    "print": "cf583a8a49936512341cf40531f11eff",
     "parts": [
       "hd",
       "bd",
       "am",
       "lg"
     ],
-    "imported": "2026-12-27T08:44:44.259051+00:00",
+    "imported": "2026-12-27T09:06:19.286040+00:00",
     "files": [
       {
         "name": "hd_m_7900.partsbnd.dcx",
@@ -42,13 +42,13 @@
       },
       {
         "name": "bd_m_7900.partsbnd.dcx",
-        "length": 46237408,
-        "sha256": "6cbe422c01be50ce0cf38c12aaf0c606426b75b004cc484d251fb63677cddd5d"
+        "length": 49532640,
+        "sha256": "9ec57f139f6171b8a4bc179381877b4c3f54770f00fc5a1a5dfaad38d1352f48"
       },
       {
         "name": "bd_m_7900_l.partsbnd.dcx",
-        "length": 46237408,
-        "sha256": "6cbe422c01be50ce0cf38c12aaf0c606426b75b004cc484d251fb63677cddd5d"
+        "length": 49532640,
+        "sha256": "9ec57f139f6171b8a4bc179381877b4c3f54770f00fc5a1a5dfaad38d1352f48"
       },
       {
         "name": "am_m_7900.partsbnd.dcx",
@@ -103,10 +103,10 @@
   "verifiedPayloadsAfterRenaming": {
     "bd": {
       "entries": {
-        "100": "82BB1C22ECF056D1420FEA94CBE45F92B585DA4A2078FEA02A4D4B2EB5E4CDF5",
-        "200": "9C5DEFFF0B29DF1172A136BCDEA0F45C15720EC474F350701040B5ECAE5B2880",
+        "100": "B45EA881B06DA109B820BA7F547BFB9D215BACACD7F4EAF18F8ED0DA82BF3E11",
+        "200": "BAB7280466D7811425F5858FB2F32DDAD10A7615799A231C7094FE6612348BA6",
         "400": "494CE139C829F70E51590B8E4061AD74A7D162F22AA457EB0065168F6DF73DB2",
-        "700": "52E7E16B8122BBA0DC641D9A007D2D256961865D9D76E92B653B5155838FFA6B",
+        "700": "F16B20BC347A791EB84FCC521845C98DDEB702740B1AFA914E1BBF09178CFA36",
         "900": "29F9E95886CD914D3E82FE01A69982584106716E05BEA419E2CD7FCD75645283"
       },
       "anibnd": {
@@ -306,6 +306,7 @@
       "Cloth": 1.04,
       "Veil": 1.14,
       "Down": 1.07,
+      "StockingFoot": 1.07,
       "Shoes": 1.07,
       "Gold": 0.86,
       "Liquid": 1.0,
@@ -316,6 +317,7 @@
       "InkBraid": 1.03,
       "InkCloth": 1.03,
       "InkDown": 1.03,
+      "InkStockingFoot": 1.03,
       "InkShoes": 1.03,
       "InkVeil": 1.03
     },
@@ -329,6 +331,7 @@
       "Cloth": 0.25,
       "Veil": 0.23,
       "Down": 0.18,
+      "StockingFoot": 0.18,
       "Shoes": 0.18,
       "Gold": 0.49,
       "Liquid": 0.33,
@@ -339,6 +342,7 @@
       "InkBraid": 0.15,
       "InkCloth": 0.15,
       "InkDown": 0.15,
+      "InkStockingFoot": 0.15,
       "InkShoes": 0.15,
       "InkVeil": 0.15
     },
@@ -347,6 +351,7 @@
       "Veil": 1.35,
       "Up": 0.65,
       "Down": 0.45,
+      "StockingFoot": 0.45,
       "Shoes": 0.45,
       "Gold": 0.35
     },
@@ -382,6 +387,11 @@
         36
       ],
       "InkDown": [
+        90,
+        54,
+        65
+      ],
+      "InkStockingFoot": [
         90,
         54,
         65
@@ -437,7 +447,7 @@
       0.6
     ]
   },
-  "verified": "2026-12-27T16:45:35.866742+08:00",
+  "verified": "2026-12-27T17:06:27.521556+08:00",
   "profileCount": 65,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {

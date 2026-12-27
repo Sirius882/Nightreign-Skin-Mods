@@ -91,7 +91,7 @@ def detail_normal(image, name):
     return _rgb(r, g, _blur(b.astype(np.float32), 1.3))
 
 
-def build_maps(model, output_dir, *, dynamic=False, veil_only=False):
+def build_maps(model, output_dir, *, dynamic=False, veil_only=False, stocking_dir=None):
     """Keep the original three-map material for the standard skin."""
     if dynamic:
         if __package__:
@@ -138,6 +138,14 @@ def build_maps(model, output_dir, *, dynamic=False, veil_only=False):
             image = diffuse_map(name, image)
         write(name + "_D", image, color=True)
         write(name + "_N", normal)
+    if dynamic and not veil_only and stocking_dir is not None:
+        sd = Path(stocking_dir)
+        sf_img = Image.open(sd / "Lily_StockingFoot_albedo.png").convert("RGB")
+        sf_nrm = Image.open(sd / "Lily_StockingFoot_normal.png").convert("RGB")
+        sf_nrm = fabric_response("StockingFoot", sf_img, sf_nrm)
+        write("StockingFoot_E", fill_map("StockingFoot", sf_img), color=True)
+        write("StockingFoot_D", diffuse_map("StockingFoot", sf_img), color=True)
+        write("StockingFoot_N", sf_nrm)
     if dynamic and not veil_only:
         if __package__:
             from .lighting import INK

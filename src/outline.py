@@ -17,7 +17,7 @@ else:
 
 
 WIDTH_MM = dict(Bangs=1.12, Hair=1.27, Face=1.48, Up=.90, Braid=.78,
-                Cloth=1.52, Down=1.57, Shoes=1.25, Veil=1.26)
+                Cloth=1.52, Down=1.57, StockingFoot=1.35, Shoes=1.25, Veil=1.26)
 
 
 def read_mesh(path):
@@ -101,6 +101,12 @@ def outline(name, streams, bones, weights, tri):
         scale = np.ones(len(normal))
         # Fade to zero at open edges, where the inside of a shell would show.
         endpoints = weld[tri][:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2)[boundary]
+        if name == 'StockingFoot' and len(endpoints):
+            # Keep the ankle join continuous with Lily's calf outline instead of fading to 0.
+            wy = np.zeros(len(normal))
+            wy[weld] = p[:, 1]
+            y_cut = float(p[:, 1].max()) - 0.015
+            endpoints = endpoints[wy[endpoints] < y_cut]
         scale[endpoints] = 0.
         for _ in range(2):
             current = scale.copy()

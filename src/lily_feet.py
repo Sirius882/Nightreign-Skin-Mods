@@ -1,16 +1,46 @@
-"""Synthesize sleek, anatomically-shaped silk-stocking feet inside Lily's boots.
+"""Sculpted sheer-stockinged feet for Lily derived from Chisa's anatomical foot.
 
-Lily's source PMX (`莉莉.pmx`) cuts off both legs at y≈2.94 inside the boot cuffs
-with no modeled feet. This module lofts a smooth, closed-toe stocking foot welded
-to Lily's exact 18-vertex ankle ring, sculpted to sit naturally inside the boot's
-heel pocket, arch, instep, ball, and rounded toe-box, then ray-clamped strictly
-inside the boot shell so wearing boots shows zero poke-through.
+Lily's source PMX (`莉莉.pmx`) terminates both calves at y≈2.94 inside the boot
+cuffs with no modeled feet. This module:
+  1. Splits Lily's MI_Down1 into body/calves/stockings (bd) and boots (lg).
+  2. Extracts Chisa's sculpted 5-toed anatomical feet (L and R), seals the 5
+     toenail openings, and aligns each foot seamlessly beneath Lily's calf
+     taper (fixing the cut-off cuff's corrupted upward vertex normals).
+  3. Runs a deterministic triangle voxelization + 3D morphological closing over
+     the toe cluster (leaving calf/ankle/heel/arch anatomical while stretching a
+     taut, airtight elastic silk membrane across the 4 inter-toe slits so all 5
+     delicate toes remain unmistakably visible under the sheer stocking).
+  4. Extracts a velvety-smooth watertight Surface Nets mesh with Taubin fairing
+     and assigns seamless ankle/calf/toe weights matching Lily's leg rig.
+  5. Unwraps non-overlapping L/R curved-spine UVs (seam hidden under the sole)
+     and bakes a 1024x1024 sheer white-lilac silk stocking albedo & normal map
+     featuring rosy translucency on toe domes/pads, soft diffused toenail ovals,
+     whiter stretched inter-toe silk bridges, and subtle fine-knit sheen.
 """
+from pathlib import Path
 import numpy as np
+from PIL import Image
+from scipy.ndimage import (
+    binary_dilation,
+    binary_erosion,
+    binary_fill_holes,
+    distance_transform_edt,
+    gaussian_filter,
+)
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components
+from scipy.spatial import cKDTree
 
+from pmx import read_pmx
+
+CHISA_PMX = Path(__file__).resolve().parents[1] / 'model_materials/蜜桃冰/千咲.pmx'
 BOOT_Y_MAX = 3.5
+
+# Exact mean pixel colors along Lily's L/R calf boundary ring (v=0.997 in Down_D).
+CALF_EDGE_RGB = {
+    'L': np.array([227.4, 215.2, 219.1], dtype=np.float32),
+    'R': np.array([228.5, 218.5, 222.1], dtype=np.float32),
+}
 
 
 def split_down_tris(model, mat_index: int = 15):
@@ -45,7 +75,8 @@ def _order_loop(pos, ids):
     return np.array([int(ids[i]) for i in np.argsort(ang)], dtype=np.int32)
 
 
-def _find_lily_ankle_rings(model, body_tris):
+def find_ankle_rings(model, body_tris):
+    """Locate Lily's exact left (+X) and right (-X) open ankle rings at y≈2.94."""
     vs, inv = np.unique(body_tris.ravel(), return_inverse=True)
     _, wk = np.unique(np.round(model.pos[vs], 3), axis=0, return_inverse=True)
     wt = wk[inv.reshape(-1, 3)]
@@ -85,298 +116,544 @@ def _find_lily_ankle_rings(model, body_tris):
     return rings
 
 
-def _boot_shell_tris(lily, boot_tris, side: str):
+def repair_calf_ring_normals(model, body_tris):
+    """Replace corrupted upward normals on Lily's cut-off y≈2.94 cuff rings."""
+    norm = model.norm.copy()
+    rings = find_ankle_rings(model, body_tris)
+    for side, rids in rings.items():
+        c = model.pos[rids].mean(0)
+        sign = 1.0 if side == 'L' else -1.0
+        leg_vs = np.unique(body_tris[
+            (model.pos[body_tris, 0].mean(1) * sign > 0.1)
+            & (model.pos[body_tris, 1].max(1) < 3.40)
+        ])
+        seam = leg_vs[model.pos[leg_vs, 1] < 2.98]
+        d = model.pos[seam] - c
+        d[:, 1] = 0.0
+        ln = np.maximum(1e-8, np.linalg.norm(d, axis=1, keepdims=True))
+        radial = d / ln
+        # Matches the measured downward slope (-0.121) of the calf ring right above y=2.94.
+        radial[:, 1] = -0.12
+        radial /= np.maximum(1e-8, np.linalg.norm(radial, axis=1, keepdims=True))
+        norm[seam] = radial.astype(norm.dtype)
+    return norm
+
+
+def _rasterize_triangles(tris_p, lo, shape, voxel):
+    occ = np.zeros(shape, dtype=bool)
+    p0, p1, p2 = tris_p[:, 0], tris_p[:, 1], tris_p[:, 2]
+    e1 = np.linalg.norm(p1 - p0, axis=1)
+    e2 = np.linalg.norm(p2 - p0, axis=1)
+    e3 = np.linalg.norm(p2 - p1, axis=1)
+    max_e = np.maximum(np.maximum(e1, e2), e3)
+    steps = np.clip(np.ceil(max_e / (voxel * 0.45)).astype(np.int32), 2, 48)
+    sh = np.asarray(shape, dtype=np.int32)
+    for k in np.unique(steps):
+        m = steps == k
+        a, b, c = p0[m], p1[m], p2[m]
+        us = np.linspace(0.0, 1.0, int(k) + 1)
+        gu, gv = np.meshgrid(us, us, indexing='ij')
+        keep = (gu + gv) <= 1.0 + 1e-6
+        u = gu[keep].astype(np.float64)
+        v = gv[keep].astype(np.float64)
+        w = 1.0 - u - v
+        pts = (
+            w[None, :, None] * a[:, None, :]
+            + u[None, :, None] * b[:, None, :]
+            + v[None, :, None] * c[:, None, :]
+        ).reshape(-1, 3)
+        idx = np.clip(np.rint((pts - lo) / voxel).astype(np.int32), 0, sh - 1)
+        occ[idx[:, 0], idx[:, 1], idx[:, 2]] = True
+    return occ
+
+
+def _extract_chisa_foot(chisa, side: str):
     sign = 1.0 if side == 'L' else -1.0
-    t = boot_tris[lily.pos[boot_tris, 0].mean(1) * sign > 0]
-    vs, inv = np.unique(t.ravel(), return_inverse=True)
-    lt = inv.reshape(-1, 3)
-    rows = np.concatenate([lt[:, 0], lt[:, 1], lt[:, 2], lt[:, 1], lt[:, 2], lt[:, 0]])
-    cols = np.concatenate([lt[:, 1], lt[:, 2], lt[:, 0], lt[:, 0], lt[:, 1], lt[:, 2]])
-    _, labels = connected_components(
-        csr_matrix((np.ones(len(rows), np.int8), (rows, cols)), shape=(len(vs), len(vs))),
+    m35 = chisa.materials[35]
+    t35 = chisa.tri[m35.start:m35.start + m35.count]
+    sel = (chisa.pos[t35, 0].mean(1) * sign > 0.2) & (chisa.pos[t35, 1].max(1) < 1.80)
+    ft = t35[sel]
+    vs, inv = np.unique(ft.ravel(), return_inverse=True)
+    _, wk = np.unique(np.round(chisa.pos[vs], 3), axis=0, return_inverse=True)
+    wt = wk[inv.reshape(-1, 3)]
+    rows = np.concatenate([wt[:, 0], wt[:, 1], wt[:, 2], wt[:, 1], wt[:, 2], wt[:, 0]])
+    cols = np.concatenate([wt[:, 1], wt[:, 2], wt[:, 0], wt[:, 0], wt[:, 1], wt[:, 2]])
+    _, lab = connected_components(
+        csr_matrix((np.ones(len(rows), np.int8), (rows, cols)), shape=(int(wk.max()) + 1, int(wk.max()) + 1)),
         directed=False,
     )
-    tl = labels[lt[:, 0]]
-    keep = np.zeros(len(t), dtype=bool)
-    for c in range(int(tl.max()) + 1):
-        m = tl == c
-        if m.sum() >= 20:
-            keep |= m
-    st = t[keep]
-    mid = lily.pos[st].mean(1)
-    # Exclude protruding back pull-bow on upper cuff.
-    st = st[~((mid[:, 2] > 1.43) & (mid[:, 1] > 2.35))]
-    return st
+    best = int(np.argmax(np.bincount(lab[wt[:, 0]])))
+    ft = ft[lab[wt[:, 0]] == best]
+    vs, inv = np.unique(ft.ravel(), return_inverse=True)
+    lt = inv.reshape(-1, 3)
+    pos = chisa.pos[vs].astype(np.float64).copy()
 
-
-def _ray_hits(origins, dirs, v0, e1, e2):
-    out = np.full(len(origins), np.inf, dtype=np.float64)
-    eps = 1e-9
-    for i in range(len(origins)):
-        o = origins[i]
-        d = dirs[i]
-        pvec = np.cross(d, e2)
-        det = (e1 * pvec).sum(1)
-        valid = np.abs(det) > eps
-        if not valid.any():
+    # Cap the 5 toenail openings with rounded centroid fans.
+    _, wk = np.unique(np.round(pos, 3), axis=0, return_inverse=True)
+    w_tris = wk[lt]
+    counts = {}
+    for tri in w_tris:
+        for a, b in ((tri[0], tri[1]), (tri[1], tri[2]), (tri[2], tri[0])):
+            e = (min(int(a), int(b)), max(int(a), int(b)))
+            counts[e] = counts.get(e, 0) + 1
+    adj = {}
+    for (a, b), c in counts.items():
+        if c == 1:
+            adj.setdefault(a, []).append(b)
+            adj.setdefault(b, []).append(a)
+    w2o = {}
+    for o, w in enumerate(wk):
+        w2o.setdefault(int(w), int(o))
+    seen, ep, et, top_loop = set(), [], [], None
+    for s in adj:
+        if s in seen:
             continue
-        inv_det = 1.0 / det[valid]
-        tvec = o - v0[valid]
-        u = (tvec * pvec[valid]).sum(1) * inv_det
-        m1 = (u >= -1e-4) & (u <= 1.0001)
-        if not m1.any():
-            continue
-        tvec = tvec[m1]
-        e1_m = e1[valid][m1]
-        e2_m = e2[valid][m1]
-        inv_d = inv_det[m1]
-        qvec = np.cross(tvec, e1_m)
-        v = (qvec @ d) * inv_d
-        m2 = (v >= -1e-4) & (u[m1] + v <= 1.0001)
-        if not m2.any():
-            continue
-        t = (e2_m[m2] * qvec[m2]).sum(1) * inv_d[m2]
-        pos_t = t[t > 1e-4]
-        if len(pos_t):
-            out[i] = float(pos_t.min())
-    return out
+        stack, comp = [s], []
+        seen.add(s)
+        while stack:
+            u = stack.pop()
+            comp.append(u)
+            for v in adj[u]:
+                if v not in seen:
+                    seen.add(v)
+                    stack.append(v)
+        oids = [w2o[u] for u in comp]
+        pc = pos[oids]
+        cm = pc.mean(0)
+        if cm[1] > 1.4:
+            top_loop = oids
+        else:
+            ang = np.arctan2(pc[:, 2] - cm[2], pc[:, 0] - cm[0])
+            ordered = [oids[i] for i in np.argsort(ang)]
+            c_idx = len(pos) + len(ep)
+            ep.append(cm + np.array([0.0, 0.008, -0.008]))
+            for k in range(len(ordered)):
+                et.append((ordered[k], ordered[(k + 1) % len(ordered)], c_idx))
+    if ep:
+        pos = np.vstack([pos, np.asarray(ep, dtype=np.float64)])
+        lt = np.vstack([lt, np.asarray(et, dtype=np.int32)])
+    assert top_loop is not None
+
+    # Gather exact 5 toenail centers/extents for diffused sheer-silk nail blush.
+    m36 = chisa.materials[36]
+    t36 = chisa.tri[m36.start:m36.start + m36.count]
+    nvs, ninv = np.unique(t36.ravel(), return_inverse=True)
+    nt = ninv.reshape(-1, 3)
+    rows = np.concatenate([nt[:, 0], nt[:, 1], nt[:, 2], nt[:, 1], nt[:, 2], nt[:, 0]])
+    cols = np.concatenate([nt[:, 1], nt[:, 2], nt[:, 0], nt[:, 0], nt[:, 1], nt[:, 2]])
+    _, nl = connected_components(
+        csr_matrix((np.ones(len(rows), np.int8), (rows, cols)), shape=(len(nvs), len(nvs))),
+        directed=False,
+    )
+    nails = []
+    for c in range(int(nl.max()) + 1):
+        vc = nvs[nl == c]
+        pc = chisa.pos[vc]
+        if pc[:, 0].mean() * sign > 0 and len(vc) >= 18:
+            nails.append((pc.mean(0).astype(np.float64), np.ptp(pc, 0).astype(np.float64)))
+    return pos, lt, top_loop, nails
 
 
-def _fit_inside_boot(pos, spine_pts, boot_v0, boot_e1, boot_e2, clearance=0.040):
-    dirs = pos - spine_pts
-    dist = np.linalg.norm(dirs, axis=1)
-    safe = dist > 1e-6
-    udirs = np.zeros_like(dirs)
-    udirs[safe] = dirs[safe] / dist[safe, None]
-    hits = _ray_hits(spine_pts[safe], udirs[safe], boot_v0, boot_e1, boot_e2)
-    allowed = np.where(np.isfinite(hits), np.maximum(0.02, hits - clearance), dist[safe])
-    clamp_m = (pos[safe, 1] < 2.82) & (dist[safe] > allowed)
-    new_d = np.where(clamp_m, allowed, dist[safe])
-    out = pos.copy()
-    out[safe] = spine_pts[safe] + udirs[safe] * new_d[:, None]
-    return out, int(clamp_m.sum())
-
-
-def _resample_ring(pts, n_s):
+def _resample_ring(pts, n_s=48):
     c = pts.mean(0)
     ang = np.arctan2(pts[:, 2] - c[2], pts[:, 0] - c[0])
     oi = np.argsort(ang)
     ang, p = ang[oi], pts[oi]
     ae = np.r_[ang, ang[0] + 2.0 * np.pi]
     pe = np.vstack([p, p[:1]])
-    ang_s = np.linspace(-np.pi, np.pi, n_s, endpoint=False)
-    tw = np.where(ang_s < ae[0], ang_s + 2.0 * np.pi, ang_s)
+    tg = np.linspace(-np.pi, np.pi, n_s, endpoint=False)
+    tw = np.where(tg < ae[0], tg + 2.0 * np.pi, tg)
     sg = np.clip(np.searchsorted(ae, tw, side='right') - 1, 0, len(ang) - 1)
     fr = (tw - ae[sg]) / np.maximum(1e-9, ae[sg + 1] - ae[sg])
-    return pe[sg] * (1.0 - fr[:, None]) + pe[sg + 1] * fr[:, None], ang_s
+    return pe[sg] * (1.0 - fr[:, None]) + pe[sg + 1] * fr[:, None]
 
 
-def _build_side(lily, lily_ring, boot_tris, side: str):
-    """Build a natural, feminine closed-toe stocking foot matching Lily's boot cavity.
-
-    Constructed directly from anatomically curved YZ profile stations (heel cup sitting
-    at z≈1.38/y≈0.62, slender Achilles taper, curved plantar arch, ball resting flat at
-    y≈0.20..0.24, full rounded oval toe-box ending cleanly around z≈-0.59).
-    """
-    sign = 1.0 if side == 'L' else -1.0
-    shell_t = _boot_shell_tris(lily, boot_tris, side)
-    boot_p = lily.pos[shell_t].astype(np.float64)
-    bv0 = boot_p[:, 0]
-    be1 = boot_p[:, 1] - bv0
-    be2 = boot_p[:, 2] - bv0
-
-    ankle_pts = lily.pos[lily_ring].astype(np.float64)
-    cx = float(ankle_pts[:, 0].mean())
-    cz = float(ankle_pts[:, 2].mean())
-    rx0 = float(np.ptp(ankle_pts[:, 0]) * 0.5)
-    rz0 = float(np.ptp(ankle_pts[:, 2]) * 0.5)
-
-    n_s = 36
-    ang_s = np.linspace(-np.pi, np.pi, n_s, endpoint=False)
-    ca = np.cos(ang_s)
-    sa = np.sin(ang_s)  # sa=+1 -> back/heel/sole; sa=-1 -> front/shin/instep
-    ring_top, _ = _resample_ring(ankle_pts, n_s)
-
-    # Smooth centerline stations:
-    # We interpolate explicit (z_front, y_front, z_back, y_back, rx, sole_flat, spine_y, spine_z)!
-    # That gives direct artistic control over BOTH the front shin->instep->dorsum contour
-    # AND the back calf->Achilles->heel cup->plantar arch->ball->toe sole contour!
-    #
-    # Remember measured Lily boot interior (x in [0.78, 1.12]):
-    #   z=-0.55: y_top=0.39 | z=-0.35: y_top=0.40 | z=-0.20: y_top=0.45 | z=-0.05: y_top=0.57
-    #   z=+0.10: y_top=0.73 | z=+0.25: y_top=0.82 | z=+0.40: y_top=1.01 | z=+0.55: y_top=1.28
-    #   heel counter back z=1.45 at y=0.50..1.25; ball sole y>=0.16; heel sole y>=0.56.
-    # Tuple: (front_y, front_z, back_y, back_z, half_w, flat_b, arch_lift, sp_y, sp_z)
-    prof = [
-        # Ankle shaft (seam locked to Lily's 18-vert ring at k=0)
-        (2.94, cz - rz0,  2.94, cz + rz0,  rx0,   0.00, 0.000, 2.94, cz),
-        (2.54, 0.70,      2.54, 1.32,      0.270, 0.00, 0.000, 2.54, 1.01),
-        (2.14, 0.71,      2.14, 1.30,      0.242, 0.00, 0.000, 2.14, 1.00),
-        (1.76, 0.72,      1.76, 1.29,      0.228, 0.00, 0.000, 1.76, 1.00),
-        # Slender ankle narrowing + subtle malleolus flare
-        (1.44, 0.68,      1.46, 1.31,      0.236, 0.00, 0.000, 1.45, 1.00),
-        # Instep begins descending; Achilles flows smoothly out into plump heel cup!
-        (1.18, 0.56,      1.16, 1.36,      0.248, 0.00, 0.000, 1.16, 0.96),
-        (0.98, 0.44,      0.90, 1.39,      0.256, 0.08, 0.000, 0.95, 0.95),
-        # Heel bottom rounds down into boot heel counter (z≈1.34..1.05, y≈0.62)
-        (0.84, 0.30,      0.66, 1.33,      0.256, 0.25, 0.000, 0.80, 0.85),
-        (0.73, 0.16,      0.59, 1.12,      0.250, 0.45, 0.000, 0.70, 0.68),
-        # Plantar arch rises gracefully through midfoot!
-        (0.58, 0.04,      0.52, 0.84,      0.246, 0.55, 0.028, 0.56, 0.46),
-        (0.50, -0.07,     0.41, 0.54,      0.258, 0.64, 0.036, 0.46, 0.26),
-        (0.43, -0.18,     0.30, 0.24,      0.278, 0.74, 0.024, 0.37, 0.06),
-        # Ball of foot (plump & full, resting flat on insole!)
-        (0.38, -0.28,     0.22, -0.04,     0.304, 0.82, 0.006, 0.30, -0.14),
-        (0.36, -0.37,     0.19, -0.24,     0.312, 0.84, 0.000, 0.28, -0.28),
-        # Rounded feminine stocking toe-box (wide & soft, NOT pointy!)
-        (0.35, -0.45,     0.19, -0.39,     0.296, 0.80, 0.000, 0.27, -0.41),
-        (0.34, -0.51,     0.20, -0.49,     0.258, 0.70, 0.000, 0.27, -0.50),
-        (0.32, -0.56,     0.21, -0.55,     0.198, 0.55, 0.000, 0.265, -0.555),
-        (0.30, -0.59,     0.23, -0.58,     0.118, 0.35, 0.000, 0.265, -0.585),
-    ]
-
-    rings = []
-    spines = []
-    for k, (fy, fz, by, bz, hw, flat_b, arch_l, spy, spz) in enumerate(prof):
-        if k == 0:
-            rings.append(ring_top.copy())
-            spines.append(np.tile(np.array([cx, spy, spz]), (n_s, 1)))
+def _surface_nets(field, lo, voxel, iso=0.50):
+    solid = field >= iso
+    c0 = solid[:-1, :-1, :-1]
+    all_eq = (
+        (c0 == solid[1:, :-1, :-1]) & (c0 == solid[:-1, 1:, :-1]) & (c0 == solid[1:, 1:, :-1])
+        & (c0 == solid[:-1, :-1, 1:]) & (c0 == solid[1:, :-1, 1:]) & (c0 == solid[:-1, 1:, 1:])
+        & (c0 == solid[1:, 1:, 1:])
+    )
+    active = np.argwhere(~all_eq)
+    vid = np.full(c0.shape, -1, dtype=np.int32)
+    vid[active[:, 0], active[:, 1], active[:, 2]] = np.arange(len(active), dtype=np.int32)
+    corners = np.array([[dx, dy, dz] for dx in (0, 1) for dy in (0, 1) for dz in (0, 1)], np.int32)
+    edges = [(0, 1), (2, 3), (4, 5), (6, 7), (0, 2), (1, 3), (4, 6), (5, 7), (0, 4), (1, 5), (2, 6), (3, 7)]
+    verts = np.zeros((len(active), 3), dtype=np.float64)
+    vals = np.stack([field[active[:, 0] + dx, active[:, 1] + dy, active[:, 2] + dz] for dx, dy, dz in corners], axis=1)
+    cnts = np.zeros(len(active), dtype=np.float64)
+    for a, b in edges:
+        va, vb = vals[:, a], vals[:, b]
+        cross = (va >= iso) != (vb >= iso)
+        if not cross.any():
             continue
-        # Midpoint and half-vector from front (-1) to back (+1)
-        cy = 0.5 * (fy + by)
-        cz_k = 0.5 * (fz + bz)
-        vy = 0.5 * (by - fy)
-        vz = 0.5 * (bz - fz)
-        fore_t = np.clip((0.12 - cz_k) / 0.70, 0.0, 1.0)
-        # Subtle medial shift for realistic feminine big-toe alignment (medial = -sign).
-        x_shift = -sign * 0.020 * fore_t * fore_t
-
-        # Cross-section shape: smooth rounded squircle on sole (sa > 0), soft rounded on dorsum.
-        sv = sa.copy()
-        if flat_b > 0.0:
-            sole_m = sa > 0.0
-            sv[sole_m] = np.power(sa[sole_m], 1.0 - 0.36 * flat_b)
-        # Subtle fuller ball width on forefoot
-        cx_w = hw * (1.0 + 0.05 * flat_b * np.maximum(0.0, sa) ** 2)
-        lx = cx + x_shift + cx_w * ca
-        # Asymmetric big-toe-forward sweep near toe box!
-        medial = np.maximum(0.0, -sign * ca)
-        dz_asym = -sign * 0.040 * fore_t * ca * (0.55 + 0.45 * np.clip(-sign * ca, -1.0, 1.0))
-        # Subtle plantar arch hollowing on medial midfoot
-        arch_lift = arch_l * medial * np.maximum(0.0, sa)
-        # Blend vertical/horizontal radius smoothly around cross-section.
-        ly = cy + vy * sv + arch_lift
-        lz = cz_k + vz * sv + dz_asym
-        rings.append(np.stack([lx, ly, lz], axis=1))
-        spines.append(np.tile(np.array([cx + x_shift, spy, spz]), (n_s, 1)))
-
-    n_st = len(prof)
-    pts_grid = np.vstack(rings)
-    sp_grid = np.vstack(spines)
-
-    # First clamp strictly inside Lily's boot shell (clearance >= 0.038 PMX ≈ 3.5 mm).
-    fitted_grid, n_c1 = _fit_inside_boot(pts_grid, sp_grid, bv0, be1, be2, clearance=0.038)
-    fitted_grid[:n_s] = ring_top
-    # Enforce hard safety insole bounds.
-    fitted_grid[n_s:, 2] = np.clip(fitted_grid[n_s:, 2], -0.61, 1.40)
-
-    # Smooth any tiny clamping steps while preserving ankle seam & silhouette.
-    g = fitted_grid.reshape(n_st, n_s, 3)
-    for _ in range(4):
-        g_new = g.copy()
-        for k in range(1, n_st - 1):
-            ring_avg = 0.5 * (np.roll(g[k], 1, axis=0) + np.roll(g[k], -1, axis=0))
-            ax_avg = 0.5 * (g[k - 1] + g[k + 1])
-            g_new[k] = 0.52 * g[k] + 0.24 * ring_avg + 0.24 * ax_avg
-        g = g_new
-    fitted_grid, n_c2 = _fit_inside_boot(g.reshape(-1, 3), sp_grid, bv0, be1, be2, clearance=0.034)
-    fitted_grid[:n_s] = ring_top
-
-    # Check final clearance.
-    dirs = fitted_grid[n_s:] - sp_grid[n_s:]
-    dlen = np.linalg.norm(dirs, axis=1)
-    safe = dlen > 1e-6
-    ud = dirs[safe] / dlen[safe, None]
-    hits = _ray_hits(sp_grid[n_s:][safe], ud, bv0, be1, be2)
-    mask_below = fitted_grid[n_s:][safe, 1] < 2.80
-    fin = hits[mask_below] - dlen[safe][mask_below]
-    fin = fin[np.isfinite(fin)]
-    min_clr = float(fin.min()) if len(fin) else 999.0
-
-    # Smooth rounded oval toe cap (bluntly rounded, NOT a cone point!).
-    toe_tip = fitted_grid[-n_s:].mean(0) + np.array([-sign * 0.015, -0.004, -0.020])
-    toe_sp = np.array([[cx, float(toe_tip[1]), -0.45]])
-    toe_tip_fit, _ = _fit_inside_boot(toe_tip[None, :], toe_sp, bv0, be1, be2, clearance=0.040)
-    pos_all = np.vstack([fitted_grid, toe_tip_fit])
-    tip_idx = len(pos_all) - 1
+        denom = vb[cross] - va[cross]
+        t = (iso - va[cross]) / np.where(np.abs(denom) > 1e-6, denom, 1e-6)
+        verts[cross] += (active[cross] + corners[a]) + t[:, None] * (corners[b] - corners[a])
+        cnts[cross] += 1.0
+    verts = lo + (verts / np.maximum(1.0, cnts[:, None])) * voxel
 
     tris = []
-    for k in range(n_st - 1):
-        for j in range(n_s):
-            jn = (j + 1) % n_s
-            a = k * n_s + j
-            b = k * n_s + jn
-            c = (k + 1) * n_s + j
-            d = (k + 1) * n_s + jn
-            tris.append((a, b, d))
-            tris.append((a, d, c))
-    base_last = (n_st - 1) * n_s
-    for j in range(n_s):
-        jn = (j + 1) % n_s
-        tris.append((base_last + j, base_last + jn, tip_idx))
-    tris = np.asarray(tris, dtype=np.int32)
+    ex = solid[:-1, 1:-1, 1:-1] != solid[1:, 1:-1, 1:-1]
+    for i, j, k in zip(*np.where(ex)):
+        j += 1; k += 1
+        q = (vid[i, j - 1, k - 1], vid[i, j, k - 1], vid[i, j, k], vid[i, j - 1, k])
+        tris.extend([(q[0], q[1], q[2]), (q[0], q[2], q[3])] if solid[i, j, k] else [(q[0], q[2], q[1]), (q[0], q[3], q[2])])
+    ey = solid[1:-1, :-1, 1:-1] != solid[1:-1, 1:, 1:-1]
+    for i, j, k in zip(*np.where(ey)):
+        i += 1; k += 1
+        q = (vid[i - 1, j, k - 1], vid[i - 1, j, k], vid[i, j, k], vid[i, j, k - 1])
+        tris.extend([(q[0], q[1], q[2]), (q[0], q[2], q[3])] if solid[i, j, k] else [(q[0], q[2], q[1]), (q[0], q[3], q[2])])
+    ez = solid[1:-1, 1:-1, :-1] != solid[1:-1, 1:-1, 1:]
+    for i, j, k in zip(*np.where(ez)):
+        i += 1; j += 1
+        q = (vid[i - 1, j - 1, k], vid[i, j - 1, k], vid[i, j, k], vid[i - 1, j, k])
+        tris.extend([(q[0], q[1], q[2]), (q[0], q[2], q[3])] if solid[i, j, k] else [(q[0], q[2], q[1]), (q[0], q[3], q[2])])
+    return verts, np.asarray(tris, dtype=np.int32)
 
-    # Orient winding outward (aligning cross product with vertex - spine).
-    pt = pos_all[tris]
+
+def _assign_dual_ortho_uvs(pos, norm, tris, u_lo, u_hi, v_lo, v_hi):
+    """Split a closed foot+ankle cleanly into Front/Dorsal and Back/Plantar islands.
+
+    Every triangle faces strictly toward its orthographic camera (zero fold-overs,
+    zero toe-tip smearing, crisp 1024x1024 coverage on all 5 toes and nails).
+    """
+    fn = np.cross(pos[tris[:, 1]] - pos[tris[:, 0]], pos[tris[:, 2]] - pos[tris[:, 0]])
+    front_mask = (fn[:, 1] * 0.80 - fn[:, 2] * 0.60) >= 0.0
+
+    u_mid = 0.5 * (u_lo + u_hi)
+    pad = 0.012
+    f_box = (u_lo + pad, u_mid - pad, v_lo + pad, v_hi - pad)
+    b_box = (u_mid + pad, u_hi - pad, v_lo + pad, v_hi - pad)
+
+    proj_u = pos[:, 0]
+    proj_v = -(pos[:, 1] * 0.60 + pos[:, 2] * 0.80)
+
+    out_p, out_n, out_uv, out_orig, out_tris = [], [], [], [], []
+    base = 0
+    for mask, box in ((front_mask, f_box), (~front_mask, b_box)):
+        sub_t = tris[mask]
+        if not len(sub_t):
+            continue
+        vs, inv = np.unique(sub_t.ravel(), return_inverse=True)
+        pu = proj_u[vs]
+        pv = proj_v[vs]
+        u0, u1, v0, v1 = box
+        ur = max(1e-5, float(pu.max() - pu.min()))
+        vr = max(1e-5, float(pv.max() - pv.min()))
+        sc = min((u1 - u0) / ur, (v1 - v0) / vr)
+        cu = 0.5 * (u0 + u1)
+        cv = 0.5 * (v0 + v1)
+        mu = 0.5 * (float(pu.min()) + float(pu.max()))
+        mv = 0.5 * (float(pv.min()) + float(pv.max()))
+        uv_s = np.stack([cu + (pu - mu) * sc, cv + (pv - mv) * sc], axis=1).astype(np.float32)
+        out_p.append(pos[vs])
+        out_n.append(norm[vs])
+        out_uv.append(uv_s)
+        out_orig.append(vs)
+        out_tris.append(inv.reshape(-1, 3) + base)
+        base += len(vs)
+
+    return (
+        np.vstack(out_p),
+        np.vstack(out_n),
+        np.vstack(out_uv),
+        np.vstack(out_tris).astype(np.int32),
+        np.concatenate(out_orig),
+    )
+
+
+def _shade_sheer_stocking(pos, norm, dist_bare, nails, cx, side: str):
+    """Compute sheer white-lilac silk stocking RGB + silk gloss (N.b) per vertex."""
+    silk_base = CALF_EDGE_RGB[side]
+    rosy_skin = np.array([244.0, 196.0, 190.0], dtype=np.float32)
+    nail_tint = np.array([240.0, 168.0, 178.0], dtype=np.float32)
+    white_web = np.array([242.0, 236.0, 241.0], dtype=np.float32)
+
+    # Blend seamlessly to 0 translucency above y=2.62 so the y=2.94 calf join vanishes!
+    below_calf = np.clip((2.72 - pos[:, 1]) / 0.85, 0.0, 1.0)
+    below_calf = below_calf * below_calf * (3.0 - 2.0 * below_calf)
+    # Where dist_bare is small, elastic silk hugs skin tightly -> rosy warmth peeks through!
+    # Where dist_bare is larger (between toes!), fabric bridges air -> crisper whiter silk!
+    gap_t = np.clip((dist_bare - 0.008) / 0.032, 0.0, 1.0)
+
+    toe_zone = np.clip((-0.18 - pos[:, 2]) / 0.36, 0.0, 1.0)
+    heel_zone = np.clip((pos[:, 2] - 0.88) / 0.44, 0.0, 1.0) * (1.0 - np.clip((pos[:, 1] - 1.15) / 0.48, 0.0, 1.0))
+    ball_zone = np.exp(-((pos[:, 2] + 0.14) / 0.25) ** 2) * np.clip((0.36 - pos[:, 1]) / 0.22, 0.0, 1.0)
+    ankle_bone = np.exp(-((pos[:, 1] - 1.45) / 0.22) ** 2) * np.clip((np.abs(pos[:, 0] - cx) - 0.17) / 0.09, 0.0, 1.0)
+    dorsal_arch = np.exp(-((pos[:, 2] - 0.25) / 0.38) ** 2) * np.clip(norm[:, 1], 0.0, 1.0) * (1.0 - np.clip((pos[:, 1] - 1.25) / 0.40, 0.0, 1.0))
+
+    blush = np.clip(
+        (0.58 * toe_zone + 0.30 * heel_zone + 0.32 * ball_zone + 0.16 * ankle_bone + 0.12 * dorsal_arch)
+        * (1.0 - gap_t) * below_calf,
+        0.0, 0.78,
+    )
+    rgb = silk_base[None, :] * (1.0 - blush[:, None]) + rosy_skin[None, :] * blush[:, None]
+    web_amt = np.clip(0.84 * gap_t * toe_zone * below_calf, 0.0, 0.90)
+    rgb = rgb * (1.0 - web_amt[:, None]) + white_web[None, :] * web_amt[:, None]
+
+    # Soft diffused pearly-pink toenail ovals peeking faintly beneath sheer white silk!
+    for nc, nsz in nails:
+        rx = max(0.032, float(nsz[0]) * 0.64)
+        rz = max(0.032, float(nsz[2]) * 0.64)
+        d2 = ((pos[:, 0] - nc[0]) / rx) ** 2 + ((pos[:, 2] - nc[2]) / rz) ** 2
+        nm = (
+            np.exp(-1.35 * d2)
+            * np.clip((pos[:, 1] - (nc[1] - 0.045)) / 0.055, 0.0, 1.0)
+            * np.clip(norm[:, 1] + 0.42, 0.0, 1.0)
+            * below_calf
+        )
+        rgb = rgb * (1.0 - 0.54 * nm[:, None]) + nail_tint[None, :] * (0.54 * nm[:, None])
+
+    # Silk gloss (N.b): slightly sheenier on taut instep/toe-domes/shin, softer matte on sole/valleys.
+    gloss = 68.0 + 20.0 * np.clip(norm[:, 1] * 0.6 + np.abs(norm[:, 2]) * 0.4, 0.0, 1.0) * (1.0 - 0.4 * gap_t)
+    return rgb.astype(np.float32), gloss.astype(np.float32)
+
+
+def _rasterize_atlas(uv, tris, vcol, vgloss, size=1024):
+    """Rasterize vertex albedo & silk gloss onto a 1024x1024 texture with EDT padding."""
+    albedo = np.zeros((size, size, 3), dtype=np.float32)
+    gloss = np.full((size, size), 72.0, dtype=np.float32)
+    filled = np.zeros((size, size), dtype=bool)
+    px = uv[:, 0] * (size - 1)
+    py = uv[:, 1] * (size - 1)
+    for a, b, d in tris:
+        ax, ay = px[a], py[a]
+        bx, by = px[b], py[b]
+        dx, dy = px[d], py[d]
+        x0 = max(0, int(np.floor(min(ax, bx, dx))))
+        x1 = min(size - 1, int(np.ceil(max(ax, bx, dx))))
+        y0 = max(0, int(np.floor(min(ay, by, dy))))
+        y1 = min(size - 1, int(np.ceil(max(ay, by, dy))))
+        if x0 > x1 or y0 > y1:
+            continue
+        area = (bx - ax) * (dy - ay) - (by - ay) * (dx - ax)
+        if abs(area) < 1e-6:
+            continue
+        inv_a = 1.0 / area
+        xs = np.arange(x0, x1 + 1, dtype=np.float32)[None, :]
+        ys = np.arange(y0, y1 + 1, dtype=np.float32)[:, None]
+        w0 = ((bx - xs) * (dy - ys) - (by - ys) * (dx - xs)) * inv_a
+        w1 = ((dx - xs) * (ay - ys) - (dy - ys) * (ax - xs)) * inv_a
+        w2 = 1.0 - w0 - w1
+        inside = (w0 >= -1e-3) & (w1 >= -1e-3) & (w2 >= -1e-3)
+        if not inside.any():
+            continue
+        albedo[y0:y1 + 1, x0:x1 + 1][inside] = (
+            w0[inside, None] * vcol[a] + w1[inside, None] * vcol[b] + w2[inside, None] * vcol[d]
+        )
+        gloss[y0:y1 + 1, x0:x1 + 1][inside] = (
+            w0[inside] * vgloss[a] + w1[inside] * vgloss[b] + w2[inside] * vgloss[d]
+        )
+        filled[y0:y1 + 1, x0:x1 + 1][inside] = True
+
+    assert filled.any(), 'Empty stocking atlas'
+    # Dilate solid texels into empty margin to prevent mipmap border bleeding.
+    iy, ix = distance_transform_edt(~filled, return_distances=False, return_indices=True)
+    albedo = albedo[iy, ix]
+    gloss = gloss[iy, ix]
+
+    # Add ultra-subtle diagonal sheer silk micro-knit sheen (±1.2 RGB, ±1.5 normal XY).
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    knit = np.sin((xx * 0.95 + yy * 0.55) * 1.4) * np.sin((xx * 0.55 - yy * 0.95) * 1.4)
+    albedo = np.clip(albedo + knit[..., None] * 1.15, 0.0, 255.0).astype(np.uint8)
+    ny, nx = np.gradient(knit)
+    norm_img = np.empty((size, size, 3), dtype=np.uint8)
+    norm_img[..., 0] = np.clip(128.0 - nx * 2.2, 120.0, 136.0).astype(np.uint8)
+    norm_img[..., 1] = np.clip(128.0 + ny * 2.2, 120.0, 136.0).astype(np.uint8)
+    norm_img[..., 2] = np.clip(gloss, 56.0, 102.0).astype(np.uint8)
+    return Image.fromarray(albedo, mode='RGB'), Image.fromarray(norm_img, mode='RGB')
+
+
+def _build_side(lily, chisa, lily_ring, side: str, voxel: float = 0.030):
+    sign = 1.0 if side == 'L' else -1.0
+    fp, ft, tloop, nails = _extract_chisa_foot(chisa, side)
+    c_top_p = fp[tloop].mean(0)
+    l_top_c = lily_ring.mean(0)
+
+    def xform(pts):
+        q = pts.copy()
+        q[:, 0] = (q[:, 0] - c_top_p[0]) * 0.94 + l_top_c[0]
+        q[:, 2] = (q[:, 2] - c_top_p[2]) * 0.95 + (l_top_c[2] - 0.04)
+        t_y = (q[:, 1] - 0.1926) / (1.7678 - 0.1926)
+        q[:, 1] = 0.09 + t_y * (1.77 - 0.09)
+        return q
+
+    fp = xform(fp)
+    nails = [(xform(nc[None, :])[0], nsz * np.array([0.94, 1.0, 0.95])) for nc, nsz in nails]
+
+    # C1-continuous calf-to-ankle bridge up to Lily's y=2.94 calf ring (+ cap at y=3.14).
+    r_lo = _resample_ring(fp[tloop], 48)
+    r_hi = _resample_ring(lily_ring, 48)
+    n_rows = 12
+    bp, bt = [], []
+    b_off = len(fp)
+    for k in range(n_rows + 1):
+        t = k / n_rows
+        s = t * t * (3.0 - 2.0 * t)
+        rp = r_lo * (1.0 - s) + r_hi * s
+        c = rp.mean(0)
+        rad = rp[:, [0, 2]] - c[[0, 2]]
+        rlen = np.maximum(1e-6, np.linalg.norm(rad, axis=1, keepdims=True))
+        rp[:, [0, 2]] += rad / rlen * (-0.010 * np.sin(np.pi * t))
+        bp.append(rp)
+    top_cap_p = r_hi.copy()
+    top_cap_p[:, 1] += 0.20
+    bp.append(top_cap_p)
+    top_c = top_cap_p.mean(0)[None, :]
+    bp_arr = np.vstack(bp + [top_c])
+    for k in range(n_rows + 1):
+        for j in range(48):
+            jn = (j + 1) % 48
+            a, b = b_off + k * 48 + j, b_off + k * 48 + jn
+            c, d = b_off + (k + 1) * 48 + j, b_off + (k + 1) * 48 + jn
+            bt.append((a, b, d))
+            bt.append((a, d, c))
+    cap_ring = b_off + (n_rows + 1) * 48
+    cap_ctr = len(fp) + len(bp_arr) - 1
+    for j in range(48):
+        bt.append((cap_ring + j, cap_ring + (j + 1) % 48, cap_ctr))
+    full_p = np.vstack([fp, bp_arr])
+    full_t = np.vstack([ft, np.asarray(bt, dtype=np.int32)])
+
+    # Deterministic hole-free voxelization + elastic silk morphological closing on toes!
+    lo = full_p.min(0) - 0.14
+    hi = full_p.max(0) + 0.14
+    shape = np.ceil((hi - lo) / voxel).astype(int) + 1
+    occ = _rasterize_triangles(full_p[full_t], lo, shape, voxel)
+    filled = binary_erosion(binary_fill_holes(binary_dilation(occ, iterations=1)), iterations=1)
+
+    z_coords = lo[2] + np.arange(shape[2]) * voxel
+    toe_w = np.clip((-0.18 - z_coords) / 0.22, 0.0, 1.0)[None, None, :]
+    tight_toes = binary_erosion(binary_dilation(filled, iterations=2), iterations=1)
+    # Extra-smooth Gaussian on ankle/calf/instep (eliminates voxel ripples completely)
+    # while keeping the 5 wrapped toes crisply sculpted with visible inter-toe valleys!
+    f_raw = gaussian_filter(filled.astype(np.float32), sigma=1.35)
+    f_wrap = gaussian_filter(tight_toes.astype(np.float32), sigma=0.78)
+    field = f_raw * (1.0 - toe_w) + f_wrap * toe_w
+
+    verts, tris = _surface_nets(field, lo, voxel, iso=0.50)
+    keep_f = verts[tris, 1].max(1) <= 2.965
+    tris = tris[keep_f]
+    uvs, inv = np.unique(tris.ravel(), return_inverse=True)
+    sv = verts[uvs]
+    st = inv.reshape(-1, 3)
+
+    # Taubin smooth: glassy silk smoothness on shin/ankle/instep, lighter pass on toes!
+    adj = [set() for _ in range(len(sv))]
+    for a, b, c in st:
+        adj[a].update((b, c))
+        adj[b].update((a, c))
+        adj[c].update((a, b))
+    pin = sv[:, 1] > 2.93
+    is_toe = np.clip((-0.20 - sv[:, 2]) / 0.22, 0.0, 1.0)
+    for it in range(8):
+        for lam in (0.47, -0.485):
+            nxt = sv.copy()
+            for i in range(len(sv)):
+                if not pin[i] and adj[i]:
+                    w_it = 1.0 if it < 2 else (1.0 - 0.85 * is_toe[i])
+                    nxt[i] = sv[i] + (lam * w_it) * (sv[list(adj[i])].mean(0) - sv[i])
+            sv = nxt
+
+    # Pull top boundary vertices (y >= 2.80) smoothly onto Lily's exact calf oval & height.
+    calf_c = lily_ring.mean(0)
+    top_m = sv[:, 1] >= 2.80
+    if top_m.any():
+        blend = np.clip((sv[top_m, 1] - 2.80) / 0.14, 0.0, 1.0)
+        blend = blend * blend * (3.0 - 2.0 * blend)
+        dx = sv[top_m, 0] - calf_c[0]
+        dz = sv[top_m, 2] - calf_c[2]
+        ang = np.arctan2(dz, dx)
+        r_ang = np.arctan2(lily_ring[:, 2] - calf_c[2], lily_ring[:, 0] - calf_c[0])
+        r_rad = np.hypot(lily_ring[:, 0] - calf_c[0], lily_ring[:, 2] - calf_c[2])
+        r_y = lily_ring[:, 1]
+        oi = np.argsort(r_ang)
+        r_ang_ext = np.r_[r_ang[oi] - 2 * np.pi, r_ang[oi], r_ang[oi] + 2 * np.pi]
+        r_rad_ext = np.r_[r_rad[oi], r_rad[oi], r_rad[oi]]
+        r_y_ext = np.r_[r_y[oi], r_y[oi], r_y[oi]]
+        target_r = np.interp(ang, r_ang_ext, r_rad_ext)
+        cur_r = np.maximum(1e-6, np.hypot(dx, dz))
+        new_r = cur_r * (1.0 - blend) + target_r * blend
+        sv[top_m, 0] = calf_c[0] + dx / cur_r * new_r
+        sv[top_m, 2] = calf_c[2] + dz / cur_r * new_r
+        t_lvl = np.clip((sv[top_m, 1] - 2.91) / 0.055, 0.0, 1.0)
+        sv[top_m, 1] = sv[top_m, 1] * (1.0 - t_lvl) + np.interp(ang, r_ang_ext, r_y_ext) * t_lvl
+
+    # Orient normals outward using negative SDF gradient!
+    gi = np.clip(np.rint((sv - lo) / voxel).astype(int), 1, np.asarray(shape) - 2)
+    gx = field[gi[:, 0] + 1, gi[:, 1], gi[:, 2]] - field[gi[:, 0] - 1, gi[:, 1], gi[:, 2]]
+    gy = field[gi[:, 0], gi[:, 1] + 1, gi[:, 2]] - field[gi[:, 0], gi[:, 1] - 1, gi[:, 2]]
+    gz = field[gi[:, 0], gi[:, 1], gi[:, 2] + 1] - field[gi[:, 0], gi[:, 1], gi[:, 2] - 1]
+    out_g = -np.stack([gx, gy, gz], axis=1)
+    pt = sv[st]
     fn = np.cross(pt[:, 1] - pt[:, 0], pt[:, 2] - pt[:, 0])
-    sp_ext = np.vstack([sp_grid, toe_sp])
-    out_dir = pt.mean(1) - sp_ext[tris].mean(1)
-    if float((fn * out_dir).sum()) < 0:
-        tris = tris[:, [0, 2, 1]]
+    if float((fn * out_g[st].mean(1)).sum()) < 0:
+        st = st[:, [0, 2, 1]]
 
-    # Smooth vertex normals across the whole stocking surface.
-    vn = np.zeros_like(pos_all)
-    pt = pos_all[tris]
-    fvec = np.cross(pt[:, 1] - pt[:, 0], pt[:, 2] - pt[:, 0])
+    vn = np.zeros_like(sv)
+    pt = sv[st]
+    fn = np.cross(pt[:, 1] - pt[:, 0], pt[:, 2] - pt[:, 0])
     for col in range(3):
-        np.add.at(vn, tris[:, col], fvec)
+        np.add.at(vn, st[:, col], fn)
     vn /= np.maximum(1e-12, np.linalg.norm(vn, axis=1, keepdims=True))
 
-    # Seamless UV inside Lily's uniform smooth stocking swatch (row v=0.997 matches ankle seam).
-    u0, u1 = (0.76, 0.98) if side == 'L' else (0.51, 0.73)
-    uu = np.empty(len(pos_all), dtype=np.float32)
-    uu[:-1] = u0 + (u1 - u0) * (0.5 + 0.45 * np.sin(np.tile(ang_s, n_st)))
-    uu[-1] = 0.5 * (u0 + u1)
-    vv = 0.984 + 0.013 * np.clip((pos_all[:, 1] - 0.25) / (2.94 - 0.25), 0.0, 1.0)
-    uv_all = np.stack([uu, vv], axis=1).astype(np.float32)
+    # Match calf top normals to horizontal radial outward (-0.12 Y slope) so y=2.94 seam vanishes!
+    if top_m.any():
+        blend = np.clip((sv[top_m, 1] - 2.80) / 0.14, 0.0, 1.0)
+        d = sv[top_m] - calf_c
+        d[:, 1] = 0.0
+        d /= np.maximum(1e-8, np.linalg.norm(d, axis=1, keepdims=True))
+        d[:, 1] = -0.12
+        d /= np.maximum(1e-8, np.linalg.norm(d, axis=1, keepdims=True))
+        vn[top_m] = vn[top_m] * (1.0 - blend[:, None]) + d * blend[:, None]
+        vn[top_m] /= np.maximum(1e-12, np.linalg.norm(vn[top_m], axis=1, keepdims=True))
+
+    # Compute sheer silk translucency + gloss before UV splitting.
+    kd = cKDTree(full_p)
+    dist_bare, _ = kd.query(sv)
+    vcol, vgloss = _shade_sheer_stocking(sv, vn, dist_bare, nails, float(l_top_c[0]), side)
+
+    # Split cleanly into non-overlapping Front/Dorsal and Back/Plantar islands inside L/R half-atlas!
+    u_lo, u_hi = (0.01, 0.49) if side == 'L' else (0.51, 0.99)
+    sv_u, vn_u, uv_u, st_u, orig_idx = _assign_dual_ortho_uvs(
+        sv, vn, st, u_lo, u_hi, 0.01, 0.99,
+    )
+    vcol_u = vcol[orig_idx]
+    vgloss_u = vgloss[orig_idx]
 
     # Skin weights matching Lily's leg skeleton: knee(28/24), ankle(29/25), toe(30/26).
     knee_id, ankle_id, toe_id = (28, 29, 30) if side == 'L' else (24, 25, 26)
+    # Match exact knee weight from Lily's calf loop for seamless bend at y=2.94!
     ring_w_knee = float(np.mean([
         sum(float(w) for b, w in zip(lily.bone_ids[v], lily.weights[v]) if b == knee_id)
-        for v in lily_ring
+        for v in find_ankle_rings(lily, split_down_tris(lily, 15)[0])[side]
     ]))
-    t_ankle = np.clip((pos_all[:, 1] - 1.55) / (2.94 - 1.55), 0.0, 1.0)
+    t_ankle = np.clip((sv_u[:, 1] - 1.55) / (2.94 - 1.55), 0.0, 1.0)
     w_knee = np.clip(ring_w_knee, 0.0, 1.0) * (t_ankle ** 1.3)
-    t_toe = np.clip((-0.02 - pos_all[:, 2]) / 0.26, 0.0, 1.0)
-    t_toe = t_toe * t_toe * (3.0 - 2.0 * t_toe) * (1.0 - np.clip((pos_all[:, 1] - 0.65) / 0.35, 0.0, 1.0))
+    t_toe = np.clip((-0.02 - sv_u[:, 2]) / 0.28, 0.0, 1.0)
+    t_toe = t_toe * t_toe * (3.0 - 2.0 * t_toe) * (1.0 - np.clip((sv_u[:, 1] - 0.65) / 0.35, 0.0, 1.0))
     w_toe = (1.0 - w_knee) * t_toe
     w_ankle = 1.0 - w_knee - w_toe
-    b_ids = np.zeros((len(pos_all), 4), dtype=np.int32)
-    b_wts = np.zeros((len(pos_all), 4), dtype=np.float32)
+    b_ids = np.zeros((len(sv_u), 4), dtype=np.int32)
+    b_wts = np.zeros((len(sv_u), 4), dtype=np.float32)
     b_ids[:, 0], b_wts[:, 0] = ankle_id, w_ankle
     b_ids[:, 1], b_wts[:, 1] = knee_id, w_knee
     b_ids[:, 2], b_wts[:, 2] = toe_id, w_toe
     b_wts /= np.maximum(1e-8, b_wts.sum(1, keepdims=True))
 
-    print(f'Lily stocking foot {side}: {len(pos_all)} verts, {len(tris)} tris, clamped={n_c1}+{n_c2}, min_boot_clr={min_clr:.4f}')
+    print(f'Lily sheer stocking foot {side}: {len(sv_u)} verts, {len(st_u)} tris')
     return (
-        pos_all.astype(np.float32),
-        vn.astype(np.float32),
-        uv_all.astype(np.float32),
+        sv_u.astype(np.float32),
+        vn_u.astype(np.float32),
+        uv_u.astype(np.float32),
         b_ids,
         b_wts,
-        tris,
+        st_u,
+        vcol_u,
+        vgloss_u,
     )
 
 
@@ -390,13 +667,19 @@ def winding_sign(model, mat_index: int = 15):
     return float(np.median(np.sign(dots[np.abs(dots) > 1e-8])))
 
 
-def build_stocking_feet(lily, boot_tris):
-    rings = _find_lily_ankle_rings(lily, split_down_tris(lily, 15)[0])
+def build_stocking_feet(lily, boot_tris, *, tex_out_dir: Path | None = None):
+    """Build combined sheer-stocking L+R feet and optionally bake 1024x1024 textures."""
+    chisa = read_pmx(CHISA_PMX)
+    body_t, _ = split_down_tris(lily, 15)
+    rings = find_ankle_rings(lily, body_t)
     sign = winding_sign(lily, 15)
+
     parts_p, parts_n, parts_u, parts_b, parts_w, parts_t = [], [], [], [], [], []
+    cols, glosses = [], []
     off = 0
     for side in ('L', 'R'):
-        vp, vn, vu, vb, vw, vt = _build_side(lily, rings[side], boot_tris, side)
+        ring_p = lily.pos[rings[side]].astype(np.float64)
+        vp, vn, vu, vb, vw, vt, vc, vg = _build_side(lily, chisa, ring_p, side)
         if sign < 0:
             vt = vt[:, [0, 2, 1]]
         parts_p.append(vp)
@@ -405,12 +688,29 @@ def build_stocking_feet(lily, boot_tris):
         parts_b.append(vb)
         parts_w.append(vw)
         parts_t.append(vt + off)
+        cols.append(vc)
+        glosses.append(vg)
         off += len(vp)
-    return (
-        np.vstack(parts_p),
-        np.vstack(parts_n),
-        np.vstack(parts_u),
-        np.vstack(parts_b),
-        np.vstack(parts_w),
-        np.vstack(parts_t),
-    )
+
+    pos_all = np.vstack(parts_p)
+    norm_all = np.vstack(parts_n)
+    uv_all = np.vstack(parts_u)
+    b_ids_all = np.vstack(parts_b)
+    b_wts_all = np.vstack(parts_w)
+    tris_all = np.vstack(parts_t)
+    col_all = np.vstack(cols)
+    gloss_all = np.concatenate(glosses)
+
+    tex_paths = None
+    if tex_out_dir is not None:
+        tex_out_dir = Path(tex_out_dir)
+        tex_out_dir.mkdir(parents=True, exist_ok=True)
+        alb_im, nrm_im = _rasterize_atlas(uv_all, tris_all, col_all, gloss_all, size=1024)
+        alb_p = tex_out_dir / 'Lily_StockingFoot_albedo.png'
+        nrm_p = tex_out_dir / 'Lily_StockingFoot_normal.png'
+        alb_im.save(alb_p)
+        nrm_im.save(nrm_p)
+        tex_paths = (alb_p, nrm_p)
+        print(f'Baked sheer stocking textures: {alb_p.name}, {nrm_p.name}')
+
+    return pos_all, norm_all, uv_all, b_ids_all, b_wts_all, tris_all, tex_paths

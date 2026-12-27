@@ -62,8 +62,15 @@
       "Part": "bd",
       "Atlas": "Down",
       "Material": 6,
-      "Vertices": 12832,
-      "Faces": 20766
+      "Vertices": 11534,
+      "Faces": 18246
+    },
+    {
+      "Part": "bd",
+      "Atlas": "StockingFoot",
+      "Material": 7,
+      "Vertices": 25144,
+      "Faces": 47791
     },
     {
       "Part": "hd",
@@ -110,44 +117,51 @@
     {
       "Part": "bd",
       "Atlas": "InkBangs",
-      "Material": 7,
+      "Material": 8,
       "Vertices": 17229,
       "Faces": 27454
     },
     {
       "Part": "bd",
       "Atlas": "InkHair",
-      "Material": 8,
+      "Material": 9,
       "Vertices": 20594,
       "Faces": 34802
     },
     {
       "Part": "bd",
       "Atlas": "InkFace",
-      "Material": 9,
+      "Material": 10,
       "Vertices": 2088,
       "Faces": 3300
     },
     {
       "Part": "bd",
       "Atlas": "InkUp",
-      "Material": 10,
+      "Material": 11,
       "Vertices": 12628,
       "Faces": 14677
     },
     {
       "Part": "bd",
       "Atlas": "InkBraid",
-      "Material": 11,
+      "Material": 12,
       "Vertices": 7783,
       "Faces": 13425
     },
     {
       "Part": "bd",
       "Atlas": "InkDown",
-      "Material": 12,
-      "Vertices": 12820,
-      "Faces": 20741
+      "Material": 13,
+      "Vertices": 11522,
+      "Faces": 18221
+    },
+    {
+      "Part": "bd",
+      "Atlas": "InkStockingFoot",
+      "Material": 14,
+      "Vertices": 25143,
+      "Faces": 47787
     },
     {
       "Part": "hd",
@@ -171,7 +185,7 @@
       "Faces": 6296
     }
   ],
-  "triangles": 314008,
+  "triangles": 404546,
   "nodes": 556,
   "chains": 58,
   "chainNodes": 219,
@@ -276,7 +290,7 @@
   },
   "sha256": {
     "am_m_5050.partsbnd.dcx": "15a65449e69ea332ac3f0378f1a9ec7aead2b50e7006f19259ca01d1b5150544",
-    "bd_m_5050.partsbnd.dcx": "943b8b50d8784b84b84e721c95c1427877547fca4550a50995e877a0f9971e35",
+    "bd_m_5050.partsbnd.dcx": "21e2473acab7065b85f3dc5444126df332feed1a10240b2ef71a42d10d7eeb37",
     "hd_m_5050.partsbnd.dcx": "23d9ede4ed47d020169f9c9a47ceaf5046675dc6e0afffac3217543ceb132c76",
     "lg_m_5050.partsbnd.dcx": "3529107d90f7685e6f5f45221482aba4ad56b137b9323e150fabb760496391a2"
   },
@@ -320,6 +334,7 @@
       "Cloth": 1.04,
       "Veil": 1.14,
       "Down": 1.07,
+      "StockingFoot": 1.07,
       "Shoes": 1.07,
       "Gold": 0.86,
       "Liquid": 1.0,
@@ -330,6 +345,7 @@
       "InkBraid": 1.03,
       "InkCloth": 1.03,
       "InkDown": 1.03,
+      "InkStockingFoot": 1.03,
       "InkShoes": 1.03,
       "InkVeil": 1.03
     },
@@ -343,6 +359,7 @@
       "Cloth": 0.25,
       "Veil": 0.23,
       "Down": 0.18,
+      "StockingFoot": 0.18,
       "Shoes": 0.18,
       "Gold": 0.49,
       "Liquid": 0.33,
@@ -353,6 +370,7 @@
       "InkBraid": 0.15,
       "InkCloth": 0.15,
       "InkDown": 0.15,
+      "InkStockingFoot": 0.15,
       "InkShoes": 0.15,
       "InkVeil": 0.15
     },
@@ -361,6 +379,7 @@
       "Veil": 1.35,
       "Up": 0.65,
       "Down": 0.45,
+      "StockingFoot": 0.45,
       "Shoes": 0.45,
       "Gold": 0.35
     },
@@ -396,6 +415,11 @@
         36
       ],
       "InkDown": [
+        90,
+        54,
+        65
+      ],
+      "InkStockingFoot": [
         90,
         54,
         65
