@@ -139,10 +139,6 @@ def build_maps(model, output_dir, *, dynamic=False, veil_only=False, stocking_di
         write(name + "_D", image, color=True)
         write(name + "_N", normal)
     if dynamic and not veil_only and stocking_dir is not None:
-        if __package__:
-            from .lighting import FEET_INK
-        else:
-            from lighting import FEET_INK
         sd = Path(stocking_dir)
         sf_img = Image.open(sd / "Lily_StockingFoot_albedo.png").convert("RGB")
         sf_nrm = Image.open(sd / "Lily_StockingFoot_normal.png").convert("RGB")
@@ -150,11 +146,6 @@ def build_maps(model, output_dir, *, dynamic=False, veil_only=False, stocking_di
         write("StockingFoot_E", fill_map("StockingFoot", sf_img), color=True)
         write("StockingFoot_D", diffuse_map("StockingFoot", sf_img), color=True)
         write("StockingFoot_N", sf_nrm)
-        for name, rgb in FEET_INK.items():
-            image = Image.new("RGB", (16, 16), rgb)
-            write(name + "_D", diffuse_map(name, image), color=True)
-            write(name + "_E", fill_map(name, image), color=True)
-            write(name + "_N", Image.new("RGB", (16, 16), (128, 128, 5)))
     if dynamic and not veil_only:
         if __package__:
             from .lighting import INK

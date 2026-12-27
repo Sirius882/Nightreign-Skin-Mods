@@ -467,6 +467,175 @@ def _rasterize_atlas(uv, tris, vcol, vgloss, size=1024):
     return Image.fromarray(albedo, mode='RGB'), Image.fromarray(norm_img, mode='RGB')
 
 
+def _thin_instep_and_align(pts, side: str, *, center_x: float = 0.945):
+    """Slightly thin the dorsal instep and align the forefoot to Lily's boot axis.
+
+    Leaves the sole contact, heel cup, calf join (y>=2.10), and all 5 distinct
+    toe shapes intact while reducing dorsal bulk so the foot tucks naturally
+    inside Lily's sleek short boots without poking out.
+    """
+    q = pts.copy()
+    sign = 1.0 if side == 'L' else -1.0
+    cx = sign * center_x
+
+    # 1. Smoothly taper/center the forefoot toward the boot centerline so the
+    #    medial big toe clears the boot's pointed inner toe wall gracefully.
+    t_fore = np.clip((0.28 - q[:, 2]) / 0.78, 0.0, 1.0)
+    t_fore = t_fore * t_fore * (3.0 - 2.0 * t_fore)
+    fade_y = 1.0 - np.clip((q[:, 1] - 1.35) / 0.65, 0.0, 1.0)
+    tf = t_fore * fade_y
+    shift_x = sign * 0.095 * tf
+    scale_x = 1.0 - 0.14 * tf
+    q[:, 0] = cx + (q[:, 0] - cx) * scale_x + shift_x
+
+    # 2. Thin the instep/dorsum height above the sloped sole line (ball y≈0.06
+    #    at z=-0.35 -> heel y≈0.57 at z=1.10), fading cleanly to 0 at toes and
+    #    above the ankle (y>2.05) so the calf join and 5 toe domes stay shapely.
+    sole_y = np.clip(0.06 + (q[:, 2] + 0.35) / 1.45 * 0.51, 0.06, 0.62)
+    h_above = np.maximum(0.0, q[:, 1] - (sole_y + 0.16))
+    z_bell = np.exp(-((q[:, 2] - 0.04) / 0.44) ** 2)
+    y_fade = 1.0 - np.clip((q[:, 1] - 1.55) / 0.50, 0.0, 1.0)
+    y_fade = y_fade * y_fade * (3.0 - 2.0 * y_fade)
+    # Peak compression ~28% of excess instep height above sole+0.16 (~2 cm thinner ridge).
+    drop = h_above * (0.30 * z_bell * y_fade)
+    q[:, 1] -= drop
+    return q
+
+
+def _build_boot_sdf(boot_pts, boot_tris, voxel: float = 0.025):
+    """Build closed interior SDF for one boot (negative = inside, positive = outside)."""
+    lo = boot_pts.min(0) - 0.25
+    hi = boot_pts.max(0) + 0.25
+    shape = np.ceil((hi - lo) / voxel).astype(int) + 1
+    occ = _rasterize_triangles(boot_tris, lo, shape, voxel)
+    # Seal the open top cuff at y≈2.55 so binary_fill_holes fills the entire boot interior.
+    top_slice = np.clip(int(np.rint((2.55 - lo[1]) / voxel)), 1, shape[1] - 2)
+    col_mask = occ[:, top_slice - 2:top_slice + 3, :].any(axis=1)
+    # Fill the 2D cuff loop cross-section horizontally at top_slice.
+    cap_2d = binary_fill_holes(binary_dilation(col_mask, iterations=1))
+    occ[:, top_slice, :] |= cap_2d
+    solid = binary_erosion(binary_fill_holes(binary_dilation(occ, iterations=1)), iterations=1)
+    d_out = distance_transform_edt(~solid) * voxel
+    d_in = distance_transform_edt(solid) * voxel
+    sdf = d_out - d_in
+    return sdf, lo, voxel
+
+
+def _sample_sdf(sdf, lo, voxel, pts):
+    g = (pts - lo) / voxel
+    sh = np.asarray(sdf.shape, dtype=np.float64)
+    idx = np.clip(np.rint(g).astype(np.int32), 0, sh.astype(np.int32) - 1)
+    return sdf[idx[:, 0], idx[:, 1], idx[:, 2]]
+
+
+def fit_boots_over_feet(model, boot_tris, foot_pos, *, toe_extend: float = 0.22, margin: float = 0.036):
+    """Push Lily's boot toe-box gracefully forward and guarantee zero foot poke.
+
+    Returns (deformed_pos, report_dict). Only modifies vertices used by boot_tris.
+    margin=0.036 PMX ≈ 3.3 mm (covers InkStockingFoot's 1.35 mm outline + ~2 mm buffer).
+    """
+    pos = model.pos.astype(np.float64).copy()
+    boot_vs = np.unique(boot_tris.ravel())
+    report = {}
+    for side, sign in (('L', 1.0), ('R', -1.0)):
+        b_idx = boot_vs[pos[boot_vs, 0] * sign > 0.2]
+        b_tri_mask = pos[boot_tris, 0].mean(1) * sign > 0.2
+        b_tris_side = boot_tris[b_tri_mask]
+
+        # 1. Gracefully lengthen the boot toe-box (-Z forward) keeping heel & cuff anchored.
+        p = pos[b_idx]
+        t_z = np.clip((0.18 - p[:, 2]) / 0.88, 0.0, 1.0)
+        t_z = t_z * t_z * (3.0 - 2.0 * t_z)
+        cuff_fade = 1.0 - np.clip((p[:, 1] - 1.15) / 0.70, 0.0, 1.0)
+        cuff_fade = cuff_fade * cuff_fade * (3.0 - 2.0 * cuff_fade)
+        pos[b_idx, 2] -= toe_extend * t_z * cuff_fade
+
+        # Check foot vertices strictly inside the boot cavity (y < 2.20).
+        fm = (foot_pos[:, 0] * sign > 0.2) & (foot_pos[:, 1] < 2.20)
+        fp = foot_pos[fm].astype(np.float64)
+
+        # 2. Smoothly lift/widen local boot shell wherever foot+margin still nears/exceeds it.
+        max_sdf = 0.0
+        n_out = 0
+        for it in range(10):
+            sdf, lo, vx = _build_boot_sdf(pos[b_idx], pos[b_tris_side], voxel=0.025)
+            d = _sample_sdf(sdf, lo, vx, fp) + margin
+            bad = d > 0.0
+            max_sdf = float(d.max())
+            n_out = int(bad.sum())
+            if n_out == 0:
+                break
+            bp = pos[b_idx]
+            bad_pts = fp[bad]
+            bad_amt = d[bad]
+            foot_c = np.array([sign * 0.94, 0.42, 0.35], dtype=np.float64)
+            # Smoothly fade push out above y=2.10 so shaft cuff/bow stay clean while
+            # the front ankle crease (y=1.4..1.7) and rear heel counter (y=1.0..1.4) clear cleanly.
+            movable = np.clip((2.60 - bp[:, 1]) / 0.50, 0.0, 1.0)
+            disp = np.zeros_like(bp)
+            wsum = np.zeros(len(bp), dtype=np.float64)
+            step = max(1, len(bad_pts) // 300)
+            for pt, amt in zip(bad_pts[::step], bad_amt[::step]):
+                if pt[1] > 0.95:
+                    dir_v = np.array([pt[0] - foot_c[0], 0.04, pt[2] - 0.96], dtype=np.float64)
+                else:
+                    dir_v = pt - foot_c
+                    dir_v[1] = max(dir_v[1], 0.12 if pt[1] > 0.22 else -0.05)
+                    if pt[2] < -0.45:
+                        dir_v[2] = min(dir_v[2], -0.45)
+                dir_v /= max(1e-8, float(np.linalg.norm(dir_v)))
+                dists = np.linalg.norm(bp - pt, axis=1)
+                w = np.exp(-(dists / 0.24) ** 2) * movable
+                need = amt + 0.025
+                disp += (w * need)[:, None] * dir_v[None, :]
+                wsum += w
+            hit = wsum > 1e-4
+            step_vec = np.zeros_like(bp)
+            step_vec[hit] = disp[hit] / np.maximum(wsum[hit, None], 1.0)
+            pos[b_idx] += np.clip(step_vec, -0.18, 0.18)
+
+        # Final strict measurement (with 0.015 PMX = InkStockingFoot outline only, plus raw foot).
+        sdf, lo, vx = _build_boot_sdf(pos[b_idx], pos[b_tris_side], voxel=0.022)
+        raw_d = _sample_sdf(sdf, lo, vx, fp)
+        report[side] = {
+            'checkedVerts': int(len(fp)),
+            'rawOutsideVerts': int((raw_d > 0.0).sum()),
+            'rawMaxSdfMm': round(float(raw_d.max() * 92.6), 2),
+            'withInkOutsideVerts': int((raw_d + 0.015 > 0.0).sum()),
+            'iters': it + 1,
+        }
+    return pos.astype(model.pos.dtype), report
+
+
+def compute_footwear_params(foot_pos, boot_pos, lily_model, scale: float):
+    """Compute SponsorPose footwear offsets and barefoot ankle pitch from Lily's mesh."""
+    pitches, rot_sole_ys = [], []
+    for nm, sgn in (('左足首', 1.0), ('右足首', -1.0)):
+        bone = next(b for b in lily_model.bones if b.name == nm)
+        fp = foot_pos[(foot_pos[:, 0] * sgn > 0.2) & (foot_pos[:, 1] < 2.2)]
+        ball = fp[(fp[:, 2] > -0.45) & (fp[:, 2] < -0.05)]
+        heel = fp[(fp[:, 2] > 0.85) & (fp[:, 2] < 1.35)]
+        by_pt = ball[int(np.argmin(ball[:, 1]))]
+        hy_pt = heel[int(np.argmin(heel[:, 1]))]
+        deg = float(np.degrees(np.arctan2(hy_pt[1] - by_pt[1], hy_pt[2] - by_pt[2])))
+        pitches.append(deg)
+        th = np.radians(deg)
+        dy = by_pt[1] - bone.pos[1]
+        dz = by_pt[2] - bone.pos[2]
+        rot_sole_ys.append(float((bone.pos[1] + dy * np.cos(th) - dz * np.sin(th)) * scale))
+    pitch_deg = round(float(np.mean(pitches)), 1)
+    # Leveling the bare foot around the ankle places ball and heel together at rot_sole_y;
+    # bareOffset drops the leveled sole cleanly onto ground (y=0).
+    bare_offset = -round(float(np.mean(rot_sole_ys)), 4)
+    return {
+        'part': 'lg',
+        'wornOffset': 0.0,
+        'worn': {'footPitch': 0.0, 'toePitch': 0.0, 'toeFollow': 0},
+        'bareOffset': bare_offset,
+        'bare': {'footPitch': pitch_deg, 'toePitch': -round(pitch_deg * 0.25, 1), 'toeFollow': 1},
+    }
+
+
 def _build_side(lily, chisa, lily_ring, side: str, voxel: float = 0.030):
     sign = 1.0 if side == 'L' else -1.0
     fp, ft, tloop, nails = _extract_chisa_foot(chisa, side)
@@ -479,7 +648,7 @@ def _build_side(lily, chisa, lily_ring, side: str, voxel: float = 0.030):
         q[:, 2] = (q[:, 2] - c_top_p[2]) * 0.95 + (l_top_c[2] - 0.04)
         t_y = (q[:, 1] - 0.1926) / (1.7678 - 0.1926)
         q[:, 1] = 0.09 + t_y * (1.77 - 0.09)
-        return q
+        return _thin_instep_and_align(q, side, center_x=float(abs(l_top_c[0])))
 
     fp = xform(fp)
     nails = [(xform(nc[None, :])[0], nsz * np.array([0.94, 1.0, 0.95])) for nc, nsz in nails]

@@ -14,7 +14,7 @@
     },
     "lg": {
       "name": "短靴",
-      "removable": false
+      "removable": true
     }
   }
 }
