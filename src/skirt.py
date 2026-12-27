@@ -50,7 +50,7 @@ def attach(profile):
     # and flared sleeves instead of cutting through bare-bone stick radii.
     arm_names=[]
     for side in ('L','R'):
-        for part,extra in (('UpperArm',.010),('Forearm',.014),('Palm',.016)):
+        for part,extra in (('UpperArm',.016),('Forearm',.023),('Palm',.026)):
             src_name=side+part
             dst_name=src_name+'Skirt'
             base=cols[src_name]
@@ -118,14 +118,14 @@ def attach(profile):
             limits.append((i,k,float(dist[i])))
     record('I',len(limits))
     for row in limits:record('HHf',*row)
-    settings=dict(allGroups=3,bendCompliance=.0024,compressCompliance=.00018,damping=.25,
-        followDamping=.21,friction=.22,gravity=9.0,groupMargin=[0.]*5,groupMask=31,
-        inertiaCarry=.25,keepSide=True,legFollow=.74,maxDt=.05,radius=radius,
-        rangeRoot=.034,rangeTip=.45,restSide=10,shapeRoot=.978,shapeTip=.058,shell=1.,
-        shellMargin=.009,stretchCompliance=.00000013,substeps=3,teleport=1.5,tetherSlack=.040,
-        torsoAll=True,torsoDepth=.32,torsoSpine=False,edgeCollision=True,shapePower=4.9,
-        carryRelative=True,inwardRoot=.012,inwardTip=.048,inwardFacing=.3,followVertical=.54,
-        airDrag=.78,relSpeedMax=4.8,jumpRelSpeedMax=3.1,ambientWind=0.0,windFlutter=0.0)
+    settings=dict(allGroups=3,bendCompliance=.0035,compressCompliance=.00022,damping=.205,
+        followDamping=.155,friction=.19,gravity=8.6,groupMargin=[0.]*5,groupMask=31,
+        inertiaCarry=.32,keepSide=True,legFollow=.74,maxDt=.05,radius=radius,
+        rangeRoot=.036,rangeTip=.58,restSide=10,shapeRoot=.955,shapeTip=.046,shell=1.,
+        shellMargin=.009,stretchCompliance=.00000014,substeps=3,teleport=1.5,tetherSlack=.048,
+        torsoAll=True,torsoDepth=.32,torsoSpine=False,edgeCollision=True,shapePower=4.35,
+        carryRelative=True,inwardRoot=.012,inwardTip=.048,inwardFacing=.3,followVertical=.44,
+        airDrag=2.55,relSpeedMax=6.0,jumpRelSpeedMax=3.8,ambientWind=0.0,windFlutter=0.0)
     phy['cloth']=[dict(name='lily-skirt',colliders=names,
               asset=base64.b64encode(out.getvalue()).decode('ascii'),params=settings)]
     from drape import weave

@@ -10,45 +10,41 @@ def apply(profile):
         raise ValueError('Expected the original Lily collar and braid chains')
 
     # Smooth progression from Head to Spine2, including the split at the collar.
-    # Keep the front braid clear of the chin while resting along the dress/skirt.
+    # Let the front braid rest snugly against the left collarbone and torso
+    # without popping into the chin or floating away from the dress/skirt.
     for c,w,g,v in (
-        (neck,[.52,.75],.53,.72),
-        (front,[.85,.90,.94,.98,1.],.56,.72),
-        (rear,[.54,.66,.76,.84,.90,.94,.97],.54,.58)):
+        (neck,[.46,.72],.58,.70),
+        (front,[.82,.88,.93,.97,1.],.66,.66),
+        (rear,[.46,.58,.70,.78,.85,.90,.94],.58,.48)):
         c['restDrape'].update(bone='Spine2', weights=w, gravityAlignment=g)
         c['immobileVertical'] = v
-    front['runResponse'].update(horizontalFollow=.52,spring=.49)
+    front['runResponse'].update(horizontalFollow=.46,spring=.46)
     for j,n in enumerate(front['nodes']):
         u = j/4
-        n.update(immobile=.75-.13*u, pull=.90*(.279-.162*u),
+        n.update(immobile=.70-.14*u, pull=.84*(.279-.162*u),
                  maxAngle=[19+13*u+3.5*(.3+.7*u)]*2)
-    rear['runResponse'].update(horizontalFollow=.44,spring=.41)
+    rear['runResponse'].update(horizontalFollow=.36,spring=.39)
     for j,n in enumerate(rear['nodes']):
         u = j/6
-        arc = [43.,40.][j] if j<2 else 33+3.4*j
-        n.update(immobile=.69-.13*u, pull=(.23-.158*u)*(.66+.42*u),
-                 wind=1.35*(.028+.155*u), maxAngle=[arc]*2)
+        arc = [44.,42.][j] if j<2 else 36+4.2*j
+        n.update(immobile=.62-.16*u, pull=(.20-.148*u)*(.68+.38*u),
+                 wind=1.95*(.028+.155*u), maxAngle=[arc]*2)
 
-    # These volumes are exclusively used by the braids. Include col 4 so the
-    # lower braid tip is never launched forward off the skirt by a stale guard,
-    # while keeping rear cols 7..13 strong enough to stop skirt rear crossings.
+    # These volumes are exclusively used by the braids. Keep front skirt guards
+    # snug so the lower braid tip rests along the skirt instead of being shoved
+    # forward into mid-air.
     for c in physics['colliders']:
         if not c['name'].startswith('BraidHem_'):continue
         _,col,row = c['name'].split('_')
         col,row = int(col),int(row)
-        if col in (2,3):
-            a=(1. if col==2 else -.11)*(1.08 if row==4 else 1.)
-            r=.057-.0106*a
-            c.update(position=[.008-.0227*a,-.015+.0041*a,(-.0335 if row<3 else -.0385)+.038*a],
-                     radius=r,height=.072+2*r)
-        elif col==4:
-            r=.044
-            z=-.022 if row<3 else -.026
-            c.update(position=[.004,-.015,z],radius=r,height=.072+2*r)
+        if col in (2,3,4):
+            r=.033 if col==4 else (.035 if col==3 else .036)
+            z=-.007 if row<3 else -.011
+            c.update(position=[.004 if col==4 else .008,-.015,z],radius=r,height=.072+2*r)
         elif col in (0,1):
-            c.update(radius=.046,height=.072+2*.046)
+            c.update(radius=.038,height=.072+2*.038)
         elif 7<=col<=13:
-            c.update(position=[-.014 if col>=12 else .014 if col<=8 else 0.,-.012,.0255 if row==1 else .0575],
-                     radius=.05565,height=.1833)
+            c.update(position=[-.014 if col>=12 else .014 if col<=8 else 0.,-.012,.022 if row==1 else .048],
+                     radius=.048,height=.072+2*.048)
     return profile
 

@@ -266,7 +266,7 @@
   },
   "referenceFilesMatch": true,
   "shared": true,
-  "sharedModel": 7901,
+  "sharedModel": 7900,
   "installedMaterials": {
     "Lily_Fill_Glow.matxml": "q512rr9bzw4jgr.matxml",
     "Lily_Hair_Glow.matxml": "qoddypb2oy51om.matxml"
@@ -447,14 +447,14 @@
       0.6
     ]
   },
-  "verified": "2026-12-27T19:09:26.154737+08:00",
+  "verified": "2026-12-28T07:50:14.921326+08:00",
   "profileCount": 65,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {
-    "Lily-7900.json": "a0a4b491d4f640547ec3420f0af3a33d9c3c1c8681cc0ec2cdcc8679f0793e4b",
+    "Lily-7900.json": "6e5ba8f032d0593dd4f4cf93980c3131e0eb5442a939c06988420e22b783b28d",
     "expressions/lily-morph.bin": "3d597292d662d6df13310e2ca4040881e8f0e318fa8bb39dd2e8cc91ac02fbda",
     "expressions/faces.tsv": "94ec31ccf73878f67372e813d394ddbdadf24b7da13e2d0cccb5195a43420ce4",
-    "config.toml": "31bef0a168843a9dc701bfdafc43be722992beece7fe510778b7a692317bc267",
+    "config.toml": "ecb3d9acb3d6f6684c505b10a4d75a94a416cc24013a92487ef9d80bc8f5b9fc",
     "expressions/events.tsv": "4357bbadb18a8993b8b1860c39d0aa6087fa9f0e6f801d4829b2b6a628572a54"
   },
   "scope": "Static readback only. Does not verify in-game plugin activation."

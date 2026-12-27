@@ -3,28 +3,28 @@
   "bones": 556,
   "parts": {
     "am": {
-      "mesh": "am_m_5050",
+      "mesh": "am_m_7900",
       "order": 2,
       "vertices": 10711,
       "triangles": 15972,
       "weighted_bones": 153
     },
     "bd": {
-      "mesh": "bd_m_5050",
+      "mesh": "bd_m_7900",
       "order": 0,
       "vertices": 156320,
       "triangles": 244952,
       "weighted_bones": 173
     },
     "hd": {
-      "mesh": "hd_m_5050",
+      "mesh": "hd_m_7900",
       "order": 1,
       "vertices": 38021,
       "triangles": 47125,
       "weighted_bones": 197
     },
     "lg": {
-      "mesh": "lg_m_5050",
+      "mesh": "lg_m_7900",
       "order": 3,
       "vertices": 11011,
       "triangles": 12688,
