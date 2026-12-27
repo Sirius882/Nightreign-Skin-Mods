@@ -298,7 +298,7 @@
     "Lily_Fill_Glow.matbin": "ceb949b63f63519b8f8c943758cf2bd2d8687a795c485b3d34d70d9128b01ba6",
     "Lily_Hair_Glow.matbin": "3e3cc19d4685bf4aa82229b5f0ee7bfba0d984b07c3f97980488f9c99f5bac7e"
   },
-  "skinJson": "c33a39c388701d051471321836d272a5b697ccb9e4d70b520f766f784d56a059",
+  "skinJson": "ab2f3105c3e34d361444d0caf07c74af5a2b0a0635178fdda09402abd7067e5e",
   "lighting": {
     "material": "Lily_Fill_Glow.matxml",
     "shader": "C[AMSN]_Glow.spx",

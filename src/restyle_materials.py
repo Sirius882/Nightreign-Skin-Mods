@@ -61,7 +61,7 @@ def _compare_hair(model, extra, out_png: Path) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--publish-local", action="store_true", help="Copy verified staging output into dist/dynamic/莉莉·精调")
+    parser.add_argument("--publish-local", action="store_true", help="Copy verified staging output into dist/dynamic/莉莉")
     args = parser.parse_args()
 
     stage = TEMP / "lily-restyle"
@@ -121,7 +121,7 @@ def main():
     (stage / "build.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8")
 
     if args.publish_local:
-        pkg = DEST / "莉莉·精调"
+        pkg = DEST / "莉莉"
         dst_mat = pkg / "material"
         dst_mat.mkdir(parents=True, exist_ok=True)
         for old in dst_mat.glob("*.matbin"):

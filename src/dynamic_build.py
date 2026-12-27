@@ -26,7 +26,7 @@ ART=WORK/'artifacts'
 GEO=WORK/'geo'
 CHECK=WORK/'decoded'
 DEST=ROOT/'dist/dynamic'
-EXPORT=DEST/'莉莉·精调/parts'
+EXPORT=DEST/'莉莉/parts'
 NATIVE=Path(r'E:\NRChimi\Launcher\App\Data\Runtime\Native')
 POSE=NATIVE/'SponsorPose/pose-retarget'
 BASE=Path(r'E:\NRChimi\Launcher\App\Data\Mods\d1874da9dbf5d910c45c906665239c00\payload\mod\parts')
@@ -37,7 +37,7 @@ if not SDK.is_file():
 SMITH=Path(r'F:\smithboxCLI\Smithbox\Smithbox.Release\Output')
 MODEL=ROOT/'model_materials/莉莉/莉莉.pmx'
 SKIN_META={
-    'name':'莉莉·精调',
+    'name':'莉莉',
     'parts':{
         'hd':{'name':'裙装与双袖','removable':False},
         'bd':{'name':'面容发辫与身体'},
@@ -235,7 +235,7 @@ def build():
         GEO=WORK/'geo'
         CHECK=WORK/'decoded'
         DEST=WORK/'dist'
-        EXPORT=DEST/'莉莉·精调/parts'
+        EXPORT=DEST/'莉莉/parts'
     GEO.mkdir(parents=True,exist_ok=True)
     DEST.mkdir(parents=True,exist_ok=True)
     path=MODEL
@@ -253,7 +253,7 @@ def build():
             maps=WORK/'maps'
             build_maps(model,maps,dynamic=True,stocking_dir=WORK/'stocking_tex')
         out=WORK/'export'
-        mat_dir=DEST/'莉莉·精调/material'
+        mat_dir=DEST/'莉莉/material'
         mat_files=write_lily_materials(mat_dir)
         run(PARTS,'dynamic',BASE,GEO,maps,out,5050,mat_dir)
         run(PARTS,'verify-dynamic',out,CHECK,5050)
@@ -265,7 +265,7 @@ def build():
         EXPORT.mkdir(parents=True,exist_ok=True)
         for file in out.glob('*_5050.partsbnd.dcx'):
             shutil.copy2(file,EXPORT/file.name)
-        skin_json=DEST/'莉莉·精调/skin.json'
+        skin_json=DEST/'莉莉/skin.json'
         skin_json.write_text(json.dumps(SKIN_META,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         sheet(CHECK,DEST/'Lily-preview.png',pattern='*_5050.npz',height=1600,ss=2)
     else:
@@ -313,10 +313,10 @@ def build():
                 chainNodes=sum(len(x['nodes']) for x in profile['secondaryMotion']['chains']),
                 colliders=len(profile['secondaryMotion']['colliders']),cloth=cloth,expressions=face,
                 sha256={f.name:digest(f) for f in sorted(EXPORT.glob('*_5050.partsbnd.dcx'))})
-    mat_dir=DEST/'莉莉·精调/material'
+    mat_dir=DEST/'莉莉/material'
     if mat_dir.is_dir():
         report['materials']={f.name:digest(f) for f in sorted(mat_dir.glob('*.matbin'))}
-    skin_json=DEST/'莉莉·精调/skin.json'
+    skin_json=DEST/'莉莉/skin.json'
     if skin_json.is_file():
         report['skinJson']=digest(skin_json)
     light=previous.get('lighting') if args.runtime_only else lighting_settings()

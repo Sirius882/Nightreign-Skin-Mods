@@ -33,8 +33,8 @@ ITEMS = (
     ReleaseItem(
         "lily",
         "莉莉-v2.7z",
-        "莉莉·精调",
-        ROOT / "dist" / "dynamic" / "莉莉·精调",
+        "莉莉",
+        ROOT / "dist" / "dynamic" / "莉莉",
         ROOT / "dist" / "dynamic" / "pose-retarget",
         "Lily-*.json",
         "lily",

@@ -2,7 +2,7 @@
 
 ### 当前状态
 
-启动器只保留一份「莉莉·精调」，共用槽为 7900。当前为第十二轮完整蒙皮版，实装配置哈希前缀 cfdc2dade10a，含四肢扭转权重、发辫和布面优化。四个部件共用 556 骨，有效物理骨 403 根。已有角色和存档保留。试验放在 temp，只保留一个初始快照。
+启动器只保留一份「莉莉」，共用槽为 7900。当前为第十二轮完整蒙皮版，实装配置哈希前缀 cfdc2dade10a，含四肢扭转权重、发辫和布面优化。四个部件共用 556 骨，有效物理骨 403 根。已有角色和存档保留。试验放在 temp，只保留一个初始快照。
 
 用户优先看原速下跑、转、跳、停的整体惯性和美感。左辫居前、右辫居后，避免持续穿入和明显的跳变。接受武器穿模和个别帧轻微擦碰。以下各轮的计数、临时文件名和试验结果按当时状态记录。不要把试验配置装回当前骨架。
 
@@ -147,7 +147,7 @@
 
 ### 重新导入与回退
 
-单独更新动效无需重导。若要更新皮肤文件，请先关闭游戏，运行 python -B -X utf8 src\dynamic_install.py remove 卸载本项目旧动效，随后用启动器导入 [莉莉·精调](dist/dynamic/莉莉·精调/) 这一层目录。旧动作配置留在运行目录时，启动器可能将其已注册的莉莉骨架识别为赞助皮肤。以实际分配的槽位构建动效，再执行 install 和 check。不要手改启动器索引。单改物理无需卸载或重新导入。用 `python -B -X utf8 src\retune.py --publish-local` 生成本地配置，游戏关闭后执行 `python -B -X utf8 src\dynamic_install.py update-motion`。只保留 `backups/physics-baseline` 一个基线快照，清单记录初始文件的哈希。旧报告中的其他备份路径已失效。
+单独更新动效无需重导。若要更新皮肤文件，请先关闭游戏，运行 python -B -X utf8 src\dynamic_install.py remove 卸载本项目旧动效，随后用启动器导入 [莉莉](dist/dynamic/莉莉/) 这一层目录。旧动作配置留在运行目录时，启动器可能将其已注册的莉莉骨架识别为赞助皮肤。以实际分配的槽位构建动效，再执行 install 和 check。不要手改启动器索引。单改物理无需卸载或重新导入。用 `python -B -X utf8 src\retune.py --publish-local` 生成本地配置，游戏关闭后执行 `python -B -X utf8 src\dynamic_install.py update-motion`。只保留 `backups/physics-baseline` 一个基线快照，清单记录初始文件的哈希。旧报告中的其他备份路径已失效。
 
 [关闭游戏脚本](src/close_roundtable.ps1)仅用于游戏无法正常退出时。它会核对路径、PID 和启动时间，优先尝试普通 taskkill，再尝试强制结束。只有显式提供 -AllowElevation 且普通权限失败时才会请求 Windows 提权。必须避开保存和读档过程。
 

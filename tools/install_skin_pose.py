@@ -53,7 +53,7 @@ class SkinSpec:
 
 
 SPECS = (
-    SkinSpec("lily", "莉莉", 5050, "Lily", "lily", "莉莉·精调", "dist/dynamic/pose-retarget"),
+    SkinSpec("lily", "莉莉", 5050, "Lily", "lily", "莉莉", "dist/dynamic/pose-retarget"),
     SkinSpec("peach", "蜜桃冰", 5051, "Peach", "peach", "蜜桃冰", "dist/peach/pose-retarget"),
     SkinSpec("astarion", "阿斯代伦", 5052, "Astarion", "astarion", "阿斯代伦", "dist/astarion/pose-retarget"),
 )
