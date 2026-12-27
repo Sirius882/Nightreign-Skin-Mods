@@ -69,8 +69,8 @@
       "Part": "bd",
       "Atlas": "StockingFoot",
       "Material": 7,
-      "Vertices": 24439,
-      "Faces": 46442
+      "Vertices": 25282,
+      "Faces": 48039
     },
     {
       "Part": "hd",
@@ -160,8 +160,8 @@
       "Part": "bd",
       "Atlas": "InkStockingFoot",
       "Material": 14,
-      "Vertices": 24438,
-      "Faces": 46436
+      "Vertices": 25270,
+      "Faces": 48013
     },
     {
       "Part": "hd",
@@ -181,11 +181,11 @@
       "Part": "lg",
       "Atlas": "InkShoes",
       "Material": 1,
-      "Vertices": 5487,
-      "Faces": 6301
+      "Vertices": 5493,
+      "Faces": 6300
     }
   ],
-  "triangles": 401851,
+  "triangles": 405024,
   "nodes": 556,
   "chains": 58,
   "chainNodes": 219,
@@ -290,9 +290,9 @@
   },
   "sha256": {
     "am_m_5050.partsbnd.dcx": "15a65449e69ea332ac3f0378f1a9ec7aead2b50e7006f19259ca01d1b5150544",
-    "bd_m_5050.partsbnd.dcx": "36484fef225d3541bd71c0f9f876e9c900ba27bb9f3bf332b7d5684f70054ca5",
+    "bd_m_5050.partsbnd.dcx": "0fa60639ed4fa3180731443c8f18f733ec8416ebe5295c527091bcc79b3971b2",
     "hd_m_5050.partsbnd.dcx": "23d9ede4ed47d020169f9c9a47ceaf5046675dc6e0afffac3217543ceb132c76",
-    "lg_m_5050.partsbnd.dcx": "78e252d09eecd5a09ecc6286966ba7e90c1629e4c234c15f6925dbd5fd7c61e8"
+    "lg_m_5050.partsbnd.dcx": "c45bef7c7003620f2b307bdde1f599211103af60ab8c637f86abcf9b7cfec67e"
   },
   "materials": {
     "Lily_Fill_Glow.matbin": "ceb949b63f63519b8f8c943758cf2bd2d8687a795c485b3d34d70d9128b01ba6",

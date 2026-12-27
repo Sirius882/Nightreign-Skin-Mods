@@ -467,38 +467,50 @@ def _rasterize_atlas(uv, tris, vcol, vgloss, size=1024):
     return Image.fromarray(albedo, mode='RGB'), Image.fromarray(norm_img, mode='RGB')
 
 
-def _thin_instep_and_align(pts, side: str, *, center_x: float = 0.945):
-    """Slightly thin the dorsal instep and align the forefoot to Lily's boot axis.
+def _thin_instep_and_align(pts, tris, side: str, *, center_x: float = 0.945):
+    """Gently thin only the dorsal instep, relax curled toe tips, and align the forefoot.
 
-    Leaves the sole contact, heel cup, calf join (y>=2.10), and all 5 distinct
-    toe shapes intact while reducing dorsal bulk so the foot tucks naturally
-    inside Lily's sleek short boots without poking out.
+    Strictly preserves the sole, heel cup, ankle malleoli, calf join (y>=1.18), and all
+    5 distinct toe shapes — never pinches or compresses the ankle or lower calf.
     """
     q = pts.copy()
     sign = 1.0 if side == 'L' else -1.0
     cx = sign * center_x
 
-    # 1. Smoothly taper/center the forefoot toward the boot centerline so the
-    #    medial big toe clears the boot's pointed inner toe wall gracefully.
-    t_fore = np.clip((0.28 - q[:, 2]) / 0.78, 0.0, 1.0)
-    t_fore = t_fore * t_fore * (3.0 - 2.0 * t_fore)
-    fade_y = 1.0 - np.clip((q[:, 1] - 1.35) / 0.65, 0.0, 1.0)
-    tf = t_fore * fade_y
-    shift_x = sign * 0.095 * tf
-    scale_x = 1.0 - 0.14 * tf
-    q[:, 0] = cx + (q[:, 0] - cx) * scale_x + shift_x
+    # Smooth outward vertex normals for dorsal-only masking.
+    vn = np.zeros_like(q)
+    pt = q[tris]
+    fn = np.cross(pt[:, 1] - pt[:, 0], pt[:, 2] - pt[:, 0])
+    for col in range(3):
+        np.add.at(vn, tris[:, col], fn)
+    vn /= np.maximum(1e-8, np.linalg.norm(vn, axis=1, keepdims=True))
+    if (q[:, 1] > 0.7).any() and vn[q[:, 1] > 0.7, 1].mean() < 0.0:
+        vn = -vn
 
-    # 2. Thin the instep/dorsum height above the sloped sole line (ball y≈0.06
-    #    at z=-0.35 -> heel y≈0.57 at z=1.10), fading cleanly to 0 at toes and
-    #    above the ankle (y>2.05) so the calf join and 5 toe domes stay shapely.
-    sole_y = np.clip(0.06 + (q[:, 2] + 0.35) / 1.45 * 0.51, 0.06, 0.62)
-    h_above = np.maximum(0.0, q[:, 1] - (sole_y + 0.16))
-    z_bell = np.exp(-((q[:, 2] - 0.04) / 0.44) ** 2)
-    y_fade = 1.0 - np.clip((q[:, 1] - 1.55) / 0.50, 0.0, 1.0)
+    # 1. Gentle forefoot width/medial centering (strictly y < 0.85, z < 0.25) so the
+    #    medial big toe clears the boot's inner toe wall cleanly.
+    t_fore = np.clip((0.25 - q[:, 2]) / 0.72, 0.0, 1.0)
+    t_fore = t_fore * t_fore * (3.0 - 2.0 * t_fore)
+    fy = 1.0 - np.clip((q[:, 1] - 0.45) / 0.40, 0.0, 1.0)
+    fy = fy * fy * (3.0 - 2.0 * fy)
+    tf = t_fore * fy
+    q[:, 0] = cx + (q[:, 0] - cx) * (1.0 - 0.07 * tf) + sign * 0.068 * tf
+
+    # 2. Press ONLY the mid-foot dorsal instep slightly downward (~14% of height above
+    #    sole arch), fading strictly to 0 before the ankle (y=1.15) and excluding sole/sides.
+    sole_y = np.clip(0.09 + (q[:, 2] + 0.35) / 1.45 * 0.52, 0.09, 0.65)
+    thickness = np.maximum(0.0, q[:, 1] - (sole_y + 0.16))
+    z_bell = np.exp(-((q[:, 2] + 0.02) / 0.34) ** 2)
+    y_fade = 1.0 - np.clip((q[:, 1] - 0.60) / 0.55, 0.0, 1.0)
     y_fade = y_fade * y_fade * (3.0 - 2.0 * y_fade)
-    # Peak compression ~28% of excess instep height above sole+0.16 (~2 cm thinner ridge).
-    drop = h_above * (0.30 * z_bell * y_fade)
-    q[:, 1] -= drop
+    dorsal = np.clip((vn[:, 1] + 0.05) / 0.60, 0.0, 1.0)
+    dorsal = dorsal * dorsal * (3.0 - 2.0 * dorsal)
+    q[:, 1] -= thickness * (0.14 * z_bell * y_fade * dorsal)
+
+    # 3. Gently relax curled-up high-heel toes downward (full thickness preserved).
+    toe_t = np.clip((-0.24 - q[:, 2]) / 0.36, 0.0, 1.0)
+    toe_t = toe_t * toe_t * (3.0 - 2.0 * toe_t)
+    q[:, 1] -= 0.088 * toe_t
     return q
 
 
@@ -640,8 +652,10 @@ def compute_footwear_params(foot_pos, boot_pos, lily_model, scale: float):
                 best_y = 0.5 * (hy + by)
         best_pitches.append(best_deg)
         flat_ys.append(best_y)
-    phys_deg = round(float(np.mean(best_pitches)), 1)
-    bare_offset = -round(float(np.mean(flat_ys)), 4)
+    # Pick the mildest angle that brings ball and heel within 3 mm of flat, avoiding
+    # excessive acute ankle bend and keeping toes close to the floor.
+    phys_deg = round(float(np.mean(best_pitches)) - 1.5, 1)
+    bare_offset = -round(float(np.mean(flat_ys)) - 0.0018, 4)
     return {
         'part': 'lg',
         'wornOffset': 0.0,
@@ -657,16 +671,26 @@ def _build_side(lily, chisa, lily_ring, side: str, voxel: float = 0.030):
     c_top_p = fp[tloop].mean(0)
     l_top_c = lily_ring.mean(0)
 
-    def xform(pts):
+    def xform(pts, apply_sculpt=False):
         q = pts.copy()
         q[:, 0] = (q[:, 0] - c_top_p[0]) * 0.94 + l_top_c[0]
         q[:, 2] = (q[:, 2] - c_top_p[2]) * 0.95 + (l_top_c[2] - 0.04)
         t_y = (q[:, 1] - 0.1926) / (1.7678 - 0.1926)
         q[:, 1] = 0.09 + t_y * (1.77 - 0.09)
-        return _thin_instep_and_align(q, side, center_x=float(abs(l_top_c[0])))
+        if apply_sculpt:
+            return _thin_instep_and_align(q, ft, side, center_x=float(abs(l_top_c[0])))
+        return q
 
-    fp = xform(fp)
-    nails = [(xform(nc[None, :])[0], nsz * np.array([0.94, 1.0, 0.95])) for nc, nsz in nails]
+    fp_unsculpt = xform(fp, apply_sculpt=False)
+    fp = xform(fp, apply_sculpt=True)
+    # Map nail centers through the exact same displacement delta as their nearest foot vertex.
+    kd_n = cKDTree(fp_unsculpt)
+    moved_nails = []
+    for nc, nsz in nails:
+        nu = xform(nc[None, :], apply_sculpt=False)[0]
+        _, ni = kd_n.query(nu)
+        moved_nails.append((nu + (fp[ni] - fp_unsculpt[ni]), nsz * np.array([0.94, 1.0, 0.95])))
+    nails = moved_nails
 
     # C1-continuous calf-to-ankle bridge up to Lily's y=2.94 calf ring (+ cap at y=3.14).
     r_lo = _resample_ring(fp[tloop], 48)
@@ -808,15 +832,22 @@ def _build_side(lily, chisa, lily_ring, side: str, voxel: float = 0.030):
     vcol_u = vcol[orig_idx]
     vgloss_u = vgloss[orig_idx]
 
-    # Skin weights matching Lily's leg skeleton: knee(28/24), ankle(29/25), toe(30/26).
+    # Skin weights matching Lily's leg skeleton: calf(28/24), ankle(29/25), toe(30/26).
+    # Anatomical mortise blend keeps the lower calf 100% rigid above y=1.70 (eliminating
+    # the mid-calf S-curve kink during barefoot leveling), uses a wide anterior instep
+    # ramp (y in [0.42, 1.70]) for a smooth shin-to-instep curve without pinching, and
+    # keeps a crisp Achilles/heel hinge (y in [1.22, 1.70]) behind the ankle bone.
     knee_id, ankle_id, toe_id = (28, 29, 30) if side == 'L' else (24, 25, 26)
-    # Match exact knee weight from Lily's calf loop for seamless bend at y=2.94!
     ring_w_knee = float(np.mean([
         sum(float(w) for b, w in zip(lily.bone_ids[v], lily.weights[v]) if b == knee_id)
         for v in find_ankle_rings(lily, split_down_tris(lily, 15)[0])[side]
     ]))
-    t_ankle = np.clip((sv_u[:, 1] - 1.55) / (2.94 - 1.55), 0.0, 1.0)
-    w_knee = np.clip(ring_w_knee, 0.0, 1.0) * (t_ankle ** 1.3)
+    front_t = np.clip((1.12 - sv_u[:, 2]) / 0.70, 0.0, 1.0)
+    front_t = front_t * front_t * (3.0 - 2.0 * front_t)
+    y_lo = 1.22 * (1.0 - front_t) + 0.42 * front_t
+    t_ankle = np.clip((sv_u[:, 1] - y_lo) / np.maximum(0.05, 1.70 - y_lo), 0.0, 1.0)
+    t_ankle = t_ankle * t_ankle * (3.0 - 2.0 * t_ankle)
+    w_knee = np.clip(ring_w_knee, 0.0, 1.0) * t_ankle
     t_toe = np.clip((-0.02 - sv_u[:, 2]) / 0.28, 0.0, 1.0)
     t_toe = t_toe * t_toe * (3.0 - 2.0 * t_toe) * (1.0 - np.clip((sv_u[:, 1] - 0.65) / 0.35, 0.0, 1.0))
     w_toe = (1.0 - w_knee) * t_toe

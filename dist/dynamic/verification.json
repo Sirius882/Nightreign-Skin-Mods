@@ -18,17 +18,17 @@
   "installed": {
     "slot": 0,
     "model": 7900,
-    "name": "Lily Grace",
+    "name": "莉莉·精调",
     "source": 5050,
     "hero": 5,
-    "print": "ba4947131ec4bc284d680d7ba8de5981",
+    "print": "8ea12ea3b87c6a56dd40f049c15ccbc9",
     "parts": [
       "hd",
       "bd",
       "am",
       "lg"
     ],
-    "imported": "2026-12-27T09:55:39.528054+00:00",
+    "imported": "2026-12-27T10:21:16.755736+00:00",
     "files": [
       {
         "name": "hd_m_7900.partsbnd.dcx",
@@ -42,13 +42,13 @@
       },
       {
         "name": "bd_m_7900.partsbnd.dcx",
-        "length": 49451760,
-        "sha256": "adb79fe399a0919fe0300c1c853807567b58adcce6dc26828de2d4b076617835"
+        "length": 49581248,
+        "sha256": "83049838fae78765883dc139161cbf6267ad487d0eb4698a7604dde681011902"
       },
       {
         "name": "bd_m_7900_l.partsbnd.dcx",
-        "length": 49451760,
-        "sha256": "adb79fe399a0919fe0300c1c853807567b58adcce6dc26828de2d4b076617835"
+        "length": 49581248,
+        "sha256": "83049838fae78765883dc139161cbf6267ad487d0eb4698a7604dde681011902"
       },
       {
         "name": "am_m_7900.partsbnd.dcx",
@@ -62,13 +62,13 @@
       },
       {
         "name": "lg_m_7900.partsbnd.dcx",
-        "length": 7354560,
-        "sha256": "86b2cbac6f0d3ac90e0ec9379d9a6080cb19c6e86b249d250f369b1f58156c07"
+        "length": 7354528,
+        "sha256": "35bcafb924f414f189b809b9d9c31137e58826e8218e90d723ec46200365eec5"
       },
       {
         "name": "lg_m_7900_l.partsbnd.dcx",
-        "length": 7354560,
-        "sha256": "86b2cbac6f0d3ac90e0ec9379d9a6080cb19c6e86b249d250f369b1f58156c07"
+        "length": 7354528,
+        "sha256": "35bcafb924f414f189b809b9d9c31137e58826e8218e90d723ec46200365eec5"
       }
     ],
     "materials": [
@@ -95,7 +95,7 @@
       },
       "lg": {
         "name": "短靴",
-        "removable": true
+        "hide": true
       }
     },
     "glow": true
@@ -103,8 +103,8 @@
   "verifiedPayloadsAfterRenaming": {
     "bd": {
       "entries": {
-        "100": "FB9825D0E16289FB313B5183B1A9919E9FF2257048A2CA0EC7BDEEB7BA1F223C",
-        "200": "53108A48C5F15210A33592FFE188F2FFED38871FB3BF9E0DA3E0AE391E18A78F",
+        "100": "A1D342059B8CD4001B9057791FC7037A5EE2DDB146ABAF42F8AB1EE639AB2EBC",
+        "200": "9AC9C139E79AED8891190C8DA32C9F72A5A57E392EE209FA5BA5B7FCEECC3FD3",
         "400": "494CE139C829F70E51590B8E4061AD74A7D162F22AA457EB0065168F6DF73DB2",
         "700": "F16B20BC347A791EB84FCC521845C98DDEB702740B1AFA914E1BBF09178CFA36",
         "900": "29F9E95886CD914D3E82FE01A69982584106716E05BEA419E2CD7FCD75645283"
@@ -153,7 +153,7 @@
     "lg": {
       "entries": {
         "100": "7A32BEEC90EC52E0F67A3CB91475EF79DB34A94DACAFEEA4E0AE4E6EC940F893",
-        "200": "64475A689D0D5A090242A768CC60CE2ACBC47624D24CBED924C624287A71DB3E",
+        "200": "DFA47BB86DC695AEDA5264C7BB78BBABB8DC06D9AC42885161B6E6CB745320AA",
         "400": "EDC15488D7B66C528361A634C02BD0B0AFBDB419D300B787ADD3B5E44B410AF2"
       },
       "anibnd": {
@@ -266,7 +266,7 @@
   },
   "referenceFilesMatch": true,
   "shared": true,
-  "sharedModel": 8722,
+  "sharedModel": 7900,
   "installedMaterials": {
     "Lily_Fill_Glow.matxml": "q512rr9bzw4jgr.matxml",
     "Lily_Hair_Glow.matxml": "qoddypb2oy51om.matxml"
@@ -447,14 +447,14 @@
       0.6
     ]
   },
-  "verified": "2026-12-27T18:08:56.832716+08:00",
+  "verified": "2026-12-27T18:21:24.581091+08:00",
   "profileCount": 65,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {
-    "Lily-7900.json": "dae01af1d1ab36d59299309b273c219367778fa547bf19291630a51c4039c619",
+    "Lily-7900.json": "b473352cccbd0f5587464f1ab207914932fde9b212303985f0670ec4808c4161",
     "expressions/lily-morph.bin": "3d597292d662d6df13310e2ca4040881e8f0e318fa8bb39dd2e8cc91ac02fbda",
     "expressions/faces.tsv": "94ec31ccf73878f67372e813d394ddbdadf24b7da13e2d0cccb5195a43420ce4",
-    "config.toml": "ecd181e51577e516ec7b05139eb18887e3efc5d46dc08c50fae2c5d267bd37df",
+    "config.toml": "b51f5b055e4dac60c7b6da99ce5a72af9faf9922cfbf998be17cb478fd5bb828",
     "expressions/events.tsv": "4357bbadb18a8993b8b1860c39d0aa6087fa9f0e6f801d4829b2b6a628572a54"
   },
   "scope": "Static readback only. Does not verify in-game plugin activation."
