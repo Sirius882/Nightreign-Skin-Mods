@@ -1,0 +1,21 @@
+{
+  "name": "阿斯代伦",
+  "parts": {
+    "hd": {
+      "name": "初始刺绣外套",
+      "removable": false
+    },
+    "bd": {
+      "name": "面容卷发与颈手",
+      "removable": false
+    },
+    "am": {
+      "name": "领口袖口蕾丝",
+      "removable": false
+    },
+    "lg": {
+      "name": "长裤与皮靴",
+      "removable": false
+    }
+  }
+}

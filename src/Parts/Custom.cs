@@ -20,19 +20,42 @@ partial class Program
         string[] HairAtlases,
         string[] UnchangedAtlases,
         string[] MetalAtlases,
-        string[] ClothParts
+        string[] ClothParts,
+        string CutoutMaterial = null,
+        float CutoutStrength = 0.8f,
+        float[] CutoutHalo = null,
+        string[] CutoutAtlases = null,
+        int[] HairAlphaRef = null,
+        int[] CutoutAlphaRef = null
     );
 
     static CustomSpec LoadSpec(string path) =>
         JsonSerializer.Deserialize<CustomSpec>(File.ReadAllText(path),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 
+    static void CheckAlphaRef(string path, int[] expectedAlphaRef)
+    {
+        if (expectedAlphaRef == null) return;
+        var mat = MATBIN.Read(path);
+        var ar = mat.Params.Single(x => x.Name == "g_AlphaRef").Value as int[];
+        Check(ar != null && ar.Length == 2 && ar[0] == expectedAlphaRef[0] && ar[1] == expectedAlphaRef[1],
+            $"Unexpected g_AlphaRef on {path}: {(ar == null ? "null" : string.Join(",", ar))}");
+    }
+
     static void CheckCustomSpecMaterials(CustomSpec spec, string materialDir)
     {
         CheckCustomMaterial(Path.Combine(materialDir, Stem(spec.FillMaterial) + ".matbin"),
             spec.FillStrength, new[] { 1f, 1f, 1f, 1f, 1f }, spec.FillHalo);
-        CheckCustomMaterial(Path.Combine(materialDir, Stem(spec.HairMaterial) + ".matbin"),
-            spec.HairStrength, new[] { 1f, 1f, 1f, 1f, 1f }, spec.HairHalo);
+        string hairPath = Path.Combine(materialDir, Stem(spec.HairMaterial) + ".matbin");
+        CheckCustomMaterial(hairPath, spec.HairStrength, new[] { 1f, 1f, 1f, 1f, 1f }, spec.HairHalo);
+        CheckAlphaRef(hairPath, spec.HairAlphaRef);
+        if (!string.IsNullOrEmpty(spec.CutoutMaterial))
+        {
+            string cutoutPath = Path.Combine(materialDir, Stem(spec.CutoutMaterial) + ".matbin");
+            CheckCustomMaterial(cutoutPath, spec.CutoutStrength, new[] { 1f, 1f, 1f, 1f, 1f },
+                spec.CutoutHalo ?? spec.FillHalo);
+            CheckAlphaRef(cutoutPath, spec.CutoutAlphaRef);
+        }
     }
 
     static int RebuildCustomRig(DynamicRig rig, FLVER2 f, string part, string carrierName)
@@ -122,6 +145,7 @@ partial class Program
         var rig = ReadCustomRig(src, spec.Carrier);
         CheckCustomSpecMaterials(spec, materialDir);
         var hairSet = spec.HairAtlases.ToHashSet(StringComparer.Ordinal);
+        var cutoutSet = (spec.CutoutAtlases ?? Array.Empty<string>()).ToHashSet(StringComparer.Ordinal);
         var unchangedSet = spec.UnchangedAtlases.ToHashSet(StringComparer.Ordinal);
         var metalSet = spec.MetalAtlases.ToHashSet(StringComparer.Ordinal);
         var clothSet = spec.ClothParts.ToHashSet(StringComparer.Ordinal);
@@ -148,10 +172,14 @@ partial class Program
                 Check(s.Material == f.Materials.Count, "Material order mismatch");
                 string prefix = p + s.Atlas;
                 bool fill = !unchangedSet.Contains(s.Atlas);
+                string mtd = !fill ? m.MTD
+                    : cutoutSet.Contains(s.Atlas) ? spec.CutoutMaterial
+                    : hairSet.Contains(s.Atlas) ? spec.HairMaterial
+                    : spec.FillMaterial;
                 var material = new FLVER2.Material
                 {
                     Name = prefix,
-                    MTD = fill ? (hairSet.Contains(s.Atlas) ? spec.HairMaterial : spec.FillMaterial) : m.MTD,
+                    MTD = mtd,
                     GXIndex = m.GXIndex,
                     Index = f.Materials.Count
                 };
@@ -160,7 +188,7 @@ partial class Program
                 {
                     string name = tex.ParamName switch
                     {
-                        _ when tex.ParamName.Contains("MetallicMap") => metalSet.Contains(s.Atlas) ? p + "Gold_M" : p + "Metal",
+                        _ when tex.ParamName.Contains("MetallicMap") => File.Exists(Path.Combine(maps, prefix + "_M.dds")) ? prefix + "_M" : (metalSet.Contains(s.Atlas) ? p + "Gold_M" : p + "Metal"),
                         _ when tex.ParamName.Contains("NormalMap") => prefix + "_N",
                         _ when tex.ParamName.Contains("AlbedoMap") => prefix + "_D",
                         _ when tex.ParamName.Contains("EmissiveMap") => prefix + "_E",
@@ -206,6 +234,9 @@ partial class Program
                 .ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.OrdinalIgnoreCase);
         string activeFill = mtdRemap.GetValueOrDefault(spec.FillMaterial, spec.FillMaterial);
         string activeHair = mtdRemap.GetValueOrDefault(spec.HairMaterial, spec.HairMaterial);
+        string activeCutout = string.IsNullOrEmpty(spec.CutoutMaterial)
+            ? null
+            : mtdRemap.GetValueOrDefault(spec.CutoutMaterial, spec.CutoutMaterial);
         var clothSet = spec.ClothParts.ToHashSet(StringComparer.Ordinal);
         var metalSet = spec.MetalAtlases.ToHashSet(StringComparer.Ordinal);
         var unchangedSet = spec.UnchangedAtlases.ToHashSet(StringComparer.Ordinal);
@@ -271,12 +302,18 @@ partial class Program
                 var m = f.Materials[mesh.MaterialIndex];
                 string atlas = m.Name.StartsWith(p) ? m.Name[p.Length..] : m.Name;
                 Check(mesh.FaceSets.All(s => s.CullBackfaces == atlas.StartsWith("Ink")), "Unexpected culling: " + m.Name);
-                bool fill = m.MTD.Equals(activeFill, StringComparison.OrdinalIgnoreCase) || m.MTD.Equals(activeHair, StringComparison.OrdinalIgnoreCase);
+                bool fill = m.MTD.Equals(activeFill, StringComparison.OrdinalIgnoreCase)
+                    || m.MTD.Equals(activeHair, StringComparison.OrdinalIgnoreCase)
+                    || (activeCutout != null && m.MTD.Equals(activeCutout, StringComparison.OrdinalIgnoreCase));
                 if (fill)
                 {
+                    var expectedMetal = m.Textures.Single(tx => tx.ParamName.Contains("MetallicMap")).Path;
+                    string expectedMetalStem = Stem(expectedMetal);
+                    Check(expectedMetalStem == m.Name + "_M" || expectedMetalStem == (metalSet.Contains(atlas) ? p + "Gold_M" : p + "Metal"),
+                        "Wrong metallic map: " + m.Name + " -> " + expectedMetalStem);
                     Check(!unchangedSet.Contains(atlas) && m.Textures.Select(tx => tx.ParamName).SequenceEqual(FillSlots)
                         && m.Textures.Select(tx => Stem(tx.Path)).SequenceEqual(new[] {
-                            m.Name + "_D", metalSet.Contains(atlas) ? p + "Gold_M" : p + "Metal", m.Name + "_N", m.Name + "_E"
+                            m.Name + "_D", expectedMetalStem, m.Name + "_N", m.Name + "_E"
                         }), "Wrong glow samplers: " + m.Name);
                 }
                 else

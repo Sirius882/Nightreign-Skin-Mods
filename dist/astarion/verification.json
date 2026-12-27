@@ -1,0 +1,55 @@
+{
+  "model": 7903,
+  "skinIds": [
+    1720004,
+    1720104,
+    1720204,
+    1720304,
+    1720404,
+    1720504,
+    1720604,
+    1720704,
+    1720804,
+    1720904
+  ],
+  "nodes": 152,
+  "expressions": {
+    "name": "astarion",
+    "keys": 14,
+    "clips": 15,
+    "meshes": 4,
+    "vertices": 8072,
+    "deltas": 51525,
+    "streams": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "skinIds": [
+      1720004,
+      1720104,
+      1720204,
+      1720304,
+      1720404,
+      1720504,
+      1720604,
+      1720704,
+      1720804,
+      1720904
+    ]
+  },
+  "installedMaterials": {
+    "Astarion_Cutout_Glow.matxml": "a7903cutoglow0.matxml",
+    "Astarion_Fill_Glow.matxml": "a7903fillglow0.matxml",
+    "Astarion_Hair_Glow.matxml": "a7903hairglow0.matxml"
+  },
+  "verified": "2026-12-26T15:32:03.404184+08:00",
+  "profileCount": 65,
+  "runtimeFiles": {
+    "Astarion-7903.json": "ed876d10140a11f3fa36bec0431ebe16adbc86bf1d3525e0c0e83f75dc95dd4b",
+    "expressions/astarion-morph.bin": "2b9dd399305d344f3c4ca3e3ac4a846c7d07a0aaf0e906ef21fa971c415e0d07",
+    "expressions/faces.tsv": "94ec31ccf73878f67372e813d394ddbdadf24b7da13e2d0cccb5195a43420ce4",
+    "config.toml": "3a58b9fdf4984d786fb8174ffaf069b233fdcbdb2df19ccc07c36426ad52bb45"
+  }
+}

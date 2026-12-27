@@ -14,11 +14,11 @@
   ],
   "heroTableMatchesCheckedVersion": true,
   "verifiedCustomPartMappings": 400,
-  "regulationSHA256": "8a1953dbcbd9ce082f3b3449dba463b1256bc534f607c2853e3c8f81c7950d19",
+  "regulationSHA256": "07d6e863cb91fe725c666ff56219b7b50794072f1635722ecd387914a450fb50",
   "installed": {
     "slot": 0,
     "model": 7900,
-    "name": "莉莉·精调",
+    "name": "莉莉",
     "source": 5050,
     "hero": 5,
     "print": "8c8fd89dcf59b7c055c999fc39b0fcaf",
@@ -265,7 +265,7 @@
   },
   "referenceFilesMatch": true,
   "shared": true,
-  "sharedModel": 7901,
+  "sharedModel": 7900,
   "installedMaterials": {
     "Lily_Fill_Glow.matxml": "q512rr9bzw4jgr.matxml",
     "Lily_Hair_Glow.matxml": "qoddypb2oy51om.matxml"
@@ -426,14 +426,14 @@
       0.6
     ]
   },
-  "verified": "2026-12-25T21:20:37.942040+08:00",
-  "profileCount": 64,
+  "verified": "2026-12-26T15:31:50.171259+08:00",
+  "profileCount": 65,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {
     "Lily-7900.json": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805",
     "expressions/lily-morph.bin": "3d597292d662d6df13310e2ca4040881e8f0e318fa8bb39dd2e8cc91ac02fbda",
-    "expressions/faces.tsv": "ee5c90db6ce6e7e58af428f7f3045f704a163f860802c76355fbef7304c4e14f",
-    "config.toml": "92aceace5b31119c7ebd535dcf8575f7388cbff871f95d839d7b8424386c501d",
+    "expressions/faces.tsv": "94ec31ccf73878f67372e813d394ddbdadf24b7da13e2d0cccb5195a43420ce4",
+    "config.toml": "3a58b9fdf4984d786fb8174ffaf069b233fdcbdb2df19ccc07c36426ad52bb45",
     "expressions/events.tsv": "4357bbadb18a8993b8b1860c39d0aa6087fa9f0e6f801d4829b2b6a628572a54"
   },
   "scope": "Static readback only. Does not verify in-game plugin activation."

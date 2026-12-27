@@ -1,0 +1,214 @@
+{
+  "skin": "Astarion-7903",
+  "model": 7903,
+  "heroSkinIds": [
+    1720004,
+    1720104,
+    1720204,
+    1720304,
+    1720404,
+    1720504,
+    1720604,
+    1720704,
+    1720804,
+    1720904
+  ],
+  "source": 5052,
+  "credit": "博德之门3 / Larian Studios",
+  "meshes": [
+    {
+      "Part": "bd",
+      "Atlas": "Face",
+      "Material": 0,
+      "Vertices": 4282,
+      "Faces": 7930
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Eyes",
+      "Material": 1,
+      "Vertices": 704,
+      "Faces": 1300
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Mouth",
+      "Material": 2,
+      "Vertices": 2306,
+      "Faces": 3591
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Eyelashes",
+      "Material": 3,
+      "Vertices": 780,
+      "Faces": 1220
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Hair",
+      "Material": 4,
+      "Vertices": 36112,
+      "Faces": 40456
+    },
+    {
+      "Part": "bd",
+      "Atlas": "Body",
+      "Material": 5,
+      "Vertices": 3548,
+      "Faces": 6132
+    },
+    {
+      "Part": "hd",
+      "Atlas": "Shirt",
+      "Material": 0,
+      "Vertices": 11852,
+      "Faces": 20138
+    },
+    {
+      "Part": "am",
+      "Atlas": "Lace",
+      "Material": 0,
+      "Vertices": 213,
+      "Faces": 288
+    },
+    {
+      "Part": "lg",
+      "Atlas": "Pants",
+      "Material": 0,
+      "Vertices": 2198,
+      "Faces": 3792
+    },
+    {
+      "Part": "lg",
+      "Atlas": "Boots",
+      "Material": 1,
+      "Vertices": 2268,
+      "Faces": 3700
+    }
+  ],
+  "triangles": 88547,
+  "nodes": 152,
+  "chains": 0,
+  "colliders": 0,
+  "expressions": {
+    "name": "astarion",
+    "keys": 14,
+    "clips": 15,
+    "meshes": 4,
+    "vertices": 8072,
+    "deltas": 51525,
+    "streams": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "skinIds": [
+      1720004,
+      1720104,
+      1720204,
+      1720304,
+      1720404,
+      1720504,
+      1720604,
+      1720704,
+      1720804,
+      1720904
+    ]
+  },
+  "sha256": {
+    "am_m_5052.partsbnd.dcx": "959bdcfde8dbe921d33ee79e492c5214b1ed6676aee3c3fe382e916d7de1953c",
+    "bd_m_5052.partsbnd.dcx": "78cabf66d9e2ab69df4f682bcfda6b92a1fd601c6b0dec3859fe927ac643a772",
+    "hd_m_5052.partsbnd.dcx": "5f9fefbe2b1485d861eade78ba2953ac769cf387dd181abd11e253e9779b74da",
+    "lg_m_5052.partsbnd.dcx": "1d6e0642fb8aa2e9805b01e58e75dfb7522c0fd22d6dcabb17a0d7bfa6c109ca"
+  },
+  "materials": {
+    "Astarion_Cutout_Glow.matbin": "38ccc67cf5ccfa4ee8df39ce3989a87809b1cd751d5663dceed35a4c75245d68",
+    "Astarion_Fill_Glow.matbin": "9712ad332636807e226990457b0be332b2671832c28ad4631271cb2e643e476d",
+    "Astarion_Hair_Glow.matbin": "a8887370793d73224cadab5da95d7121f81624c64bfa9adef4e87a0ab8ffb7eb"
+  },
+  "skinJson": "5b6dc584eb299ef35359d754a22d4c4c9b4faab9a78e68c3a47c428388ff0915",
+  "lighting": {
+    "material": "Astarion_Fill_Glow.matxml",
+    "shader": "C[AMSN]_Glow.spx",
+    "revision": 1,
+    "linearFill": {
+      "Face": 0.24,
+      "Eyes": 0.42,
+      "Mouth": 0.18,
+      "Eyelashes": 0.06,
+      "Hair": 0.26,
+      "Body": 0.24,
+      "Shirt": 0.16,
+      "Lace": 0.22,
+      "Pants": 0.16,
+      "Boots": 0.14
+    },
+    "linearDiffuse": {
+      "Face": 0.72,
+      "Eyes": 0.56,
+      "Mouth": 0.72,
+      "Eyelashes": 0.82,
+      "Hair": 0.68,
+      "Body": 0.72,
+      "Shirt": 0.8,
+      "Lace": 0.74,
+      "Pants": 0.78,
+      "Boots": 0.8
+    },
+    "samplerGain": [
+      12.0,
+      12.0,
+      12.0
+    ],
+    "hairSamplerGain": [
+      2.0999999046325684,
+      2.0999999046325684,
+      2.0999999046325684
+    ],
+    "cutoutSamplerGain": [
+      12.0,
+      12.0,
+      12.0
+    ],
+    "unchanged": [],
+    "metalAtlases": [],
+    "overrides": {
+      "Hair": "Astarion_Hair_Glow.matxml",
+      "Lace": "Astarion_Cutout_Glow.matxml",
+      "Eyelashes": "Astarion_Cutout_Glow.matxml"
+    },
+    "customMaterials": [
+      "Astarion_Fill_Glow.matbin",
+      "Astarion_Hair_Glow.matbin",
+      "Astarion_Cutout_Glow.matbin"
+    ],
+    "fillGlowScale": [
+      1.0,
+      1.0,
+      1.0,
+      0.02
+    ],
+    "hairGlowScale": [
+      1.0,
+      1.0,
+      1.0,
+      0.04
+    ],
+    "cutoutGlowScale": [
+      1.0,
+      1.0,
+      1.0,
+      0.02
+    ],
+    "hairAlphaRef": [
+      48,
+      84
+    ],
+    "cutoutAlphaRef": [
+      72,
+      96
+    ]
+  }
+}
