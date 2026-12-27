@@ -14,7 +14,7 @@ else:
 
 # Map each exported material to its PMX base atlas.
 MATERIALS = {
-    "Eye": 1, "Face": 9, "Braid": 10, "Cloth": 11, "Down": 15, "Star": 16,
+    "Eye": 1, "Face": 9, "Braid": 10, "Cloth": 11, "Down": 15, "Shoes": 15, "Star": 16,
     "Up": 17, "Bangs": 21, "Hair": 23, "Gold": 25, "Liquid": 26, "Veil": 29,
 }
 
@@ -84,7 +84,7 @@ def detail_normal(image, name):
         # Lily's Up atlas contains gold fasteners and white flowers.
         accent = (red - blue > 27) & (green - blue > 10)
         b = np.where(accent, 188, 71)
-    elif name == "Down":
+    elif name in ("Down", "Shoes"):
         b = np.where(lum < 200, 188, 71)
     else:
         b = np.select([lum > 200, lum > 105], [199, 170], default=71)

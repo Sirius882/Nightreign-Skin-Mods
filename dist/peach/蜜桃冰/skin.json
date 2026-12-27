@@ -6,15 +6,15 @@
       "removable": false
     },
     "bd": {
-      "name": "面容长发与上身"
+      "name": "面容长发与身体"
     },
     "am": {
       "name": "发饰礼帽与星环",
       "removable": false
     },
     "lg": {
-      "name": "下装腿部与凉鞋",
-      "removable": false
+      "name": "凉鞋",
+      "removable": true
     }
   }
 }

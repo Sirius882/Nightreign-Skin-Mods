@@ -43,15 +43,26 @@ def geometry(profile,decoded,*,separate_sleeves=False):
                 rank=np.sort(level[dominant[hair]],axis=1)[:,1]
                 mask=rank>=1
                 add('strands',hair[mask],3*j+np.searchsorted([1,3],rank[mask]))
-        faces=tri[mat=={'bd':'Lily_Up_D','lg':'Lily_Down_D','hd':'Lily_Cloth_D'}[part]]
-        surface=np.array([int(part!='lg') if k in torso else 2 if k.startswith('Lily_Skirt_') else
-                          3 if k in arms else 3+int(separate_sleeves) if k.startswith('Lily_Sleeve_')
-                          else -1 for k in names])
-        face_labels=surface[dominant[faces]]
-        # Classify the adjoining triangles too, so both sides of a boundary
-        # between a fixed garment and a cloth-driven hem remain in the test.
-        labels=np.sort(face_labels,axis=1)[:,1]
-        add('surfaces',faces[labels>=0],labels[labels>=0])
+        if part=='lg':continue
+        if part=='bd':
+            for atlas_name,is_torso in (('Lily_Up_D',1),('Lily_Down_D',0)):
+                faces=tri[mat==atlas_name]
+                surface=np.array([is_torso if k in torso else 2 if k.startswith('Lily_Skirt_') else
+                                  3 if k in arms else 3+int(separate_sleeves) if k.startswith('Lily_Sleeve_')
+                                  else -1 for k in names])
+                face_labels=surface[dominant[faces]]
+                labels=np.sort(face_labels,axis=1)[:,1]
+                add('surfaces',faces[labels>=0],labels[labels>=0])
+        else:
+            faces=tri[mat=='Lily_Cloth_D']
+            surface=np.array([1 if k in torso else 2 if k.startswith('Lily_Skirt_') else
+                              3 if k in arms else 3+int(separate_sleeves) if k.startswith('Lily_Sleeve_')
+                              else -1 for k in names])
+            face_labels=surface[dominant[faces]]
+            # Classify the adjoining triangles too, so both sides of a boundary
+            # between a fixed garment and a cloth-driven hem remain in the test.
+            labels=np.sort(face_labels,axis=1)[:,1]
+            add('surfaces',faces[labels>=0],labels[labels>=0])
     def combine(items):
         sizes=[0]+[len(item[0]) for item in items]
         triangles=np.vstack([q[3]+i for i,q in zip(np.cumsum(sizes),items)])

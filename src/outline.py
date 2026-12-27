@@ -17,7 +17,7 @@ else:
 
 
 WIDTH_MM = dict(Bangs=1.12, Hair=1.27, Face=1.48, Up=.90, Braid=.78,
-                Cloth=1.52, Down=1.57, Veil=1.26)
+                Cloth=1.52, Down=1.57, Shoes=1.25, Veil=1.26)
 
 
 def read_mesh(path):

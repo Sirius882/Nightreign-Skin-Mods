@@ -48,9 +48,9 @@ SKIN_META = {
     'name': SKIN_NAME,
     'parts': {
         'hd': {'name': '樱花纱裙与蝶结', 'removable': False},
-        'bd': {'name': '面容长发与上身'},
+        'bd': {'name': '面容长发与身体'},
         'am': {'name': '发饰礼帽与星环', 'removable': False},
-        'lg': {'name': '下装腿部与凉鞋', 'removable': False},
+        'lg': {'name': '凉鞋', 'removable': True},
     },
 }
 
@@ -65,6 +65,10 @@ TEX_ALIAS = {
 #   1  Face+   (semi-transparent blush decal, medA=19, incompatible with opaque shader)
 #   12 Eye_+   (upper-eyelid multiply shadow layer, opaque grey-beige if unblended)
 #   43 Facial  (hidden anime stickers inside the head)
+# Note: Face/Eye/EyeHi stay at bd indices 0..2 so peach-morph.bin streams [0, 6, 12]
+# remain unchanged. Lower body, bare feet (with bridged ankles), toenails, shorts, and
+# the detached ankle ring live in bd; lg contains ONLY the removable sandals (mats 34
+# plus low-y components of 29 Down_Belt and 31 Down_Flower).
 GROUPS = [
     ('bd', 'Face',      [0, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
     ('bd', 'Eye',       [11]),
@@ -73,14 +77,15 @@ GROUPS = [
     ('bd', 'Hair',      [15]),
     ('bd', 'Up',        [16, 17, 18, 19, 20, 21, 25, 26]),
     ('bd', 'UpMetal',   [24]),
+    ('bd', 'Down',      [27, 28, 29, 31, 32, 35, 36]),
+    ('bd', 'DownMetal', [33]),
+    ('bd', 'LegRing',   [42]),
     ('hd', 'Cloth',     [37, 38, 39, 40]),
     ('hd', 'SkirtBow',  [30]),
     ('am', 'Hat',       [22, 23]),
     ('am', 'ArmRing',   [41]),
     ('am', 'Star',      [44]),
-    ('lg', 'Down',      [27, 28, 29, 31, 32, 34, 35, 36]),
-    ('lg', 'DownMetal', [33]),
-    ('lg', 'LegRing',   [42]),
+    ('lg', 'Shoes',     [29, 31, 34]),
 ]
 
 # Cutout atlases (PMX material indices -> texture path override if needed)
@@ -97,8 +102,9 @@ INK_WIDTH_MM = {
     'Bangs':    1.05,
     'Hair':     1.20,
     'Up':       0.92,
+    'Down':     1.25,
     'Cloth':    1.28,
     'SkirtBow': 0.95,
     'Hat':      0.95,
-    'Down':     1.25,
+    'Shoes':    1.15,
 }

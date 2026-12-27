@@ -66,6 +66,27 @@
       "Faces": 2104
     },
     {
+      "Part": "bd",
+      "Atlas": "Down",
+      "Material": 7,
+      "Vertices": 13210,
+      "Faces": 18788
+    },
+    {
+      "Part": "bd",
+      "Atlas": "DownMetal",
+      "Material": 8,
+      "Vertices": 489,
+      "Faces": 389
+    },
+    {
+      "Part": "bd",
+      "Atlas": "LegRing",
+      "Material": 9,
+      "Vertices": 2722,
+      "Faces": 2748
+    },
+    {
       "Part": "hd",
       "Atlas": "Cloth",
       "Material": 0,
@@ -102,52 +123,45 @@
     },
     {
       "Part": "lg",
-      "Atlas": "Down",
+      "Atlas": "Shoes",
       "Material": 0,
-      "Vertices": 17652,
-      "Faces": 22746
-    },
-    {
-      "Part": "lg",
-      "Atlas": "DownMetal",
-      "Material": 1,
-      "Vertices": 489,
-      "Faces": 389
-    },
-    {
-      "Part": "lg",
-      "Atlas": "LegRing",
-      "Material": 2,
-      "Vertices": 2722,
-      "Faces": 2748
+      "Vertices": 4858,
+      "Faces": 4598
     },
     {
       "Part": "bd",
       "Atlas": "InkFace",
-      "Material": 7,
+      "Material": 10,
       "Vertices": 1426,
       "Faces": 1984
     },
     {
       "Part": "bd",
       "Atlas": "InkBangs",
-      "Material": 8,
+      "Material": 11,
       "Vertices": 4350,
       "Faces": 4532
     },
     {
       "Part": "bd",
       "Atlas": "InkHair",
-      "Material": 9,
+      "Material": 12,
       "Vertices": 20585,
       "Faces": 21378
     },
     {
       "Part": "bd",
       "Atlas": "InkUp",
-      "Material": 10,
+      "Material": 13,
       "Vertices": 20190,
       "Faces": 25856
+    },
+    {
+      "Part": "bd",
+      "Atlas": "InkDown",
+      "Material": 14,
+      "Vertices": 13102,
+      "Faces": 18603
     },
     {
       "Part": "hd",
@@ -172,13 +186,13 @@
     },
     {
       "Part": "lg",
-      "Atlas": "InkDown",
-      "Material": 3,
-      "Vertices": 17544,
-      "Faces": 22560
+      "Atlas": "InkShoes",
+      "Material": 1,
+      "Vertices": 4858,
+      "Faces": 4597
     }
   ],
-  "triangles": 190954,
+  "triangles": 192234,
   "nodes": 416,
   "chains": 23,
   "chainNodes": 123,
@@ -240,15 +254,15 @@
   },
   "sha256": {
     "am_m_5051.partsbnd.dcx": "9965d99a3336e43b1ff6f18f8118cdc329f53de14a2424dad970c0cbf8fc65c5",
-    "bd_m_5051.partsbnd.dcx": "5bc58e758689d8c5200e95edf9f3d8c98ab3b36044d8e8be051a752259013126",
+    "bd_m_5051.partsbnd.dcx": "e4bffe92bef8e06945ba3a0280e62fbce0e8bd686a7197bf6c7dabb6ee3e2c29",
     "hd_m_5051.partsbnd.dcx": "c590d1cb65f293118e5c974fbed6d769f428099e0a1d18b0397ff9f8306292c3",
-    "lg_m_5051.partsbnd.dcx": "adeeeab98df6a98b6e607673ea7c7ec4dbbad09ede83805fe8ca941bd04e4cc2"
+    "lg_m_5051.partsbnd.dcx": "f6d935e9591278cfb5b03bd864e5557454c5658cdec591b4d2c4f0e5cdba4cb4"
   },
   "materials": {
     "Peach_Fill_Glow.matbin": "7c7293af982d00e665b6d01215b8ba5605dc805d210702aefd9baf85cd9a040f",
     "Peach_Hair_Glow.matbin": "54169ebf34883483adec4350595177c55720bf063a1df42fadff0f172f49fa87"
   },
-  "skinJson": "af8e7642d9121f71208b17440aaf640e30d2afb2380201dbc1883a78879aade3",
+  "skinJson": "dd6f3a0672febc4492cf28d6886351b8b3c31c8efd344e222edfc69e71d9c840",
   "lighting": {
     "material": "Peach_Fill_Glow.matxml",
     "shader": "C[AMSN]_Glow.spx",
@@ -268,6 +282,7 @@
       "Down": 1.04,
       "DownMetal": 0.92,
       "LegRing": 1.02,
+      "Shoes": 1.04,
       "InkFace": 1.02,
       "InkBangs": 1.02,
       "InkHair": 1.02,
@@ -275,7 +290,8 @@
       "InkCloth": 1.02,
       "InkSkirtBow": 1.02,
       "InkHat": 1.02,
-      "InkDown": 1.02
+      "InkDown": 1.02,
+      "InkShoes": 1.02
     },
     "linearDiffuse": {
       "Face": 0.16,
@@ -292,6 +308,7 @@
       "Down": 0.19,
       "DownMetal": 0.46,
       "LegRing": 0.25,
+      "Shoes": 0.19,
       "InkFace": 0.15,
       "InkBangs": 0.15,
       "InkHair": 0.15,
@@ -299,13 +316,15 @@
       "InkCloth": 0.15,
       "InkSkirtBow": 0.15,
       "InkHat": 0.15,
-      "InkDown": 0.15
+      "InkDown": 0.15,
+      "InkShoes": 0.15
     },
     "darkFabricLift": {
       "Bangs": 0.72,
       "Hair": 0.8,
       "Up": 0.2,
       "Down": 0.2,
+      "Shoes": 0.2,
       "Cloth": 0.15
     },
     "ink": {
@@ -345,6 +364,11 @@
         72
       ],
       "InkDown": [
+        100,
+        56,
+        68
+      ],
+      "InkShoes": [
         100,
         56,
         68

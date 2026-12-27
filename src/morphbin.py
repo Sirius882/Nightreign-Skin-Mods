@@ -63,8 +63,9 @@ def _geometry(model, folder):
         for _ in range(count-len(sections)):
             name = f.read(f.read(1)[0]).decode("ascii")
             nv, nf = struct.unpack("<II", f.read(8))
-            if not name.startswith("Lily_Ink") or len(f.read(_FLVER.itemsize*nv+12*nf)) != _FLVER.itemsize*nv+12*nf:
-                raise ValueError("Invalid appended outline stream")
+            if (not (name.startswith("Lily_Ink") or name == "Lily_Down_D")
+                    or len(f.read(_FLVER.itemsize*nv+12*nf)) != _FLVER.itemsize*nv+12*nf):
+                raise ValueError(f"Invalid appended stream: {name}")
         if f.read(1) or [row[0] for row in tables] != [12, 30]:
             raise ValueError("Lily face and eye streams must begin at 12 and 30")
     return tables, np.concatenate(vertices), np.concatenate(pmx_ids), np.concatenate(triangles)

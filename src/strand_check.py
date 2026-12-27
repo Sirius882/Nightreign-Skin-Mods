@@ -38,11 +38,13 @@ def extract(profile, decoded):
                 level=levels[dominant[actual]]
                 selected=actual[level>=1]
                 braids[side]=(p[selected],ids[selected],weights[selected],level[level>=1])
-        group={'lg':'Lily_Down_D','bd':'Lily_Up_D','hd':'Lily_Cloth_D'}[part]
+        if part=='lg':continue
         keep=[n in ('Spine','Spine1','Spine2','Pelvis','Neck','L_Clavicle','R_Clavicle') for n in names]
-        torso=tri[(mat==group)&np.array(keep)[dominant[tri]].all(axis=1)]
-        used,local=np.unique(torso.ravel(),return_inverse=True)
-        layers.append((p[used],ids[used],weights[used],local.reshape(-1,3)))
+        mats=('Lily_Up_D','Lily_Down_D') if part=='bd' else ('Lily_Cloth_D',)
+        for group in mats:
+            torso=tri[(mat==group)&np.array(keep)[dominant[tri]].all(axis=1)]
+            used,local=np.unique(torso.ravel(),return_inverse=True)
+            layers.append((p[used],ids[used],weights[used],local.reshape(-1,3)))
     return braids,layers
 
 @njit(cache=True)

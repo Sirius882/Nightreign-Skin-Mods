@@ -28,19 +28,19 @@ HAIR_GAIN = np.full(3, 15 * HAIR_FLOAT_1, np.float32)
 # 18:54 comparison: cheek relative luminance .197 vs .551, leg .110
 # vs .520. Down includes exposed skin, white lace and footwear.
 FILL = dict(Face=1.04, Eye=1.28, Bangs=1.32, Hair=1.32, Braid=1.28, Up=1.10,
-            Cloth=1.04, Veil=1.14, Down=1.07, Gold=.86, Liquid=1.0)
+            Cloth=1.04, Veil=1.14, Down=1.07, Shoes=1.07, Gold=.86, Liquid=1.0)
 SKIN = np.array([1.12, .925, .875], np.float32)
-SHADOW_LIFT = dict(Cloth=1.55, Veil=1.35, Up=.65, Down=.45, Gold=.35)
+SHADOW_LIFT = dict(Cloth=1.55, Veil=1.35, Up=.65, Down=.45, Shoes=.45, Gold=.35)
 # Leave a little directionality for the sun and lamps. Specular highlights
 # and cast shadows remain separate from the painted self-light layer.
 DIFFUSE = dict(Face=.16, Eye=.13, Bangs=.19, Hair=.20, Braid=.22, Up=.24,
-               Cloth=.25, Veil=.23, Down=.18, Gold=.49, Liquid=.33)
+               Cloth=.25, Veil=.23, Down=.18, Shoes=.18, Gold=.49, Liquid=.33)
 
 # Tinted contours keep the pale skin and lavender hair separate from the
 # black fabric. No baked outline on the texture islands or moving eyelids.
 INK = dict(InkFace=(114,66,73), InkBangs=(72,49,88), InkHair=(69,46,85),
            InkUp=(66,46,60), InkBraid=(74,51,81), InkCloth=(29,21,36),
-           InkDown=(90,54,65), InkVeil=(38,26,48))
+           InkDown=(90,54,65), InkShoes=(60,48,62), InkVeil=(38,26,48))
 FILL.update({key:1.03 for key in INK})
 DIFFUSE.update({key:.15 for key in INK})
 
@@ -58,7 +58,7 @@ def srgb(rgb):
 
 def fill_map(name, image):
     rgb = linear(image.convert("RGB"))
-    if name in ("Face","Down"):
+    if name in ("Face","Down","Shoes"):
         # Restrict warmth to the skin. White lace and boots share Down.
         mask = np.clip((rgb[...,0]-rgb[...,2])/.078,0,1)[...,None]
         rgb *= 1 + mask*(SKIN-1)
@@ -81,7 +81,7 @@ def diffuse_map(name, image):
 
 
 def fabric_response(name, image, normal):
-    if name not in ("Cloth", "Veil", "Down", "Bangs", "Hair"):
+    if name not in ("Cloth", "Veil", "Down", "Shoes", "Bangs", "Hair"):
         return normal
     n = np.asarray(normal, np.float32).copy()
     # N.xy stores tangent offsets. N.b is smoothness, not normal Z.
@@ -89,7 +89,7 @@ def fabric_response(name, image, normal):
         n[..., 2] = np.clip(103 + (n[..., 2] - 133)*.54, 90, 137)
     else:
         n[..., :2] = 128 + (n[..., :2]-128) * {
-            "Cloth": .67, "Veil": .50, "Down": .58}[name]
+            "Cloth": .67, "Veil": .50, "Down": .58, "Shoes": .58}[name]
         luma = np.asarray(image.convert("L"), np.float32)/255
         if name == "Veil":
             n[..., 2] = 69 + 26*luma

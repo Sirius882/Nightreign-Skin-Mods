@@ -59,6 +59,13 @@
       "Faces": 1670
     },
     {
+      "Part": "bd",
+      "Atlas": "Down",
+      "Material": 6,
+      "Vertices": 12832,
+      "Faces": 20766
+    },
+    {
       "Part": "hd",
       "Atlas": "Cloth",
       "Material": 0,
@@ -95,45 +102,52 @@
     },
     {
       "Part": "lg",
-      "Atlas": "Down",
+      "Atlas": "Shoes",
       "Material": 0,
-      "Vertices": 17058,
-      "Faces": 24638
+      "Vertices": 5524,
+      "Faces": 6392
     },
     {
       "Part": "bd",
       "Atlas": "InkBangs",
-      "Material": 6,
+      "Material": 7,
       "Vertices": 17229,
       "Faces": 27454
     },
     {
       "Part": "bd",
       "Atlas": "InkHair",
-      "Material": 7,
+      "Material": 8,
       "Vertices": 20594,
       "Faces": 34802
     },
     {
       "Part": "bd",
       "Atlas": "InkFace",
-      "Material": 8,
+      "Material": 9,
       "Vertices": 2088,
       "Faces": 3300
     },
     {
       "Part": "bd",
       "Atlas": "InkUp",
-      "Material": 9,
+      "Material": 10,
       "Vertices": 12628,
       "Faces": 14677
     },
     {
       "Part": "bd",
       "Atlas": "InkBraid",
-      "Material": 10,
+      "Material": 11,
       "Vertices": 7783,
       "Faces": 13425
+    },
+    {
+      "Part": "bd",
+      "Atlas": "InkDown",
+      "Material": 12,
+      "Vertices": 12820,
+      "Faces": 20741
     },
     {
       "Part": "hd",
@@ -151,13 +165,13 @@
     },
     {
       "Part": "lg",
-      "Atlas": "InkDown",
+      "Atlas": "InkShoes",
       "Material": 1,
-      "Vertices": 16980,
-      "Faces": 24476
+      "Vertices": 5487,
+      "Faces": 6296
     }
   ],
-  "triangles": 308927,
+  "triangles": 314008,
   "nodes": 556,
   "chains": 58,
   "chainNodes": 219,
@@ -261,11 +275,16 @@
     ]
   },
   "sha256": {
-    "am_m_5050.partsbnd.dcx": "4eaf5f4966a507d20f57da4821ab7b2c176ec4aaaedacf6680a86740d13eb72d",
-    "bd_m_5050.partsbnd.dcx": "3861a51a636dbe5186ce61a02505710bf8cf0aaa5318ea0ace92c0ba4be82d93",
-    "hd_m_5050.partsbnd.dcx": "f9940221e015290a38f15c46c1895a8bc6d44615f95d03317a9b73b7f58a9d68",
-    "lg_m_5050.partsbnd.dcx": "5c1ccc5c8a40a69f575c0301a673cf3e1a4f5c27668e34350c7e0b021e967a46"
+    "am_m_5050.partsbnd.dcx": "15a65449e69ea332ac3f0378f1a9ec7aead2b50e7006f19259ca01d1b5150544",
+    "bd_m_5050.partsbnd.dcx": "943b8b50d8784b84b84e721c95c1427877547fca4550a50995e877a0f9971e35",
+    "hd_m_5050.partsbnd.dcx": "23d9ede4ed47d020169f9c9a47ceaf5046675dc6e0afffac3217543ceb132c76",
+    "lg_m_5050.partsbnd.dcx": "3529107d90f7685e6f5f45221482aba4ad56b137b9323e150fabb760496391a2"
   },
+  "materials": {
+    "Lily_Fill_Glow.matbin": "ceb949b63f63519b8f8c943758cf2bd2d8687a795c485b3d34d70d9128b01ba6",
+    "Lily_Hair_Glow.matbin": "3e3cc19d4685bf4aa82229b5f0ee7bfba0d984b07c3f97980488f9c99f5bac7e"
+  },
+  "skinJson": "c33a39c388701d051471321836d272a5b697ccb9e4d70b520f766f784d56a059",
   "lighting": {
     "material": "Lily_Fill_Glow.matxml",
     "shader": "C[AMSN]_Glow.spx",
@@ -301,6 +320,7 @@
       "Cloth": 1.04,
       "Veil": 1.14,
       "Down": 1.07,
+      "Shoes": 1.07,
       "Gold": 0.86,
       "Liquid": 1.0,
       "InkFace": 1.03,
@@ -310,6 +330,7 @@
       "InkBraid": 1.03,
       "InkCloth": 1.03,
       "InkDown": 1.03,
+      "InkShoes": 1.03,
       "InkVeil": 1.03
     },
     "linearDiffuse": {
@@ -322,6 +343,7 @@
       "Cloth": 0.25,
       "Veil": 0.23,
       "Down": 0.18,
+      "Shoes": 0.18,
       "Gold": 0.49,
       "Liquid": 0.33,
       "InkFace": 0.15,
@@ -331,6 +353,7 @@
       "InkBraid": 0.15,
       "InkCloth": 0.15,
       "InkDown": 0.15,
+      "InkShoes": 0.15,
       "InkVeil": 0.15
     },
     "darkFabricLift": {
@@ -338,6 +361,7 @@
       "Veil": 1.35,
       "Up": 0.65,
       "Down": 0.45,
+      "Shoes": 0.45,
       "Gold": 0.35
     },
     "ink": {
@@ -375,6 +399,11 @@
         90,
         54,
         65
+      ],
+      "InkShoes": [
+        60,
+        48,
+        62
       ],
       "InkVeil": [
         38,
@@ -421,27 +450,5 @@
       1.0,
       0.6
     ]
-  },
-  "materials": {
-    "Lily_Fill_Glow.matbin": "ceb949b63f63519b8f8c943758cf2bd2d8687a795c485b3d34d70d9128b01ba6",
-    "Lily_Hair_Glow.matbin": "3e3cc19d4685bf4aa82229b5f0ee7bfba0d984b07c3f97980488f9c99f5bac7e"
-  },
-  "skinJson": "2dae7de021805fa12db37621817e74dc4205cf1ce6ffbf855799223706eed31e",
-  "hairEmissiveFix": {
-    "Bangs": {
-      "newRawMax": 0.88,
-      "oldClippedFraction": 0.119,
-      "maxChannelDelta": 0.3371
-    },
-    "Hair": {
-      "newRawMax": 0.8566,
-      "oldClippedFraction": 0.1182,
-      "maxChannelDelta": 0.2562
-    },
-    "Braid": {
-      "newRawMax": 0.8307,
-      "oldClippedFraction": 0.1669,
-      "maxChannelDelta": 0.2631
-    }
   }
 }

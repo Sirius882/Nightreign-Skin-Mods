@@ -49,12 +49,12 @@
     "Peach_Fill_Glow.matxml": "p7901fillglow0.matxml",
     "Peach_Hair_Glow.matxml": "p7901hairglow0.matxml"
   },
-  "verified": "2026-12-26T15:31:56.777571+08:00",
+  "verified": "2026-12-27T16:45:43.767717+08:00",
   "profileCount": 65,
   "runtimeFiles": {
-    "Peach-7901.json": "29fff31d50f5ddbc616cc4fe13599deb2d71ac1f4246cd364abe462b5ce622ec",
+    "Peach-7901.json": "8988e21a6a40fe4200fa7610c63461cd531bdf5963d66ea8527655647107e8c3",
     "expressions/peach-morph.bin": "8407163053bac84baba11f66f7349ec193cb49f5b1a2447c5f3fe36ddfe836ae",
     "expressions/faces.tsv": "94ec31ccf73878f67372e813d394ddbdadf24b7da13e2d0cccb5195a43420ce4",
-    "config.toml": "3a58b9fdf4984d786fb8174ffaf069b233fdcbdb2df19ccc07c36426ad52bb45"
+    "config.toml": "9220fdd7db9a9c0b3add911b1fd1f2229044dc772bd551a705ab745dc34f40df"
   }
 }

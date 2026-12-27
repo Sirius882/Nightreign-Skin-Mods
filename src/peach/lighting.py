@@ -39,6 +39,7 @@ FILL = {
     'Down':      1.04,
     'DownMetal': 0.92,
     'LegRing':   1.02,
+    'Shoes':     1.04,
 }
 # Retain subtle sun/lamp directionality and shadows.
 DIFFUSE = {
@@ -56,6 +57,7 @@ DIFFUSE = {
     'Down':      0.19,
     'DownMetal': 0.46,
     'LegRing':   0.25,
+    'Shoes':     0.19,
 }
 # Gently warm skin highlights (not white fabric/pink gingham).
 SKIN_TINT = np.array([1.08, 0.94, 0.91], np.float32)
@@ -65,6 +67,7 @@ SHADOW_LIFT = {
     'Hair':  0.80,
     'Up':    0.20,
     'Down':  0.20,
+    'Shoes': 0.20,
     'Cloth': 0.15,
 }
 
@@ -78,6 +81,7 @@ INK = {
     'InkSkirtBow': (98, 44, 58),
     'InkHat':      (94, 62, 72),
     'InkDown':     (100, 56, 68),
+    'InkShoes':    (100, 56, 68),
 }
 FILL.update({k: 1.02 for k in INK})
 DIFFUSE.update({k: 0.15 for k in INK})
@@ -95,7 +99,7 @@ def srgb(rgb):
 
 def fill_map(name, image):
     rgb = linear(image.convert('RGB'))
-    if name in ('Face', 'Up', 'Down'):
+    if name in ('Face', 'Up', 'Down', 'Shoes'):
         # Apply skin tint selectively to peach-skin hues, protecting white/grey/pink gingham cloth.
         r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
         sat = r - b
@@ -131,7 +135,7 @@ def fabric_response(name, image, normal):
         # Soft matte-silky pleated chiffon — avoid plastic specular lines!
         n[..., :2] = 128 + (n[..., :2] - 128) * 0.48
         n[..., 2] = np.clip(28 + 20 * luma, 22, 52)
-    elif name in ('SkirtBow', 'Hat', 'Up', 'Down', 'ArmRing', 'LegRing'):
+    elif name in ('SkirtBow', 'Hat', 'Up', 'Down', 'Shoes', 'ArmRing', 'LegRing'):
         n[..., :2] = 128 + (n[..., :2] - 128) * 0.55
         n[..., 2] = np.clip(44 + 26 * luma, 34, 78)
     elif name in ('UpMetal', 'DownMetal'):

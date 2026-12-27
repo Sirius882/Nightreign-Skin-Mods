@@ -1,5 +1,6 @@
 """Pack one original-colour Lily skin and the matching local animation assets."""
 from pathlib import Path
+from dataclasses import replace
 import argparse,hashlib,json,subprocess,shutil
 from build import ROOT,TEMP
 from pmx import read_pmx
@@ -14,6 +15,7 @@ from preview import sheet
 from decode import unpack
 import rig
 import limb_weights
+import lily_feet
 import skirt
 import outline
 from fit_lily import fit_body
@@ -38,9 +40,9 @@ SKIN_META={
     'name':'莉莉·精调',
     'parts':{
         'hd':{'name':'裙装与双袖','removable':False},
-        'bd':{'name':'面容发辫与上身'},
+        'bd':{'name':'面容发辫与身体'},
         'am':{'name':'头纱裙片与星饰','removable':False},
-        'lg':{'name':'腿部与短靴','removable':False},
+        'lg':{'name':'短靴','removable':True},
     },
 }
 PARTS=ART/'bin/Parts/debug/Parts.dll'
@@ -61,24 +63,52 @@ def geometry(model,extra,slot,*,surface=False):
     assert len(src)==150
     base=json.loads((WORK/'ref/base.json').read_text('utf-8-sig'))
     base,target=fit_body(model,base,src)
-    points,norm,basew,markers=fitted(model,base)
+    _,__,___,markers=fitted(model,base)
     phy=Physics(src,model,extra,base,markers,target)
     if surface:
         import veil_cloth
         veil_cloth.flatten(phy)
-    groups=[('am' if a=='Veil' else p,a,ms) for p,a,ms in rig.GROUPS]
-    def faces(indices):
+    # Split MI_Down1: keep body, arms, hands, thighs, stockings (+ synthesized closed-toe
+    # stocking feet) in bd so removing lg leaves seamless thigh-high stockings; keep ONLY
+    # the boots in removable lg. Down sits after Eye so morph streams [12, 30] stay fixed.
+    down_body_tris, boot_tris = lily_feet.split_down_tris(model, 15)
+    n_orig = len(model.pos)
+    sf_p, sf_n, sf_u, sf_b, sf_w, sf_t = lily_feet.build_stocking_feet(model, boot_tris)
+    aug_model = replace(
+        model,
+        pos=np.vstack((model.pos, sf_p)),
+        norm=np.vstack((model.norm, sf_n)),
+        uv=np.vstack((model.uv, sf_u)),
+        bone_ids=np.vstack((model.bone_ids, sf_b)),
+        weights=np.vstack((model.weights, sf_w)),
+    )
+    points, norm, basew = rig.bind(aug_model, base)
+    uv_all = aug_model.uv
+    groups = []
+    for p, a, ms in rig.GROUPS:
+        if a == 'Veil':
+            groups.append(('am', a, ms))
+        elif a == 'Down':
+            groups.append(('bd', 'Down', ms))
+            groups.append(('lg', 'Shoes', ms))
+        else:
+            groups.append((p, a, ms))
+    def faces(atlas, indices):
+        if atlas == 'Down':
+            return np.vstack((down_body_tris, sf_t + n_orig))
+        if atlas == 'Shoes':
+            return boot_tris
         return np.concatenate([model.tri[m.start:m.start+m.count] for m in [model.materials[i] for i in indices]])
     orders={}
     sections=[]
     for part in ('bd','hd','am','lg'):
-        indices=[j for k,_,mats in groups if k==part for j in mats]
-        vertices=np.unique(faces(indices))
-        order,size=phy.order(np.unique(model.bone_ids[vertices][model.weights[vertices]>0]))
+        vertices=np.unique(np.concatenate([faces(a,ms).ravel() for k,a,ms in groups if k==part]))
+        orig_vertices=vertices[vertices<n_orig]
+        order,size=phy.order(np.unique(model.bone_ids[orig_vertices][model.weights[orig_vertices]>0]))
         # Preserve the previous active palette and put fitted leaf bones in
         # its free byte range. Appending after their parents preserves order.
         roll=[]
-        if part in ('hd','lg'):
+        if part in ('bd','hd','lg'):
             roll=[name for name in limb_weights.HELPERS if name not in order[:size]]
             order=order[:size]+roll+[name for name in order[size:] if name not in roll]
             assert size+len(roll)<=256 and len(set(order))==len(phy.N)
@@ -86,24 +116,29 @@ def geometry(model,extra,slot,*,surface=False):
         print(part,'palette',size+len(roll),'of',len(order))
         for key,atlas,ms in groups:
             if part!=key: continue
-            f=faces(ms)
+            f=faces(atlas,ms)
             verts,inv=np.unique(f.ravel(),return_inverse=True)
-            w=phy.weights(verts,basew,order,size)
+            is_orig=verts<n_orig
+            w=np.zeros((len(verts),size),np.float32)
+            if is_orig.any():
+                w[is_orig]=phy.weights(verts[is_orig],basew[:n_orig],order,size)
+            if (~is_orig).any():
+                w[~is_orig,:56]=basew[verts[~is_orig]]
             if ms[0] in (16,29):
-                ids,bary,tri=cutout(model.uv,f,model.materials[ms[0]].texture)
+                ids,bary,tri=cutout(uv_all,f,model.materials[ms[0]].texture)
                 def sample(v):
                     return np.einsum('ijk,ij->ik',v,bary)
                 p=sample(points[ids])
                 n=rig.unit(sample(norm[ids]))
-                uv=sample(model.uv[ids])
+                uv=sample(uv_all[ids])
                 w=sample(w[np.searchsorted(verts,ids)])
             else:
                 tri=inv.reshape(-1,3)
-                p,n,uv=points[verts],norm[verts],model.uv[verts]
+                p,n,uv=points[verts],norm[verts],uv_all[verts]
             tangents=rig.tangent_space(p,n,uv,tri)
             if surface and atlas=='Veil':w=veil_cloth.paint(p,w,order,phy.world)
             bones,weights=rig.quantize(w)
-            if (part,atlas) in (('hd','Cloth'),('lg','Down')):
+            if (part,atlas) in (('hd','Cloth'),('bd','Down'),('lg','Shoes')):
                 # Only re-quantize edited vertices. Preserve ties at unchanged
                 # seams and the exact stored weights on physics joints.
                 pad=np.zeros((len(w),256),np.float32)
@@ -111,7 +146,7 @@ def geometry(model,extra,slot,*,surface=False):
                 painted=limb_weights.apply(part,atlas,p,pad,order,phy.world)
                 changed=np.flatnonzero((painted!=pad).any(1))
                 bones[changed],weights[changed]=rig.quantize(painted[changed])
-                print(part,'arm and leg roll',len(changed),'base vertices')
+                print(part,atlas,'arm and leg roll',len(changed),'base vertices')
             assert len(p)<65535 and tri.min()>=0 and tri.max()<len(p)
             streams=np.c_[p,n,uv,tangents].astype('<f4')
             assert np.isfinite(streams).all() and int(bones.max())<size+len(roll)
@@ -229,12 +264,25 @@ def build():
         profile['secondaryMotion']['chains']=physics.chains
         profile['secondaryMotion']['colliders']=physics.colliders
     # Regenerate the constraints even when reusing a previous geometry export.
-    chains=profile['secondaryMotion']['chains']
-    for chain in chains:
-        if chain['limitType']==1:
-            for node in chain['nodes']:
-                node['limitAxisX'],node['limitAxisY']=chain_axes(node['vector'])
-    cloth=skirt.attach(profile)
+    existing_pf=DEST/'pose-retarget'/f'Lily-{args.slot}.json'
+    preserved_motion=False
+    if not args.runtime_only and existing_pf.is_file():
+        old_p=json.loads(existing_pf.read_text('utf8'))
+        if old_p.get('target')==profile['target'] and old_p.get('source')==profile['source']:
+            profile['secondaryMotion']=old_p['secondaryMotion']
+            preserved_motion=True
+            print('Preserved existing secondaryMotion verbatim from',existing_pf.name)
+    if not preserved_motion:
+        chains=profile['secondaryMotion']['chains']
+        for chain in chains:
+            if chain['limitType']==1:
+                for node in chain['nodes']:
+                    node['limitAxisX'],node['limitAxisY']=chain_axes(node['vector'])
+        cloth=skirt.attach(profile)
+    else:
+        cloth=current.get('cloth',{})
+        if not cloth:
+            cloth=skirt.attach(profile)
     write_json(WORK/'profile.json',profile)
     face=runtime(profile,model,extra,args.slot)
     previous=json.loads((DEST/'build.json').read_text('utf8')) if args.runtime_only else {}

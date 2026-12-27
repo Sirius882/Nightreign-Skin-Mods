@@ -21,54 +21,54 @@
     "name": "Lily Grace",
     "source": 5050,
     "hero": 5,
-    "print": "8c8fd89dcf59b7c055c999fc39b0fcaf",
+    "print": "4a78397690b24cbbdc8ceb44b14ccb33",
     "parts": [
       "hd",
       "bd",
       "am",
       "lg"
     ],
-    "imported": "2026-12-25T05:05:44.4467487+00:00",
+    "imported": "2026-12-27T08:44:44.259051+00:00",
     "files": [
       {
         "name": "hd_m_7900.partsbnd.dcx",
-        "length": 9996192,
-        "sha256": "653b96aac56f3b2eae4fbce8cee1edf8265f0217b6d5035382e2d45e7ba62278"
-      },
-      {
-        "name": "bd_m_7900.partsbnd.dcx",
-        "length": 38801040,
-        "sha256": "aff78b085250f7b4f4cb4ac302253c4e8dd04ae50f6b2bbaa33ee612daaacc31"
-      },
-      {
-        "name": "am_m_7900.partsbnd.dcx",
-        "length": 11133584,
-        "sha256": "00dc787be7e91c6153de4a5aac7ab800899db9da4d0669df0f72672490afa3b2"
-      },
-      {
-        "name": "lg_m_7900.partsbnd.dcx",
-        "length": 8927024,
-        "sha256": "d0421008424bd4a245f844c7ad83ed06ff5ff4279b1271557c16c490136b9c18"
+        "length": 9541184,
+        "sha256": "e15d9a22e54c5ab20a7b276f8472f46a511ae1a3faa1a896fc73e198fb62b481"
       },
       {
         "name": "hd_m_7900_l.partsbnd.dcx",
-        "length": 9996192,
-        "sha256": "653b96aac56f3b2eae4fbce8cee1edf8265f0217b6d5035382e2d45e7ba62278"
+        "length": 9541184,
+        "sha256": "e15d9a22e54c5ab20a7b276f8472f46a511ae1a3faa1a896fc73e198fb62b481"
+      },
+      {
+        "name": "bd_m_7900.partsbnd.dcx",
+        "length": 46237408,
+        "sha256": "6cbe422c01be50ce0cf38c12aaf0c606426b75b004cc484d251fb63677cddd5d"
       },
       {
         "name": "bd_m_7900_l.partsbnd.dcx",
-        "length": 38801040,
-        "sha256": "aff78b085250f7b4f4cb4ac302253c4e8dd04ae50f6b2bbaa33ee612daaacc31"
+        "length": 46237408,
+        "sha256": "6cbe422c01be50ce0cf38c12aaf0c606426b75b004cc484d251fb63677cddd5d"
+      },
+      {
+        "name": "am_m_7900.partsbnd.dcx",
+        "length": 10497280,
+        "sha256": "b4d47a8de87e17f0aa2c1665d30d4187198386a27ff22610d00b1bb01826a632"
       },
       {
         "name": "am_m_7900_l.partsbnd.dcx",
-        "length": 11133584,
-        "sha256": "00dc787be7e91c6153de4a5aac7ab800899db9da4d0669df0f72672490afa3b2"
+        "length": 10497280,
+        "sha256": "b4d47a8de87e17f0aa2c1665d30d4187198386a27ff22610d00b1bb01826a632"
+      },
+      {
+        "name": "lg_m_7900.partsbnd.dcx",
+        "length": 7344592,
+        "sha256": "f93b205ac748d16c7d92a0ebe3b89b986de7c4a8059bae6a178184949bef0f69"
       },
       {
         "name": "lg_m_7900_l.partsbnd.dcx",
-        "length": 8927024,
-        "sha256": "d0421008424bd4a245f844c7ad83ed06ff5ff4279b1271557c16c490136b9c18"
+        "length": 7344592,
+        "sha256": "f93b205ac748d16c7d92a0ebe3b89b986de7c4a8059bae6a178184949bef0f69"
       }
     ],
     "materials": [
@@ -88,13 +88,14 @@
         "name": "裙装与双袖"
       },
       "bd": {
-        "name": "面容发辫与上身"
+        "name": "面容发辫与身体"
       },
       "am": {
         "name": "头纱裙片与星饰"
       },
       "lg": {
-        "name": "腿部与短靴"
+        "name": "短靴",
+        "removable": true
       }
     },
     "glow": true
@@ -102,10 +103,10 @@
   "verifiedPayloadsAfterRenaming": {
     "bd": {
       "entries": {
-        "100": "B853DE7BF27B1E30C49276C23B3E225C826BB9B4A60EDB99AAD32692041FB356",
-        "200": "F7529467B1A3B61BC1615270D5C4A39B4D5AAE4C8A08B0459B2729C67C71AD48",
+        "100": "82BB1C22ECF056D1420FEA94CBE45F92B585DA4A2078FEA02A4D4B2EB5E4CDF5",
+        "200": "9C5DEFFF0B29DF1172A136BCDEA0F45C15720EC474F350701040B5ECAE5B2880",
         "400": "494CE139C829F70E51590B8E4061AD74A7D162F22AA457EB0065168F6DF73DB2",
-        "700": "5B62FA3F4F2509CCE92E9153449407B7F13F33032C40C335E57750457B462F36",
+        "700": "52E7E16B8122BBA0DC641D9A007D2D256961865D9D76E92B653B5155838FFA6B",
         "900": "29F9E95886CD914D3E82FE01A69982584106716E05BEA419E2CD7FCD75645283"
       },
       "anibnd": {
@@ -151,8 +152,8 @@
     },
     "lg": {
       "entries": {
-        "100": "941FB59BBCF46F7619CEC809F732147C8B5031F08FFD78F93D586282976A6D31",
-        "200": "372848166547A524E7DCB431C0C7C111868AC858390514689EF4767591583F97",
+        "100": "7A32BEEC90EC52E0F67A3CB91475EF79DB34A94DACAFEEA4E0AE4E6EC940F893",
+        "200": "51C1EF9A43B0AEC09538FFC5C2133EFE0C8041EA395E64894D9B84454CB954C5",
         "400": "EDC15488D7B66C528361A634C02BD0B0AFBDB419D300B787ADD3B5E44B410AF2"
       },
       "anibnd": {
@@ -265,7 +266,7 @@
   },
   "referenceFilesMatch": true,
   "shared": true,
-  "sharedModel": 7900,
+  "sharedModel": 7901,
   "installedMaterials": {
     "Lily_Fill_Glow.matxml": "q512rr9bzw4jgr.matxml",
     "Lily_Hair_Glow.matxml": "qoddypb2oy51om.matxml"
@@ -305,6 +306,7 @@
       "Cloth": 1.04,
       "Veil": 1.14,
       "Down": 1.07,
+      "Shoes": 1.07,
       "Gold": 0.86,
       "Liquid": 1.0,
       "InkFace": 1.03,
@@ -314,6 +316,7 @@
       "InkBraid": 1.03,
       "InkCloth": 1.03,
       "InkDown": 1.03,
+      "InkShoes": 1.03,
       "InkVeil": 1.03
     },
     "linearDiffuse": {
@@ -326,6 +329,7 @@
       "Cloth": 0.25,
       "Veil": 0.23,
       "Down": 0.18,
+      "Shoes": 0.18,
       "Gold": 0.49,
       "Liquid": 0.33,
       "InkFace": 0.15,
@@ -335,6 +339,7 @@
       "InkBraid": 0.15,
       "InkCloth": 0.15,
       "InkDown": 0.15,
+      "InkShoes": 0.15,
       "InkVeil": 0.15
     },
     "darkFabricLift": {
@@ -342,6 +347,7 @@
       "Veil": 1.35,
       "Up": 0.65,
       "Down": 0.45,
+      "Shoes": 0.45,
       "Gold": 0.35
     },
     "ink": {
@@ -379,6 +385,11 @@
         90,
         54,
         65
+      ],
+      "InkShoes": [
+        60,
+        48,
+        62
       ],
       "InkVeil": [
         38,
@@ -426,14 +437,14 @@
       0.6
     ]
   },
-  "verified": "2026-12-27T12:37:15.230207+08:00",
+  "verified": "2026-12-27T16:45:35.866742+08:00",
   "profileCount": 65,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {
-    "Lily-7900.json": "f3b11be289f6d00797a422a07be0cf775876be02f0368c2f6da43c56b7f62b95",
+    "Lily-7900.json": "352ea854d0a03adcf05b3e6bbbfe37042046edd96ae6085bac6948f71d807bcf",
     "expressions/lily-morph.bin": "3d597292d662d6df13310e2ca4040881e8f0e318fa8bb39dd2e8cc91ac02fbda",
     "expressions/faces.tsv": "94ec31ccf73878f67372e813d394ddbdadf24b7da13e2d0cccb5195a43420ce4",
-    "config.toml": "40d83934ba16cf9c9bb5db565f528eb17cc491352776af8b1d12cceeb9deb1b2",
+    "config.toml": "9220fdd7db9a9c0b3add911b1fd1f2229044dc772bd551a705ab745dc34f40df",
     "expressions/events.tsv": "4357bbadb18a8993b8b1860c39d0aa6087fa9f0e6f801d4829b2b6a628572a54"
   },
   "scope": "Static readback only. Does not verify in-game plugin activation."

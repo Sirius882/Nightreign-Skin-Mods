@@ -3,32 +3,32 @@
   "bones": 556,
   "parts": {
     "am": {
-      "mesh": "am_m_7900",
+      "mesh": "am_m_5050",
       "order": 2,
       "vertices": 10711,
       "triangles": 15972,
       "weighted_bones": 153
     },
     "bd": {
-      "mesh": "bd_m_7900",
+      "mesh": "bd_m_5050",
       "order": 0,
-      "vertices": 126620,
-      "triangles": 196716,
-      "weighted_bones": 110
+      "vertices": 152272,
+      "triangles": 238223,
+      "weighted_bones": 171
     },
     "hd": {
-      "mesh": "hd_m_7900",
+      "mesh": "hd_m_5050",
       "order": 1,
       "vertices": 38021,
       "triangles": 47125,
       "weighted_bones": 197
     },
     "lg": {
-      "mesh": "lg_m_7900",
+      "mesh": "lg_m_5050",
       "order": 3,
-      "vertices": 34038,
-      "triangles": 49114,
-      "weighted_bones": 78
+      "vertices": 11011,
+      "triangles": 12688,
+      "weighted_bones": 18
     }
   },
   "method": "Decoded FLVER skin weights and XYZ rotations in degrees about bind-pose pivots.",
@@ -108,6 +108,11 @@
           "p999_mm": 0.18,
           "over_18mm": 0
         },
+        "Lily_Down_D": {
+          "max_mm": 6.5516,
+          "p999_mm": 2.8146,
+          "over_18mm": 0
+        },
         "Lily_Eye_D": {
           "max_mm": 0.0,
           "p999_mm": 0.0,
@@ -131,6 +136,11 @@
         "Lily_InkBraid_D": {
           "max_mm": 0.2531,
           "p999_mm": 0.1859,
+          "over_18mm": 0
+        },
+        "Lily_InkDown_D": {
+          "max_mm": 7.219,
+          "p999_mm": 3.0402,
           "over_18mm": 0
         },
         "Lily_InkFace_D": {
@@ -163,14 +173,14 @@
           "p999_mm": 5.4533,
           "over_18mm": 0
         },
-        "Lily_Down_D": {
-          "max_mm": 6.5516,
-          "p999_mm": 2.6552,
+        "Lily_InkShoes_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
           "over_18mm": 0
         },
-        "Lily_InkDown_D": {
-          "max_mm": 7.219,
-          "p999_mm": 2.8164,
+        "Lily_Shoes_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
           "over_18mm": 0
         }
       },
@@ -273,6 +283,11 @@
           "p999_mm": 0.1722,
           "over_18mm": 0
         },
+        "Lily_Down_D": {
+          "max_mm": 14.9715,
+          "p999_mm": 5.9557,
+          "over_18mm": 0
+        },
         "Lily_Eye_D": {
           "max_mm": 0.0,
           "p999_mm": 0.0,
@@ -296,6 +311,11 @@
         "Lily_InkBraid_D": {
           "max_mm": 0.2563,
           "p999_mm": 0.1716,
+          "over_18mm": 0
+        },
+        "Lily_InkDown_D": {
+          "max_mm": 15.2914,
+          "p999_mm": 6.0562,
           "over_18mm": 0
         },
         "Lily_InkFace_D": {
@@ -328,14 +348,14 @@
           "p999_mm": 5.5906,
           "over_18mm": 0
         },
-        "Lily_Down_D": {
-          "max_mm": 14.9715,
-          "p999_mm": 5.6922,
+        "Lily_InkShoes_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
           "over_18mm": 0
         },
-        "Lily_InkDown_D": {
-          "max_mm": 15.2914,
-          "p999_mm": 5.9155,
+        "Lily_Shoes_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
           "over_18mm": 0
         }
       },
@@ -438,6 +458,11 @@
           "p999_mm": 0.1286,
           "over_18mm": 0
         },
+        "Lily_Down_D": {
+          "max_mm": 12.7985,
+          "p999_mm": 4.6715,
+          "over_18mm": 0
+        },
         "Lily_Eye_D": {
           "max_mm": 0.0,
           "p999_mm": 0.0,
@@ -461,6 +486,11 @@
         "Lily_InkBraid_D": {
           "max_mm": 0.1976,
           "p999_mm": 0.1316,
+          "over_18mm": 0
+        },
+        "Lily_InkDown_D": {
+          "max_mm": 13.085,
+          "p999_mm": 4.7684,
           "over_18mm": 0
         },
         "Lily_InkFace_D": {
@@ -493,14 +523,14 @@
           "p999_mm": 4.8486,
           "over_18mm": 0
         },
-        "Lily_Down_D": {
-          "max_mm": 12.7985,
-          "p999_mm": 4.4637,
+        "Lily_InkShoes_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
           "over_18mm": 0
         },
-        "Lily_InkDown_D": {
-          "max_mm": 13.085,
-          "p999_mm": 4.5533,
+        "Lily_Shoes_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
           "over_18mm": 0
         }
       },
@@ -513,6 +543,5 @@
         "veil_shoulder": 0
       }
     }
-  },
-  "profile_sha256": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805"
+  }
 }

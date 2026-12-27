@@ -21,7 +21,8 @@ from secondary import write_json, chain_axes
 import struct
 import rig as lily_rig
 import outline as lily_outline
-from peach import config, rig, maps, lighting, secondary, skirt, morphbin, face
+from dataclasses import replace
+from peach import config, rig, maps, lighting, secondary, skirt, morphbin, face, feet
 
 os.environ['NUMBA_CACHE_DIR'] = str(config.TEMP / 'numba')
 
@@ -102,26 +103,56 @@ def build_geometry(model, extra, slot: int):
     assert len(src) == 150
     base_ref = json.loads((config.TEMP / 'dynamic/ref/base.json').read_text('utf-8-sig'))
     base, target, floor_shift = rig.fit_body(model, base_ref, src)
-    points, norm, basew, markers = secondary.fitted_markers(model, base, floor_shift=floor_shift)
+    _, _, _, markers = secondary.fitted_markers(model, base, floor_shift=floor_shift)
     phy = secondary.PeachPhysics(src, model, extra, base, markers, target)
 
-    def faces_of(indices):
-        return np.concatenate([model.tri[m.start:m.start + m.count] for m in (model.materials[i] for i in indices)])
+    # Seal Peach's missing ankle skin gaps (left ankle cuff & two right ankle slits)
+    # and soften the hidden cuff-seam AO row without mutating the source PMX vertex table.
+    n_orig = len(model.pos)
+    ap_p, ap_n, ap_u, ap_b, ap_w, ap_t = feet.patch_ankles(model)
+    soft_uv = feet.soften_ankle_uv(model, model.uv)
+    aug_model = replace(
+        model,
+        pos=np.vstack((model.pos, ap_p)),
+        norm=np.vstack((model.norm, ap_n)),
+        uv=np.vstack((soft_uv, ap_u)),
+        bone_ids=np.vstack((model.bone_ids, ap_b)),
+        weights=np.vstack((model.weights, ap_w)),
+    )
+    points, norm, basew = rig.bind(aug_model, base, floor_shift=floor_shift)
+    uv_all = aug_model.uv
+
+    def faces_of(part, atlas, indices):
+        chunks = []
+        for idx in indices:
+            if atlas == 'Down':
+                chunks.append(feet.split_material_tris(model, idx)[0])
+            elif atlas == 'Shoes':
+                chunks.append(feet.split_material_tris(model, idx)[1])
+            else:
+                m = model.materials[idx]
+                chunks.append(model.tri[m.start:m.start + m.count])
+        if atlas == 'Down':
+            chunks.append(ap_t + n_orig)
+        return np.concatenate([c for c in chunks if len(c)])
 
     orders = {}
     sections = []
     for part in ('bd', 'hd', 'am', 'lg'):
-        indices = [j for k, _, ms in config.GROUPS if k == part for j in ms]
-        verts_part = np.unique(faces_of(indices))
-        used_pmx = np.unique(model.bone_ids[verts_part][model.weights[verts_part] > 0])
+        verts_part = np.unique(np.concatenate([
+            faces_of(key, atlas, ms).ravel()
+            for key, atlas, ms in config.GROUPS if key == part
+        ]))
+        orig_verts_part = verts_part[verts_part < n_orig]
+        used_pmx = np.unique(model.bone_ids[orig_verts_part][model.weights[orig_verts_part] > 0])
         order, size = phy.order(used_pmx)
         # Append Nightreign corrective limb twist helpers in free byte slots.
         roll = []
         if part in ('bd', 'hd', 'lg'):
             import limb_weights
-            want = limb_weights.HELPERS[:8] if part in ('bd', 'hd') else limb_weights.HELPERS[8:]
-            # Notice HELPERS ordering is L_UpArm, L_ForeArm, L_Thigh, L_Calf, R_UpArm, R_ForeArm, R_Thigh, R_Calf
-            if part in ('bd', 'hd'):
+            if part == 'bd':
+                want = limb_weights.HELPERS
+            elif part == 'hd':
                 want = tuple(n for n in limb_weights.HELPERS if 'Arm' in n)
             else:
                 want = tuple(n for n in limb_weights.HELPERS if 'Thigh' in n or 'Calf' in n)
@@ -134,11 +165,16 @@ def build_geometry(model, extra, slot: int):
         for key, atlas, ms in config.GROUPS:
             if key != part:
                 continue
-            f = faces_of(ms)
+            f = faces_of(key, atlas, ms)
             verts, inv = np.unique(f.ravel(), return_inverse=True)
-            w = phy.weights(verts, basew, order, size)
+            is_orig = verts < n_orig
+            w = np.zeros((len(verts), size), dtype=np.float32)
+            if is_orig.any():
+                w[is_orig] = phy.weights(verts[is_orig], basew[:n_orig], order, size)
+            if (~is_orig).any():
+                w[~is_orig, :56] = basew[verts[~is_orig]]
             if atlas in config.CUTOUT_ATLASES:
-                uv_in = model.uv.copy()
+                uv_in = uv_all.copy()
                 if atlas == 'Star':
                     # Star UV V goes slightly past 1.0 (1.0363); clamp cleanly to [0, 1].
                     uv_in = np.clip(uv_in, 0.0, 1.0)
@@ -154,10 +190,10 @@ def build_geometry(model, extra, slot: int):
                     np.savez_compressed(config.GEO / 'EyeHi.cutout.npz', sources=ids, bary=bary)
             else:
                 tri = inv.reshape(-1, 3)
-                p, n, uv = points[verts], norm[verts], model.uv[verts]
+                p, n, uv = points[verts], norm[verts], uv_all[verts]
             tangents = lily_rig.tangent_space(p, n, uv, tri)
             bones, weights = lily_rig.quantize(w)
-            if (part, atlas) in (('bd', 'Up'), ('hd', 'Cloth'), ('lg', 'Down')):
+            if (part, atlas) in (('bd', 'Up'), ('bd', 'Down'), ('hd', 'Cloth'), ('lg', 'Shoes')):
                 pad = np.zeros((len(w), 256), dtype=np.float32)
                 np.add.at(pad, (np.arange(len(w))[:, None], bones), weights / 255.0)
                 painted = rig.apply_limb_roll(part, atlas, p, pad, order, phy.world)
@@ -202,11 +238,25 @@ def build_geometry(model, extra, slot: int):
     write_json(config.GEO / 'skeleton.json', phy.N)
     write_json(config.GEO / 'orders.json', orders)
     profile = phy.profile(orders, slot)
-    cloth_info = skirt.attach(profile, phy.dress_grid)
-    for chain in profile['secondaryMotion']['chains']:
-        if chain['limitType'] == 1:
-            for node in chain['nodes']:
-                node['limitAxisX'], node['limitAxisY'] = chain_axes(node['vector'])
+    existing_pf = config.DEST / 'pose-retarget' / f'Peach-{slot}.json'
+    if existing_pf.is_file():
+        old_p = json.loads(existing_pf.read_text('utf8'))
+        if old_p.get('target') == profile['target'] and old_p.get('source') == profile['source']:
+            profile['secondaryMotion'] = old_p['secondaryMotion']
+            cloth_info = json.loads((config.DEST / 'build.json').read_text('utf8'))['cloth']
+            print(f'Preserved existing secondaryMotion verbatim from {existing_pf.name}')
+        else:
+            cloth_info = skirt.attach(profile, phy.dress_grid)
+            for chain in profile['secondaryMotion']['chains']:
+                if chain['limitType'] == 1:
+                    for node in chain['nodes']:
+                        node['limitAxisX'], node['limitAxisY'] = chain_axes(node['vector'])
+    else:
+        cloth_info = skirt.attach(profile, phy.dress_grid)
+        for chain in profile['secondaryMotion']['chains']:
+            if chain['limitType'] == 1:
+                for node in chain['nodes']:
+                    node['limitAxisX'], node['limitAxisY'] = chain_axes(node['vector'])
     write_json(config.WORK / 'profile.json', profile)
     return profile, orders, sections, cloth_info
 

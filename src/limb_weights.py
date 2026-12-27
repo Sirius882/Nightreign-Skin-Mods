@@ -32,7 +32,7 @@ def align(target):
 
 def apply(part, atlas, pos, weights, order, world):
     """Transfer roll only inside the original limb's weight budget."""
-    if (part,atlas) not in (('hd','Cloth'),('lg','Down')):
+    if (part,atlas) not in (('hd','Cloth'),('bd','Down'),('lg','Shoes')):
         return weights
     out = weights.copy()
     # Keep a soft boundary where sleeve ribbons attach to the rigid section.
@@ -42,6 +42,8 @@ def apply(part, atlas, pos, weights, order, world):
     for k,(base,child,full) in enumerate(SEGMENTS):
         if part == 'hd' and k >= 2:
             continue  # skirt has its own bindings
+        if part == 'lg' and k < 2:
+            continue  # boots only touch lower-leg/ankle joints
         for side in ('L_', 'R_'):
             ix,half,all_ = (order.index(side+n) for n in (base,full+'1',full))
             assert max(ix,half,all_) < min(256,out.shape[1])

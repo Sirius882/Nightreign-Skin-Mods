@@ -129,7 +129,12 @@ def install_registry():
 
     fp = hashlib.sha256(''.join(r['sha256'] for r in file_rows).encode()).hexdigest()[:32]
     meta = load(config.SKIN_DIR / 'skin.json')
-    part_info = {k: {'name': v['name']} for k, v in meta['parts'].items()}
+    part_info = {}
+    for k, v in meta['parts'].items():
+        info = {'name': v['name']}
+        if v.get('removable') is True:
+            info['removable'] = True
+        part_info[k] = info
 
     entry = {
         'slot': slot,

@@ -309,16 +309,16 @@ def bind(model, base, floor_shift=0.0):
 
 def apply_limb_roll(part, atlas, pos, weights, order, world):
     """Apply Nightreign corrective twist bone weights cleanly inside original budget."""
-    if (part, atlas) not in (('bd', 'Up'), ('hd', 'Cloth'), ('lg', 'Down')):
+    if (part, atlas) not in (('bd', 'Up'), ('bd', 'Down'), ('hd', 'Cloth'), ('lg', 'Shoes')):
         return weights
     out = weights.copy()
     physical = [i for i, n in enumerate(order[:weights.shape[1]]) if n.startswith('Peach_')]
     free = np.any(weights[:, physical] > 0, axis=1) if physical else np.zeros(len(weights), bool)
     budget = 4 - np.count_nonzero(weights, axis=1)
     for k, (base_nm, child_nm, full_nm) in enumerate(limb_weights.SEGMENTS):
-        if part in ('bd', 'hd') and k >= 2:
+        if (part, atlas) in (('bd', 'Up'), ('hd', 'Cloth')) and k >= 2:
             continue
-        if part == 'lg' and k < 2:
+        if (part, atlas) in (('bd', 'Down'), ('lg', 'Shoes')) and k < 2:
             continue
         for side in ('L_', 'R_'):
             ix, half, all_ = (order.index(side + n) for n in (base_nm, full_nm + '1', full_nm))

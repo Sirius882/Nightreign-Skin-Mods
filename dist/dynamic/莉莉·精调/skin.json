@@ -6,15 +6,15 @@
       "removable": false
     },
     "bd": {
-      "name": "面容发辫与上身"
+      "name": "面容发辫与身体"
     },
     "am": {
       "name": "头纱裙片与星饰",
       "removable": false
     },
     "lg": {
-      "name": "腿部与短靴",
-      "removable": false
+      "name": "短靴",
+      "removable": true
     }
   }
 }
