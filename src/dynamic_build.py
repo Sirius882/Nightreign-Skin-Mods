@@ -42,7 +42,7 @@ SKIN_META={
         'hd':{'name':'裙装与双袖','removable':False},
         'bd':{'name':'面容发辫与身体'},
         'am':{'name':'头纱裙片与星饰','removable':False},
-        'lg':{'name':'短靴','removable':True},
+        'lg':{'name':'短靴','removable':False},
     },
 }
 PARTS=ART/'bin/Parts/debug/Parts.dll'
@@ -69,9 +69,10 @@ def geometry(model,extra,slot,*,surface=False):
         import veil_cloth
         veil_cloth.flatten(phy)
     # Split MI_Down1: keep body, arms, hands, thighs, stockings in bd (Down) with repaired
-    # calf cuff normals, append dedicated sheer-stocking 5-toed feet (StockingFoot) with
-    # baked 1024x1024 translucency atlas, and keep ONLY the boots in removable lg (Shoes).
-    # Both Down and StockingFoot sit after Eye so morph streams [12, 30] stay fixed.
+    # calf cuff normals, and keep ONLY the boots in lg (Shoes) for 7900 so boots and feet
+    # never load together. Dedicated sheer-stocking 5-toed feet (StockingFoot) are staged
+    # into WORK/feet_geo using lg's exact rig order for the companion lg-only slot (7904).
+    # Down sits after Eye so morph streams [12, 30] stay fixed.
     down_body_tris, boot_tris = lily_feet.split_down_tris(model, 15)
     repaired_norm = lily_feet.repair_calf_ring_normals(model, down_body_tris)
     n_orig = len(model.pos)
@@ -94,7 +95,6 @@ def geometry(model,extra,slot,*,surface=False):
             groups.append(('am', a, ms))
         elif a == 'Down':
             groups.append(('bd', 'Down', ms))
-            groups.append(('bd', 'StockingFoot', ms))
             groups.append(('lg', 'Shoes', ms))
         else:
             groups.append((p, a, ms))
@@ -108,6 +108,7 @@ def geometry(model,extra,slot,*,surface=False):
         return np.concatenate([model.tri[m.start:m.start+m.count] for m in [model.materials[i] for i in indices]])
     orders={}
     sections=[]
+    lg_state=None
     for part in ('bd','hd','am','lg'):
         vertices=np.unique(np.concatenate([faces(a,ms).ravel() for k,a,ms in groups if k==part]))
         orig_vertices=vertices[vertices<n_orig]
@@ -120,6 +121,8 @@ def geometry(model,extra,slot,*,surface=False):
             order=order[:size]+roll+[name for name in order[size:] if name not in roll]
             assert size+len(roll)<=256 and len(set(order))==len(phy.N)
         orders[part]=order
+        if part=='lg':
+            lg_state=(order,size,len(roll))
         print(part,'palette',size+len(roll),'of',len(order))
         for key,atlas,ms in groups:
             if part!=key: continue
@@ -145,7 +148,7 @@ def geometry(model,extra,slot,*,surface=False):
             tangents=rig.tangent_space(p,n,uv,tri)
             if surface and atlas=='Veil':w=veil_cloth.paint(p,w,order,phy.world)
             bones,weights=rig.quantize(w)
-            if (part,atlas) in (('hd','Cloth'),('bd','Down'),('bd','StockingFoot'),('lg','Shoes')):
+            if (part,atlas) in (('hd','Cloth'),('bd','Down'),('lg','Shoes')):
                 # Only re-quantize edited vertices. Preserve ties at unchanged
                 # seams and the exact stored weights on physics joints.
                 pad=np.zeros((len(w),256),np.float32)
@@ -165,6 +168,45 @@ def geometry(model,extra,slot,*,surface=False):
                 tri.astype('<i4').tofile(out)
             sections.append(dict(Part=part,Atlas=atlas,Material=sum(s['Part']==part for s in sections),
                                  Vertices=len(p),Faces=len(tri)))
+    # Emit standalone lg-only stocking feet using lg's exact rig & bone order so
+    # SponsorPose binds 7904's lg seamlessly onto 7900's 556-bone body profile.
+    feet_geo=WORK/'feet_geo'
+    feet_geo.mkdir(parents=True,exist_ok=True)
+    lg_order,lg_size,lg_roll=lg_state
+    sf_faces=faces('StockingFoot',[15])
+    sf_verts,sf_inv=np.unique(sf_faces.ravel(),return_inverse=True)
+    sf_w_full=np.zeros((len(sf_verts),lg_size),np.float32)
+    sf_w_full[:,:56]=basew[sf_verts]
+    sf_tri=sf_inv.reshape(-1,3)
+    sf_pos,sf_nrm,sf_uv=points[sf_verts],norm[sf_verts],uv_all[sf_verts]
+    sf_tan=rig.tangent_space(sf_pos,sf_nrm,sf_uv,sf_tri)
+    sf_bones,sf_weights=rig.quantize(sf_w_full)
+    sf_pad=np.zeros((len(sf_w_full),256),np.float32)
+    np.add.at(sf_pad,(np.arange(len(sf_w_full))[:,None],sf_bones),sf_weights/255.)
+    sf_painted=limb_weights.apply('lg','StockingFoot',sf_pos,sf_pad,lg_order,phy.world)
+    sf_changed=np.flatnonzero((sf_painted!=sf_pad).any(1))
+    sf_bones[sf_changed],sf_weights[sf_changed]=rig.quantize(sf_painted[sf_changed])
+    print('lg StockingFoot arm and leg roll',len(sf_changed),'base vertices')
+    assert len(sf_pos)<65535 and sf_tri.min()>=0 and sf_tri.max()<len(sf_pos)
+    sf_streams=np.c_[sf_pos,sf_nrm,sf_uv,sf_tan].astype('<f4')
+    assert np.isfinite(sf_streams).all() and int(sf_bones.max())<lg_size+lg_roll
+    with (feet_geo/'StockingFoot.mesh').open('wb') as out:
+        np.array([len(sf_pos),len(sf_tri)],'<i4').tofile(out)
+        sf_streams.tofile(out)
+        sf_bones.tofile(out)
+        sf_weights.tofile(out)
+        sf_tri.astype('<i4').tofile(out)
+    feet_sections=[dict(Part='lg',Atlas='StockingFoot',Material=0,Vertices=len(sf_pos),Faces=len(sf_tri))]
+    feet_sections=outline.append(feet_geo,feet_sections)
+    with (feet_geo/'StockingFoot.mesh').open('r+b') as fh:
+        sz=12*len(sf_tri)
+        fh.seek(-sz,2)
+        idx=np.frombuffer(fh.read(sz),'<i4').reshape(-1,3)
+        fh.seek(-sz,2)
+        fh.write(idx[:,[0,2,1]].tobytes())
+    write_json(feet_geo/'mesh.json',feet_sections)
+    write_json(feet_geo/'skeleton.json',phy.N)
+    write_json(feet_geo/'orders.json',orders)
     # Create ink from PMX winding, then reverse only the visible base faces.
     ink_sections=outline.append(GEO,sections)
     for section in sections:

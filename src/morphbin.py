@@ -63,7 +63,7 @@ def _geometry(model, folder):
         for _ in range(count-len(sections)):
             name = f.read(f.read(1)[0]).decode("ascii")
             nv, nf = struct.unpack("<II", f.read(8))
-            if (not (name.startswith("Lily_Ink") or name in ("Lily_Down_D", "Lily_StockingFoot_D"))
+            if (not (name.startswith("Lily_Ink") or name == "Lily_Down_D")
                     or len(f.read(_FLVER.itemsize*nv+12*nf)) != _FLVER.itemsize*nv+12*nf):
                 raise ValueError(f"Invalid appended stream: {name}")
         if f.read(1) or [row[0] for row in tables] != [12, 30]:

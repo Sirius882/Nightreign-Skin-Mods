@@ -32,7 +32,7 @@ def align(target):
 
 def apply(part, atlas, pos, weights, order, world):
     """Transfer roll only inside the original limb's weight budget."""
-    if (part,atlas) not in (('hd','Cloth'),('bd','Down'),('bd','StockingFoot'),('lg','Shoes')):
+    if (part,atlas) not in (('hd','Cloth'),('bd','Down'),('lg','StockingFoot'),('lg','Shoes')):
         return weights
     out = weights.copy()
     # Keep a soft boundary where sleeve ribbons attach to the rigid section.

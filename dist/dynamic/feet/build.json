@@ -1,0 +1,39 @@
+{
+  "model": 7904,
+  "source": 5054,
+  "slot": 4,
+  "name": "莉莉·丝袜脚",
+  "materialKey": "l7904fillglow0",
+  "materialSha256": "cd166c11f0f8827f6b1abb4879f969ef42d13bad87f5de0fbbf538ee9d17f6d2",
+  "skeletonSha256": "6bb4f2462880302c689889a7967f863152382fb647f6cb49e7127136d151a76c",
+  "boneCount": 556,
+  "materials": [
+    {
+      "Name": "Lily_StockingFoot",
+      "MTD": "l7904fillglow0.matxml",
+      "maps": {
+        "C_AMSN__Glow_snp_Texture2D_2_AlbedoMap_0": "Lily_StockingFoot_D",
+        "C_AMSN__Glow_snp_Texture2D_0_MetallicMap_0": "Lily_Metal",
+        "C_AMSN__Glow_snp_Texture2D_7_NormalMap_4": "Lily_StockingFoot_N",
+        "C_AMSN__Glow_snp_Texture2D_1_EmissiveMap": "Lily_StockingFoot_E"
+      }
+    },
+    {
+      "Name": "Lily_InkStockingFoot",
+      "MTD": "l7904fillglow0.matxml",
+      "maps": {
+        "C_AMSN__Glow_snp_Texture2D_2_AlbedoMap_0": "Lily_InkStockingFoot_D",
+        "C_AMSN__Glow_snp_Texture2D_0_MetallicMap_0": "Lily_Metal",
+        "C_AMSN__Glow_snp_Texture2D_7_NormalMap_4": "Lily_InkStockingFoot_N",
+        "C_AMSN__Glow_snp_Texture2D_1_EmissiveMap": "Lily_InkStockingFoot_E"
+      }
+    }
+  ],
+  "seam": {
+    "matchedVerts": 34,
+    "maxDistMm": 0.992,
+    "minNormalDot": 0.99206,
+    "maxBoneWeightDiff": 0.00392
+  },
+  "lgSha256": "21f2ec1856d692f4a5c293061272df46464bd164c7275ff226a61504dd7b529b"
+}

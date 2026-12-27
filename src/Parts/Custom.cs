@@ -26,7 +26,8 @@ partial class Program
         float[] CutoutHalo = null,
         string[] CutoutAtlases = null,
         int[] HairAlphaRef = null,
-        int[] CutoutAlphaRef = null
+        int[] CutoutAlphaRef = null,
+        string[] PartsList = null
     );
 
     static CustomSpec LoadSpec(string path) =>
@@ -150,7 +151,8 @@ partial class Program
         var metalSet = spec.MetalAtlases.ToHashSet(StringComparer.Ordinal);
         var clothSet = spec.ClothParts.ToHashSet(StringComparer.Ordinal);
         string p = spec.Prefix + "_";
-        foreach (string part in Parts)
+        string[] activeParts = spec.PartsList ?? Parts;
+        foreach (string part in activeParts)
         {
             var bnd = BND4.Read(Path.Combine(reference, BaseFile));
             bnd.Files.RemoveAll(b => b.ID != 100 && b.ID != 200);
@@ -244,7 +246,8 @@ partial class Program
         var files = Directory.GetFiles(path, "*.partsbnd.dcx", SearchOption.AllDirectories);
         Dictionary<string, (string, Matrix4x4)> transforms = null;
         byte[] skeleton = null;
-        foreach (string part in Parts)
+        string[] activeParts = spec.PartsList ?? Parts;
+        foreach (string part in activeParts)
         {
             var fp = files.Single(x => Path.GetFileName(x).Equals($"{part}_m_{model}.partsbnd.dcx", StringComparison.OrdinalIgnoreCase));
             var b = BND4.Read(fp);
@@ -359,7 +362,8 @@ partial class Program
         var remap = JsonSerializer.Deserialize<Dictionary<string, string>>(mtdMapJson)
             .ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.OrdinalIgnoreCase);
         Directory.CreateDirectory(destDir);
-        foreach (string part in Parts)
+        string[] activeParts = spec.PartsList ?? Parts;
+        foreach (string part in activeParts)
         {
             string srcFile = Path.Combine(sourceDir, $"{part}_m_{spec.Model}.partsbnd.dcx");
             string dstFile = Path.Combine(destDir, $"{part}_m_{newModel}.partsbnd.dcx");
