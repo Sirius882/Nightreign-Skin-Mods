@@ -21,14 +21,14 @@
     "name": "莉莉·精调",
     "source": 5050,
     "hero": 5,
-    "print": "7cb4492d3b221fb7e0e0396dfb571138",
+    "print": "5ed0f3468bd87c27b6cc24629bdcb9f5",
     "parts": [
       "hd",
       "bd",
       "am",
       "lg"
     ],
-    "imported": "2026-12-27T10:32:05.932681+00:00",
+    "imported": "2026-12-27T10:50:40.259714+00:00",
     "files": [
       {
         "name": "hd_m_7900.partsbnd.dcx",
@@ -42,13 +42,13 @@
       },
       {
         "name": "bd_m_7900.partsbnd.dcx",
-        "length": 46996560,
-        "sha256": "5880d76538b130326ff6e97ac912f23c9c3a9e477bb0f069c5da37c30f62d71a"
+        "length": 47018544,
+        "sha256": "cc662f02467db6ce171ac6dd1eb2a9eb8a076633c6e0307d7fdb83a6f55a5a81"
       },
       {
         "name": "bd_m_7900_l.partsbnd.dcx",
-        "length": 46996560,
-        "sha256": "5880d76538b130326ff6e97ac912f23c9c3a9e477bb0f069c5da37c30f62d71a"
+        "length": 47018544,
+        "sha256": "cc662f02467db6ce171ac6dd1eb2a9eb8a076633c6e0307d7fdb83a6f55a5a81"
       },
       {
         "name": "am_m_7900.partsbnd.dcx",
@@ -62,13 +62,13 @@
       },
       {
         "name": "lg_m_7900.partsbnd.dcx",
-        "length": 7350976,
-        "sha256": "dbad3f479a5d58caa454032c409f67b8017806646f3455383a08528e928e43c4"
+        "length": 7352016,
+        "sha256": "03bf36af76aadbce64ab9d4d56a19c1f16a12d007527d834afe863a0922ae629"
       },
       {
         "name": "lg_m_7900_l.partsbnd.dcx",
-        "length": 7350976,
-        "sha256": "dbad3f479a5d58caa454032c409f67b8017806646f3455383a08528e928e43c4"
+        "length": 7352016,
+        "sha256": "03bf36af76aadbce64ab9d4d56a19c1f16a12d007527d834afe863a0922ae629"
       }
     ],
     "materials": [
@@ -103,8 +103,8 @@
   "verifiedPayloadsAfterRenaming": {
     "bd": {
       "entries": {
-        "100": "01571AF9971807B2FE26BC2C98C268A282623D5884658F43A6E69C834387C21F",
-        "200": "CBD1F8B1EED3788019C06ABD54C7B12EDD7C7E634366F83E5626F0A3D63C070A",
+        "100": "AC250E5F23103C9813FA61D806C47CA8F4ADD26CE446EF055DFD1ACDDD9B559B",
+        "200": "EB022AD023699B44465207E2861055AB52A4D9232580304B356ACBC19D253EC5",
         "400": "494CE139C829F70E51590B8E4061AD74A7D162F22AA457EB0065168F6DF73DB2",
         "700": "F16B20BC347A791EB84FCC521845C98DDEB702740B1AFA914E1BBF09178CFA36",
         "900": "29F9E95886CD914D3E82FE01A69982584106716E05BEA419E2CD7FCD75645283"
@@ -153,7 +153,7 @@
     "lg": {
       "entries": {
         "100": "7A32BEEC90EC52E0F67A3CB91475EF79DB34A94DACAFEEA4E0AE4E6EC940F893",
-        "200": "6252BEB57672EA0FF57DC5A426E80842F6EAC051E79C08022FCFD156CBB3A747",
+        "200": "71C07612F6E1BBE71858BC708F2EDFD4C8E2FD443F936662819B14CA06961B8C",
         "400": "EDC15488D7B66C528361A634C02BD0B0AFBDB419D300B787ADD3B5E44B410AF2"
       },
       "anibnd": {
@@ -447,14 +447,14 @@
       0.6
     ]
   },
-  "verified": "2026-12-27T18:32:13.074830+08:00",
+  "verified": "2026-12-27T18:50:46.991887+08:00",
   "profileCount": 65,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {
-    "Lily-7900.json": "1c67e120f81d21378c1d1d01a8fdbe31aff14d6fee1ce5a8ddd565b2ea99459d",
+    "Lily-7900.json": "a0a4b491d4f640547ec3420f0af3a33d9c3c1c8681cc0ec2cdcc8679f0793e4b",
     "expressions/lily-morph.bin": "3d597292d662d6df13310e2ca4040881e8f0e318fa8bb39dd2e8cc91ac02fbda",
     "expressions/faces.tsv": "94ec31ccf73878f67372e813d394ddbdadf24b7da13e2d0cccb5195a43420ce4",
-    "config.toml": "ae5dabda304c4c9853682e20168d6adbf5430d31585a162003a293fc0aaeb38f",
+    "config.toml": "31bef0a168843a9dc701bfdafc43be722992beece7fe510778b7a692317bc267",
     "expressions/events.tsv": "4357bbadb18a8993b8b1860c39d0aa6087fa9f0e6f801d4829b2b6a628572a54"
   },
   "scope": "Static readback only. Does not verify in-game plugin activation."
