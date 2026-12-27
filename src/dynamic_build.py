@@ -80,7 +80,7 @@ def geometry(model,extra,slot,*,surface=False):
         model, boot_tris, tex_out_dir=WORK / 'stocking_tex',
     )
     boot_pos, boot_report = lily_feet.fit_boots_over_feet(
-        model, boot_tris, sf_p, toe_extend=0.22, margin=0.036,
+        model, boot_tris, sf_p, toe_extend=0.14, margin=0.036,
     )
     print('Boot containment report:', json.dumps(boot_report, ensure_ascii=False))
     footwear = lily_feet.compute_footwear_params(
