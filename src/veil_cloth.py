@@ -135,26 +135,26 @@ def surface(world):
     return pos,tri,center,np.stack([x,y,normal],axis=1),bind,np.array(tailrows)
 
 def settings():
-    return dict(allGroups=3,bendCompliance=0.00135,compressCompliance=4.0e-05,
-        stretchCompliance=.00000018,tetherSlack=.068,damping=0.175,followDamping=0.075,
-        gravity=8.1,friction=.17,inertiaCarry=0.26,carryRelative=True,followVertical=0.36,
-        shapeRoot=0.65,shapeTip=0.006,shapePower=3.45,rangeRoot=.042,rangeTip=1.16,
+    return dict(allGroups=3,bendCompliance=0.00072,compressCompliance=3.6e-05,
+        stretchCompliance=.00000016,tetherSlack=.058,damping=0.195,followDamping=0.095,
+        gravity=8.45,friction=.18,inertiaCarry=0.23,carryRelative=True,followVertical=0.41,
+        shapeRoot=0.70,shapeTip=0.008,shapePower=3.28,rangeRoot=.039,rangeTip=1.02,
         radius=.0193,substeps=5,edgeCollision=True,groupMargin=[0.]*5,groupMask=31,
         keepSide=False,restSide=10,shell=1.,shellMargin=.008,legFollow=0.,
         maxDt=.05,teleport=1.5,torsoSpine=False,torsoAll=True,torsoDepth=.25,
-        airDrag=6.6,relSpeedMax=6.0,airFront=1.08,ambientWind=0.0,windFlutter=0.0,
-        jumpRelSpeedMax=3.6,backShapeScale=.36,backShapeTip=.007,
-        backFollowDamping=.040,backCarry=.14,
+        airDrag=6.1,relSpeedMax=5.6,airFront=0.98,ambientWind=0.0,windFlutter=0.0,
+        jumpRelSpeedMax=3.2,backShapeScale=.40,backShapeTip=.010,
+        backFollowDamping=.044,backCarry=.12,
         # World-space turn and descent response tuned for horizontal sprint
         # streaming, S-wave ripples, and graceful jump bloom.
-        trainAir=dict(lift=26.,cycles=1.15,sag=1.05,drag=2.9,descentDrag=2.6,
-                      descentLoad=0.,descentFollow=.56,depthPower=1.22),
-        turnChain=dict(frequency=3.75,damping=.70,gain=1.02,pull=27.,velocity=.125,
-                       extraRange=.40,speed=7.2,angleLimit=90.,release=.19,
-                       carry=.38,start=.16,stationary=.28),
-        materialFlex=dict(rootHz=7.2,tipHz=2.55,damping=.70,transmit=.46,reach=.66,
-                          stiffness=.048,carry=.24,cross=.10,masterFrame=True,
-                          contact=1.,depthBias=.60,freedom=.90,seam=.28,plunge=.86))
+        trainAir=dict(lift=24.,cycles=1.0,sag=1.1,drag=2.55,descentDrag=2.3,
+                      descentLoad=0.,descentFollow=.60,depthPower=1.28),
+        turnChain=dict(frequency=4.0,damping=.75,gain=.92,pull=29.,velocity=.112,
+                       extraRange=.34,speed=7.0,angleLimit=86.,release=.20,
+                       carry=.34,start=.17,stationary=.32),
+        materialFlex=dict(rootHz=7.7,tipHz=2.82,damping=.75,transmit=.42,reach=.61,
+                          stiffness=.060,carry=.215,cross=.092,masterFrame=True,
+                          contact=1.,depthBias=.58,freedom=.84,seam=.30,plunge=.82))
 
 def attach(profile):
     target=profile['target']
@@ -219,8 +219,8 @@ def attach(profile):
             limits.append((i,k,dist[i]))
     put('I',len(limits))
     for row in limits:put('HHf',*row)
-    shell=dict(cloth='lily-skirt',margin=.011,shell=.77,backMargin=.018,backShell=.88,
-               depth=.165,reach=.325,borderPad=.011,hemBorderPad=.019,maxPush=.021)
+    shell=dict(cloth='lily-skirt',margin=.013,shell=.77,backMargin=.020,backShell=.88,
+               depth=.165,reach=.38,borderPad=.011,hemBorderPad=.024,maxPush=.016)
     motion['cloth'].append(dict(name=NAME,colliders=names,params=opts,overCloth=shell,
                                asset=base64.b64encode(out.getvalue()).decode('ascii')))
     return dict(name=NAME,vertices=len(pos),triangles=len(tri),pinned=COLS,bones=len(bindings),

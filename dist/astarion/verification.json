@@ -44,12 +44,12 @@
     "Astarion_Fill_Glow.matxml": "a7903fillglow0.matxml",
     "Astarion_Hair_Glow.matxml": "a7903hairglow0.matxml"
   },
-  "verified": "2026-12-26T15:32:03.404184+08:00",
+  "verified": "2026-12-27T17:09:39.706641+08:00",
   "profileCount": 65,
   "runtimeFiles": {
     "Astarion-7903.json": "ed876d10140a11f3fa36bec0431ebe16adbc86bf1d3525e0c0e83f75dc95dd4b",
     "expressions/astarion-morph.bin": "2b9dd399305d344f3c4ca3e3ac4a846c7d07a0aaf0e906ef21fa971c415e0d07",
     "expressions/faces.tsv": "94ec31ccf73878f67372e813d394ddbdadf24b7da13e2d0cccb5195a43420ce4",
-    "config.toml": "3a58b9fdf4984d786fb8174ffaf069b233fdcbdb2df19ccc07c36426ad52bb45"
+    "config.toml": "9220fdd7db9a9c0b3add911b1fd1f2229044dc772bd551a705ab745dc34f40df"
   }
 }

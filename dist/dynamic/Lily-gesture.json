@@ -12,9 +12,9 @@
     "bd": {
       "mesh": "bd_m_5050",
       "order": 0,
-      "vertices": 152272,
-      "triangles": 238223,
-      "weighted_bones": 171
+      "vertices": 156320,
+      "triangles": 244952,
+      "weighted_bones": 173
     },
     "hd": {
       "mesh": "hd_m_5050",
@@ -110,7 +110,7 @@
         },
         "Lily_Down_D": {
           "max_mm": 6.5516,
-          "p999_mm": 2.8146,
+          "p999_mm": 2.9339,
           "over_18mm": 0
         },
         "Lily_Eye_D": {
@@ -140,7 +140,7 @@
         },
         "Lily_InkDown_D": {
           "max_mm": 7.219,
-          "p999_mm": 3.0402,
+          "p999_mm": 3.1298,
           "over_18mm": 0
         },
         "Lily_InkFace_D": {
@@ -153,10 +153,20 @@
           "p999_mm": 0.9109,
           "over_18mm": 0
         },
+        "Lily_InkStockingFoot_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
         "Lily_InkUp_D": {
           "max_mm": 21.912,
           "p999_mm": 10.483,
           "over_18mm": 22
+        },
+        "Lily_StockingFoot_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
         },
         "Lily_Up_D": {
           "max_mm": 21.8152,
@@ -285,7 +295,7 @@
         },
         "Lily_Down_D": {
           "max_mm": 14.9715,
-          "p999_mm": 5.9557,
+          "p999_mm": 6.0655,
           "over_18mm": 0
         },
         "Lily_Eye_D": {
@@ -315,7 +325,7 @@
         },
         "Lily_InkDown_D": {
           "max_mm": 15.2914,
-          "p999_mm": 6.0562,
+          "p999_mm": 6.2452,
           "over_18mm": 0
         },
         "Lily_InkFace_D": {
@@ -328,10 +338,20 @@
           "p999_mm": 0.4148,
           "over_18mm": 0
         },
+        "Lily_InkStockingFoot_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
         "Lily_InkUp_D": {
           "max_mm": 18.954,
           "p999_mm": 8.8184,
           "over_18mm": 10
+        },
+        "Lily_StockingFoot_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
         },
         "Lily_Up_D": {
           "max_mm": 18.8686,
@@ -460,7 +480,7 @@
         },
         "Lily_Down_D": {
           "max_mm": 12.7985,
-          "p999_mm": 4.6715,
+          "p999_mm": 4.7725,
           "over_18mm": 0
         },
         "Lily_Eye_D": {
@@ -490,7 +510,7 @@
         },
         "Lily_InkDown_D": {
           "max_mm": 13.085,
-          "p999_mm": 4.7684,
+          "p999_mm": 4.9541,
           "over_18mm": 0
         },
         "Lily_InkFace_D": {
@@ -503,9 +523,19 @@
           "p999_mm": 0.3261,
           "over_18mm": 0
         },
+        "Lily_InkStockingFoot_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
+          "over_18mm": 0
+        },
         "Lily_InkUp_D": {
           "max_mm": 14.4808,
           "p999_mm": 6.6436,
+          "over_18mm": 0
+        },
+        "Lily_StockingFoot_D": {
+          "max_mm": 0.0,
+          "p999_mm": 0.0,
           "over_18mm": 0
         },
         "Lily_Up_D": {

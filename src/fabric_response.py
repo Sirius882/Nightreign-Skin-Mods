@@ -40,20 +40,21 @@ def apply(profile):
     skirt,veil=motion['cloth']
     # Keep a modest hem-restoring force so Lily's shorter skirt clears thighs
     # after crouch while billowing on jump descent and streaming during sprint.
-    skirt['params'].update(shapeRoot=.965,shapeTip=.056,shapePower=4.6,
-                           inertiaCarry=.29,followVertical=.48,
-                           damping=.225,followDamping=.180,legFollow=.72,
-                           airDrag=1.65,relSpeedMax=5.5,jumpRelSpeedMax=3.4,
+    # Mirror skirt.py and veil_cloth.py defaults so both files stay consistent.
+    skirt['params'].update(shapeRoot=.978,shapeTip=.058,shapePower=4.9,
+                           inertiaCarry=.25,followVertical=.54,
+                           damping=.25,followDamping=.21,legFollow=.74,
+                           airDrag=.78,relSpeedMax=4.8,jumpRelSpeedMax=3.1,
                            ambientWind=0.0,windFlutter=0.0,
-                           bendCompliance=.0029,rangeTip=.48,tetherSlack=.042)
-    veil['params'].update(shapeRoot=.65,shapeTip=.006,shapePower=3.45,
-                          inertiaCarry=.26,followVertical=.36,damping=.175,
-                          followDamping=.075,bendCompliance=.00135,rangeTip=1.16,
-                          tetherSlack=.068,airDrag=6.6,relSpeedMax=6.0,
-                          airFront=1.08,ambientWind=0.0,windFlutter=0.0,
-                          jumpRelSpeedMax=3.6)
+                           bendCompliance=.0024,rangeTip=.45,tetherSlack=.040)
+    veil['params'].update(shapeRoot=.70,shapeTip=.008,shapePower=3.28,
+                          inertiaCarry=.23,followVertical=.41,damping=.195,
+                          followDamping=.095,bendCompliance=.00072,rangeTip=1.02,
+                          tetherSlack=.058,airDrag=6.1,relSpeedMax=5.6,
+                          airFront=.98,ambientWind=0.0,windFlutter=0.0,
+                          jumpRelSpeedMax=3.2)
     # Keep the skirt side loose enough for airy lift and separation.
-    veil['overCloth'].update(margin=.014,backMargin=.022,reach=.40,maxPush=.016,hemBorderPad=.026)
+    veil['overCloth'].update(margin=.013,backMargin=.020,reach=.38,maxPush=.016,hemBorderPad=.024)
     for chain in motion['chains']:
         if chain['name'].startswith(('Lily_Train_', 'Lily_Sash_')):
             _width_samples(chain)
@@ -63,13 +64,13 @@ def apply(profile):
         # like wings during jumps and stream horizontally back during sprints,
         # while staying pushed cleanly outside the moving skirt.
         outer=1-int(chain['name'][-1])/3
-        chain['runResponse'].update(horizontalFollow=.35-.025*outer,spring=.41)
-        chain['immobileVertical']=.44-.015*outer
-        chain['overCloth'].update(margin=.020,edgeMargin=.014,depth=.165,reach=.34,
-                                  maxPush=.022,pushVel=.016,displayMaxPush=.018)
+        chain['runResponse'].update(horizontalFollow=.39-.024*outer,spring=.41)
+        chain['immobileVertical']=.47-.014*outer
+        chain['overCloth'].update(margin=.016,edgeMargin=.011,depth=.155,reach=.32,
+                                  maxPush=.018,pushVel=.014,displayMaxPush=.015)
         for k,node in enumerate(chain['nodes']):
             t=k/(len(chain['nodes'])-1)
-            node['pull']*=.98*(1.-.18*t)
-            node['maxAngle']=[a*(1.+.02*t) for a in node['maxAngle']]
-            node['wind']*=1.30+.22*t
+            node['pull']*=.99*(1.-.18*t)
+            node['maxAngle']=[a*(1.+.01*t) for a in node['maxAngle']]
+            node['wind']*=1.18+.20*t
 

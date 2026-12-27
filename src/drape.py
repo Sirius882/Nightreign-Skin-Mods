@@ -12,13 +12,13 @@ import veil_motion
 CURVES={
     'Fringe': ((.42,.45,.092,.035,.77,10,.008),(.235,.59,.050,.090,.53,21,.062)),
     'Hair': ((.31,.49,.068,.055,.68,15,.018),(.185,.62,.042,.136,.49,32,.110)),
-    'Braid': ((.33,.42,.080,.040,.75,13,.014),(.105,.53,.030,.155,.46,32,.125)),
-    'Back': ((.20,.39,.044,.045,.60,34,.040),(.052,.48,.018,.150,.30,56,.260)),
+    'Braid': ((.34,.425,.085,.039,.76,12,.015),(.112,.55,.034,.160,.47,32,.138)),
+    'Back': ((.23,.41,.052,.046,.65,31,.032),(.072,.52,.024,.160,.36,46,.215)),
     'Veil': ((.46,.355,.119,.035,.79,5,.012),(.215,.483,.065,.090,.59,14,.075)),
-    'Sleeve': ((.24,.40,.062,.055,.55,15,.030),(.082,.50,.024,.140,.33,40,.170)),
-    'Train': ((.24,.36,.056,.056,.52,11,.040),(.072,.44,.022,.132,.26,26,.185)),
-    'Sash': ((.19,.39,.048,.056,.50,15,.032),(.068,.45,.020,.128,.28,38,.175)),
-    'Ribbon': ((.22,.40,.048,.042,.52,18,.024),(.085,.49,.022,.110,.26,42,.165)),
+    'Sleeve': ((.27,.405,.072,.060,.60,13,.022),(.100,.52,.028,.150,.34,34,.140)),
+    'Train': ((.27,.37,.068,.058,.58,9,.032),(.095,.46,.030,.136,.32,21,.150)),
+    'Sash': ((.23,.41,.060,.060,.56,13,.025),(.098,.48,.030,.132,.35,31,.140)),
+    'Ribbon': ((.25,.42,.056,.043,.58,16,.019),(.110,.52,.029,.114,.32,35,.132)),
     'Flowers': ((.42,.43,.089,.028,.74,10,.009),(.265,.51,.062,.072,.55,18,.053)),
     'Charm': ((.275,.48,.06,.12,.58,19,.018),(.19,.57,.042,.17,.48,25,.055)),
 }
@@ -26,10 +26,10 @@ CURVES={
 # acceleration response, idle sway in degrees. Short and long pieces differ.
 RESPONSE={
     'Fringe':(.58,.52,.69,.38,.36,.70), 'Hair':(.50,.555,.66,.44,.43,1.14),
-    'Braid':(.48,.48,.66,.47,.43,.78), 'Back':(.36,.39,.48,.58,.54,1.25),
+    'Braid':(.52,.50,.68,.47,.43,.82), 'Back':(.44,.41,.58,.55,.51,1.16),
     'Veil':(.584,.425,.651,.41,.35,.53),
-    'Sleeve':(.35,.41,.44,.55,.51,1.08), 'Train':(.34,.39,.39,.58,.54,.82),
-    'Sash':(.36,.42,.40,.54,.49,1.05), 'Ribbon':(.32,.43,.44,.58,.52,1.25),
+    'Sleeve':(.39,.41,.47,.55,.51,1.06), 'Train':(.41,.41,.46,.55,.51,.72),
+    'Sash':(.46,.46,.47,.51,.46,.92), 'Ribbon':(.37,.46,.52,.55,.49,1.12),
     'Flowers':(.57,.46,.71,.39,.38,.54), 'Charm':(.49,.53,.64,.49,.44,.61)
 }
 
@@ -102,16 +102,15 @@ def apply(rig):
 
     # Keep the crown out of the shoulder plane. Split at the collar, retaining
     # the original parent, absolute weight curve and the last root link vector.
-    # Keep radii snug so the front braid rests over the left collarbone and
-    # lies cleanly along the bodice/skirt instead of floating in mid-air or
-    # being shoved upward into the chin/mouth.
-    front=plane('FrontDrape','Spine2',[0,1.445,.040],[.10,.10,-.990])
+    # Balance chin/collar clearance with real braid thickness and skirt support
+    # so the front braid neither clips the mouth/bodice/skirt nor floats loosely.
+    front=plane('FrontDrape','Spine2',[0,1.452,.004],[.06,.22,-.973])
     chin_clear=plane('BraidChinClear','Head',[.046,1.498,.028],[.92,-.28,-.26])
-    collar_pad=rig.capsule('LeftClavicle','Spine2',[.064,1.416,.034],[.128,1.402,.030],.034)
-    seam=rig.capsule('LeftYoke','Spine2',[.080,1.365,.006],[.117,1.381,.018],.032)
-    # Guard the skirt flare in pelvis space without pushing the braid off the skirt.
-    pleat=plane('FrontPleat','Pelvis',[.155,1.05,-.055],[.04,.14,-.989])
-    rear=plane('BackDrape','Spine2',[0,1.455,.122],[0,.21,.978])
+    collar_pad=rig.capsule('LeftClavicle','Spine2',[.062,1.424,.020],[.126,1.405,.020],.044)
+    seam=rig.capsule('LeftYoke','Spine2',[.080,1.365,-.017],[.117,1.381,-.003],.044)
+    # Guard the skirt flare in pelvis space without pushing the tip off the skirt.
+    pleat=plane('FrontPleat','Pelvis',[.155,1.05,-.164],[-.085,.50,-.873])
+    rear=plane('BackDrape','Spine2',[0,1.455,.134],[0,.245,1])
     behind=plane('BackHem','Spine1',[0,1.10,.103],[0,0,1])
     # The long ties are fast enough to slip between discrete skirt pads.
     # Use two continuous tangents and let overCloth resolve individual pleats.
@@ -141,7 +140,7 @@ def apply(rig):
         legs.append(tag+'Calf')
     body=torso+['NeckBase']+rig.arms
     full=body+legs
-    ramp=plane('ShoulderRamp','Spine2',[.09,1.430,.022],[.22,.42,-.88])
+    ramp=plane('ShoulderRamp','Spine2',[.09,1.442,.006],[.15,.72,-.68])
     # The braid sees the dressed arm. Other chains still use skin radius.
     dressed=body.copy()
     for key in ('LUpperArm','LForearm','LPalm'):
@@ -180,14 +179,14 @@ def apply(rig):
         elif cat=='Sleeve':ch['colliders']=full
         if cat in ('Lace','Train','Sash','Braid','Back','Sleeve'):
             ch['overCloth']=dict(cloth='lily-skirt',
-                margin=.020 if cat=='Sleeve' else .004 if cat=='Braid' else .012,
-                depth=.165 if cat=='Sleeve' else .135,
-                reach=.34 if cat=='Sleeve' else .235,
-                maxPush=.022 if cat=='Sleeve' else .012 if cat=='Braid' else .015,
+                margin=.016 if cat=='Sleeve' else .012,
+                depth=.155 if cat=='Sleeve' else .135,
+                reach=.32 if cat=='Sleeve' else .235,
+                maxPush=.018 if cat=='Sleeve' else .015,
                 midSample=True,
-                edgeMargin=.014 if cat=='Sleeve' else .003 if cat=='Braid' else .006,
-                pushVel=.016 if cat=='Sleeve' else .012,
-                displayMaxPush=.018 if cat=='Sleeve' else .008 if cat=='Braid' else .010)
+                edgeMargin=.011 if cat=='Sleeve' else .006,
+                pushVel=.014 if cat=='Sleeve' else .015,
+                displayMaxPush=.015 if cat=='Sleeve' else .010)
         if cat=='Lace':
             ch.update(collisionIterations=4,fixedStepContact=False,windPhase=phase,
                 idleMotion=dict(swayAmp=[.6205,.119,.85],swayHz=[.31,.193,.247],
@@ -229,7 +228,7 @@ def apply(rig):
                 a=angle*1.01*(1-.258*t)+2.73*(1.-t)
                 n.update(radiusBegin=.0095,radiusEnd=.0095,maxAngle=[a,a],pull=pull*1.025*(1+.035*t))
             if cat in ('Braid','Back'):
-                rad=([.013,.015,.018,.018,.015,.014,.016] if cat=='Braid' else
+                rad=([.013,.016,.020,.023,.028,.029,.027] if cat=='Braid' else
                      [.037,.034,.031,.029,.034,.062,.078])[j]
                 if cat=='Back' and j<2:n['maxAngle']=[[43.,43.],[39.,39.]][j]
                 n.update(radiusBegin=rad,radiusEnd=rad)
@@ -268,8 +267,8 @@ def weave(motion):
     surface='Lily_Veil_771_0' not in table
     sections=[] if surface else [('Veil_771',7,.81,1.105,.39,.22)]
     for prefix,columns,minimum,maximum,strength,damp in [*sections,
-        ('Sleeve_547',7,.83,1.09,.52,.24),
-        ('Sleeve_659',7,.83,1.09,.52,.24)]:
+        ('Sleeve_547',7,.83,1.06,.59,.26),
+        ('Sleeve_659',7,.83,1.06,.59,.26)]:
         keys=[f'Lily_{prefix}_{i}' for i in range(columns)]
         assert len({len(table[k]['nodes']) for k in keys})==1
         groups.append(dict(chains=keys,startNode=0,minRatio=minimum,maxRatio=maximum,
