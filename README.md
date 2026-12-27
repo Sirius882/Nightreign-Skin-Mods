@@ -17,7 +17,7 @@
    - 按 `1720000 + 100 * hero + (slot + 1)` 重写 `<Prefix>-<model>.json` 与 `expressions/<tag>-morph.bin`（偏移 `0x90` 处的 10 个小端 `uint32`）。
    - 安全合并 `config.toml` 的 `[[profiles]]`（含精确 `sha256`）与 `expressions/faces.tsv`（UTF-8 无 BOM + CRLF，不改动共用的 `events.tsv`）。
    - 若存在 `WardrobePanel\WardrobePanel\expressions\menu.tsv`，一并登记 15 表情切换菜单。
-   - 若检测到旧版 `v1` 缺失材质且 `glow=false`，会打印警告提示重新导入新版完整目录。
+   - 若检测到旧版缺失材质且 `glow=false`，会打印警告提示重新导入新版完整目录。
 
 ## 手动迁移说明
 

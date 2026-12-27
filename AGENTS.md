@@ -67,7 +67,7 @@
 
 25. **检查额外衣物层。** 51048 按正常流程保存并返回桌面，964 次有效实机采样，无表情停用。先在每五帧取一帧的四套离线轨迹中，按 am 蒙皮三角形和 hd、bd、lg 交线查头纱与其他衣片。偏头加速时第 415 帧头纱两侧 771 外列与上臂重叠，345 帧 870 左右邻列靠近活动袖边。前垂带 399 第 448 帧末节单步 123.1 mm。该检查另于双辫与躯干检查，尚未模拟运行时的 overCloth。后续不加武器碰撞约束。
 
-26. **织物版单卡更新。** [retint_veil.py](src/retint_veil.py) 能独立从 PMX 生成织物贴图并同原四件套比对，--publish-local 仅更新工程。按用户确认，正常保存退出并移除本项目运行时条目，启动器旧莉莉移至回收站，仅选 dist/dynamic/莉莉·精调 导入一套。窗口显示自制皮肤 1/10，约 130.1 MB，仍分配 7900。通过安装脚本恢复动效及表情，实际 8 个部件文件与启动器清单相符，四个 decoded 几何同第六轮，D、E、N 三张头纱贴图分别匹配织物版，am 源包 SHA-256 前 12 位 9ec1dc62d56d。10 个英雄、15 个表情和共用 7900 仍在。未手动改动启动器索引。
+26. **织物版单卡更新。** [retint_veil.py](src/retint_veil.py) 能独立从 PMX 生成织物贴图并同原四件套比对，--publish-local 仅更新工程。按用户确认，正常保存退出并移除本项目运行时条目，启动器旧莉莉移至回收站，仅选 dist/dynamic/莉莉 导入一套。窗口显示自制皮肤 1/10，约 130.1 MB，仍分配 7900。通过安装脚本恢复动效及表情，实际 8 个部件文件与启动器清单相符，四个 decoded 几何同第六轮，D、E、N 三张头纱贴图分别匹配织物版，am 源包 SHA-256 前 12 位 9ec1dc62d56d。10 个英雄、15 个表情和共用 7900 仍在。未手动改动启动器索引。
 
 27. **头纱实机对照。** 34488 进入相同单人圆桌，启动器共用 7900 直接生效。圆桌起点向左两段看暗处近景，第三段后向桌边一步，向前两段再向右一段看侧光。用 3840 × 2160 游戏窗口同尺寸、无调色裁片对照，原头顶至耳后的高光明显收窄，星饰、织带、蕾丝和淡紫色渐变保留。两帧同一 17 × 24 像素局部，按 0.2126、0.7152、0.0722 加权显示码值的中位数 84.3 → 34.0，附近肩部对照约 207.8 → 208.5。姿态与灯光有差异，不能把这个比值当作材质反射率。
 
@@ -99,7 +99,7 @@
 
 41. **实际导出权重与肩部支撑复测。** 新旧 5050 包 61 张 DDS 逐字节相同，四件顶点、法线、UV、面索引和全部 556 个绑定世界矩阵均保持一致。仅 AM 的头纱与对应描边共 4,907 个顶点的骨索引或权重调整。表情文件哈希未变。重新回读后筛选 79 组支撑与 110 组细调。细调 85 取整后增加左右短肩垫和衣袖厚度，头部影响在向下 302 mm 内平稳过渡至上身。2,880 帧中 771、870 和 909 均未与上臂、袖子、躯干、衣身、裙摆出现交线，两辫通过，长摆单边增长峰值 26.24 mm。静态横移末段漂移 <0.00001 mm。该结论只指本地测试轨迹，尚不代表游戏内结果。
 
-42. **布面版单卡换装。** 经确认后先用 `dynamic_install.py remove` 撤下旧版莉莉映射，`stage_surface.py temp/surf85.json --publish-local` 验证模型、贴图、骨序和表情再更新本地成品。启动器内移除旧卡至 0/10，选择含 parts 的 `dist/dynamic/莉莉·精调` 目录重新导入，回到 1/10。索引仅有模型 7900、来源 5050、四个部件，`share_all 1` 的共用预设仍是 7900。`install` 回读通过，10 职业和 15 表情保留。新布面初始配置哈希前缀 8d6e5318f106，219 根链、100 根裙、84 根头纱。后续只调材质动力学参数时用 `retune.py --publish-local` 和 `dynamic_install.py update-motion`，无需再次导入。
+42. **布面版单卡换装。** 经确认后先用 `dynamic_install.py remove` 撤下旧版莉莉映射，`stage_surface.py temp/surf85.json --publish-local` 验证模型、贴图、骨序和表情再更新本地成品。启动器内移除旧卡至 0/10，选择含 parts 的 `dist/dynamic/莉莉` 目录重新导入，回到 1/10。索引仅有模型 7900、来源 5050、四个部件，`share_all 1` 的共用预设仍是 7900。`install` 回读通过，10 职业和 15 表情保留。新布面初始配置哈希前缀 8d6e5318f106，219 根链、100 根裙、84 根头纱。后续只调材质动力学参数时用 `retune.py --publish-local` 和 `dynamic_install.py update-motion`，无需再次导入。
 
 43. **第九轮实机。** 44156 的 STARTUP_READY 三项成功、56 个配置，单人圆桌 403 个物理骨均被持有。重新解包启动器 7900 的 308,927 面复测 2,880 帧，结果与构建区一致。首轮布面版相比两段、三段链版已抑制落地后越过头顶的反弹。右侧视角以发际附近蓝发和最远粉色下摆做二维抽样，头部下沉最深后约 150 ms 布尾才升到最高，连线仍在水平下方约 18°。不过跑动和换向时两片长布仍过度跟随上身。高 shapeRoot 配合小 shapePower 把回形力延伸到中段，还要调空气阻力、回形衰减和阻尼。不要只按落地峰值选版本。
 
@@ -113,7 +113,7 @@
 
 48. **转身与整段收摆。** 第十一轮 52672 已在实际游戏启动，单人圆桌持有 403 根。旧卡未增加，当前参数哈希前缀 a1ed1ec888ad。相同的持续按键折返与起跳下，身体先转、长摆随后的进退形成分开的弧线。相对第十轮，立跳时上卷区域已经往中段分散。原速观感优先，保留两片各自回落。固定后视角 7.7 秒、363 帧的区域跟踪中，左右布尾相对发饰的 5% 到 95% 位移跨度分别约 14.1 和 9.75 像素，两片相互间约 9.03 像素。高速离线模型仍有少量袖侧擦碰，按用户偏好记录即可。
 
-49. **布面版收尾。** `dist/dynamic` 的实机、蒙皮、待机、双层布面和惯性报告绑定配置哈希 a1ed1ec888ad。最后一轮 52672 四件骨序通过，285 次物理采样全部生效，最后记录 17,005 个物理帧，未报告姿态写入拒绝或表情停用，自动触发「无聊」「基础」。双向常规与高速共 2,880 帧，两辫零换侧。常规无头纱与躯干、手臂、袖子、裙面交线，高速时袖侧偶有擦碰。正面、背面和侧面待机三段共 1,305 帧，双袖、辫子、发束、裙边与头纱均有相对运动。原速演示 1,361 帧，对照剪辑 2,006 帧，均为 60 fps，无黑帧或时间戳间断。自制区仅一张「莉莉·精调」，只保留一套备份。临时试验录制和中间包在成品校验后清理，无需复用。
+49. **布面版收尾。** `dist/dynamic` 的实机、蒙皮、待机、双层布面和惯性报告绑定配置哈希 a1ed1ec888ad。最后一轮 52672 四件骨序通过，285 次物理采样全部生效，最后记录 17,005 个物理帧，未报告姿态写入拒绝或表情停用，自动触发「无聊」「基础」。双向常规与高速共 2,880 帧，两辫零换侧。常规无头纱与躯干、手臂、袖子、裙面交线，高速时袖侧偶有擦碰。正面、背面和侧面待机三段共 1,305 帧，双袖、辫子、发束、裙边与头纱均有相对运动。原速演示 1,361 帧，对照剪辑 2,006 帧，均为 60 fps，无黑帧或时间戳间断。自制区仅一张「莉莉」，只保留一套备份。临时试验录制和中间包在成品校验后清理，无需复用。
 
 50. **整合包更新后重挂。** 13:07 的更新保留了莉莉文件和共用卡。用 `dynamic_install.py update-motion` 回读新 regulation（bc5d75695532）、400 个自制与 40 个参考部件映射后，仅恢复 config.toml 的一个 profile 及 faces.tsv 的 27 行。共 61 个 profile，10 名英雄、15 个表情，7900 仍为唯一的自制卡。未替换整合包其他配置或增加备份。
 
@@ -135,7 +135,7 @@
 
 59. **换卡前的完整蒙皮复核。** 用户已在启动器删除旧卡，索引回读为 0。旧莉莉动效和表情文件仍在，确认哈希后用 remove 撤下这份旧注册。带 --limb-roll 再验整套蒙皮与动作报告，通过后用 --publish-local 写入工程。成品配置 cfdc2dade10a，四肢 16 根辅助骨的父权重等价检查通过。沿用唯一的 physics-baseline。
 
-60. **用启动器重新导入完整蒙皮。** 2.8.2 测试版 7 从 `dist/dynamic/莉莉·精调` 选择包含 parts 的目录，导入四个部件，界面与索引均从 0 回到 1 份。来源 5050 分配到 7900，`share_all 1` 的原共用预设保留。`dynamic_install.py install` 按实装四件重新核对骨序和映射，10 个职业、15 个表情，配置清单 61 项。
+60. **用启动器重新导入完整蒙皮。** 2.8.2 测试版 7 从 `dist/dynamic/莉莉` 选择包含 parts 的目录，导入四个部件，界面与索引均从 0 回到 1 份。来源 5050 分配到 7900，`share_all 1` 的原共用预设保留。`dynamic_install.py install` 按实装四件重新核对骨序和映射，10 个职业、15 个表情，配置清单 61 项。
 
 61. **从实机矩阵确认扭转辅助骨。** 进程 45356 的原生插件加载 62 项，未跳过配置。在单人圆桌直接穿戴 1720601，四件各 556 骨，403 根物理骨有实际输入。`standing_check.py` 现按原始游戏缓存验证进程、帧和矩阵，保留校正骨的接管标志、相对父骨旋转及逆绑定误差。第 23 帧部件 2 与 5 的 16 根目标骨均被接管，相对父骨转角范围约 0.68° 至 12.12°，四件逆绑定最大误差 0.00152 mm 以内。实装解包确认 lg 权重实际覆盖 16 根、hd 覆盖其中 4 根。只用旧快照回放会重定位枢轴，不能证明实装。实装回读的四组 2,880 帧离线轨迹也通过。
 
@@ -165,14 +165,14 @@ FFmpeg 的采集源使用 `gfxcapture=window_exe='(?i)^nightreign[.]exe$':captur
 
 - **皮肤包与导入。** 支持文件夹或 `.zip`（`.7z`、`.rar` 需先解压）；只有 `parts/` 下的部件是必需的。部件号为任意四位数字，导入后改用自制格子编号；同文件夹同编号为一套，编号或文件夹不同则拆成多套供选择。同时有 `_m_` 和 `_f_` 时取 `_m_`，缺失 `_l` 时使用高精度模型，所有英雄均可穿。不会导入 `regulation.bin`、特效、动作、文本、声音和自制着色器。联机时队友须导入同一皮肤包才可见，更新后队友需重导。
 - **自制格子数量。** 2.8.2 beta7 共 10 格，**之后的版本扩至 30 格**。本项目实装环境记录为 2.8.2 测试版 7，且 [dynamic_install.py](src/dynamic_install.py) 目前仍按 `7900–7909`（10 格、400 项 `regulation.bin` 映射）校验；升级到 30 格版本后若使用 7910 及以上槽位，需同步核查槽位范围与校验逻辑。
-- **`skin.json`（2.8.2 beta7 之后的版本开放）。** 可选，UTF-8，放在皮肤包最外层或各套子文件夹（每套取最近一份）。支持 `name`（皮肤名，最多 40 字，默认文件夹名）、`parts.<部件>.name`（部件名，最多 16 字，默认头部/身体/手臂/腿部）和 `parts.<部件>.removable`（外观面板可脱下，默认 `false`；`bd` 不可脱下，脱下后不补身体，需先确认 `bd` 无缺口）。导入提示「skin.json 有误」时会写出行号或部件，有误项不生效但皮肤仍可导入。2026-12-25 已在 [莉莉·精调/skin.json](dist/dynamic/莉莉·精调/skin.json) 配置中文部件名（注意与启动器内部清单 `Skins/daniya/skin.json` 的 `files` 格式区分）；经实体渲染核查前裙中片位于 `am`（`Lily_Veil`）内，脱下 `am` 会暴露骨盆缺口，故 `hd`、`am`、`lg` 均显式保持 `removable: false`。
+- **`skin.json`（2.8.2 beta7 之后的版本开放）。** 可选，UTF-8，放在皮肤包最外层或各套子文件夹（每套取最近一份）。支持 `name`（皮肤名，最多 40 字，默认文件夹名）、`parts.<部件>.name`（部件名，最多 16 字，默认头部/身体/手臂/腿部）和 `parts.<部件>.removable`（外观面板可脱下，默认 `false`；`bd` 不可脱下，脱下后不补身体，需先确认 `bd` 无缺口）。导入提示「skin.json 有误」时会写出行号或部件，有误项不生效但皮肤仍可导入。2026-12-25 已在 [莉莉/skin.json](dist/dynamic/莉莉/skin.json) 配置中文部件名（注意与启动器内部清单 `Skins/daniya/skin.json` 的 `files` 格式区分）；经实体渲染核查前裙中片位于 `am`（`Lily_Veil`）内，脱下 `am` 会暴露骨盆缺口，故 `hd`、`am`、`lg` 均显式保持 `removable: false`。
 - **布料。** 游戏自带布料随部件一起导入，须保留 `.partsbnd.dcx` 内的 `*_c.hkx`、`*_c.clm2`、`*.anibnd`；改动布料部分的顶点或骨骼后需重做 `*_c.hkx`。本项目动态版由 [Dynamic.cs](src/Parts/Dynamic.cs) 写入条目 400（`.anibnd` 内 `skeleton.hkx`），并在带布料部件写入 700（`*_c.clm2`）和 900（`*_c.hkx`），运行时物理另依赖 `SponsorPose`；旧普通版打包器移除了布料与动画文件。
 - **材质与发光。** 皮肤包可在 `material/` 放入部件用到的 `.matbin` 或 `*.matbinbnd.dcx`。`.flver` 材质文件名须与 `.matbin` 一致（长度 6–96 字符），每套最多 64 份、单份不超过 1 MB，着色器限原版部件使用的种类，不同皮肤包重名互不影响；提示「部分材质无法使用」时检查文件名长度和着色器。发光使用 `C[AMSN]_Glow`（布料用 `C[AMSN]_Glow_cloth`），可用上游 [make_matbin.py](https://github.com/aa903061825/NightreignModSource/blob/main/workshop/tools/make_matbin.py)（`--color`、`--strength` 从 `0.01–0.06` 起试、`--halo` 默认 `0.2`、`--cloth`）生成，或用 WitchyBND 编辑 `C_AMSN__Glow_snp_0_color_1`、`C_AMSN__Glow_snp_0_float_1`、`g_GlowScale`、`GXFT_Emissive`；贴图通道依次为 `C_AMSN__Glow_snp_Texture2D_2_AlbedoMap_0`、`C_AMSN__Glow_snp_Texture2D_0_MetallicMap_0`、`C_AMSN__Glow_snp_Texture2D_7_NormalMap_4`、`C_AMSN__Glow_snp_Texture2D_1_EmissiveMap`（放部件自己的 `.tpf`，黑色不发光，顶点格式同 `C[AMSN]`）。2026-12-25 已通过 [matbin.py](src/matbin.py) 和 [restyle_materials.py](src/restyle_materials.py) 将本地成品包迁移至自带材质 `material/Lily_Fill_Glow.matbin`（维持 `float_1=0.8`、白光、`g_GlowScale.w=0.05`）与 `material/Lily_Hair_Glow.matbin`（保留 `g_GlowScale.w=0.6` 柔光，改为白光 `color_1=1` 与 `float_1=0.10`，`HAIR_GAIN=1.50`），并重烘 `Lily_Bangs_E`、`Lily_Hair_E`、`Lily_Braid_E` 消除原借用 `C[c4670]_Horn_em` 造成的 11.8%–16.7% 高光裁切与花瓣偏青问题。
-- **待重导与运行态补记（2026-12-25）。** 2026-12-25 13:05 已通过启动器将 `lighting.revision=5` 的 [莉莉·精调](dist/dynamic/莉莉·精调/)（含 `parts/`、`material/` 与 `skin.json`）重新导入 7900 槽，证实新版 2.8.2 启动器已同时支持 `material/` 与 `skin.json`。随后已让 [dynamic_install.py](src/dynamic_install.py)、[lighting.py](src/lighting.py) 和 [Program.cs](src/Parts/Program.cs) 按 `user-skins.json` 的 `materials` 键映射校验 `<key>.matxml`、`materials\<key>.matbin`、`glow=true`、`partInfo` 及 200 号 FLVER 的 `.decoded` 几何等价性，并执行 `install` 与 `check` 补回 `config.toml` 和 `expressions/faces.tsv` 注册（`Pending: []`，`Verified 7900 10 heroes, 15 expressions, profiles: 63`）。尚待进游戏实机确认自带 `.matbin`（白花与粉紫发梢高光）及 403 根物理骨表现。另已修正 [dynamic_build.py](src/dynamic_build.py) 的源模型路径为 `model_materials/莉莉/莉莉.pmx`。
+- **待重导与运行态补记（2026-12-25）。** 2026-12-25 13:05 已通过启动器将 `lighting.revision=5` 的 [莉莉](dist/dynamic/莉莉/)（含 `parts/`、`material/` 与 `skin.json`）重新导入 7900 槽，证实新版 2.8.2 启动器已同时支持 `material/` 与 `skin.json`。随后已让 [dynamic_install.py](src/dynamic_install.py)、[lighting.py](src/lighting.py) 和 [Program.cs](src/Parts/Program.cs) 按 `user-skins.json` 的 `materials` 键映射校验 `<key>.matxml`、`materials\<key>.matbin`、`glow=true`、`partInfo` 及 200 号 FLVER 的 `.decoded` 几何等价性，并执行 `install` 与 `check` 补回 `config.toml` 和 `expressions/faces.tsv` 注册（`Pending: []`，`Verified 7900 10 heroes, 15 expressions, profiles: 63`）。尚待进游戏实机确认自带 `.matbin`（白花与粉紫发梢高光）及 403 根物理骨表现。另已修正 [dynamic_build.py](src/dynamic_build.py) 的源模型路径为 `model_materials/莉莉/莉莉.pmx`。
 
 #### 启动器自制皮肤注册表实测格式（`EldenNR.UserSkins.v1`，2026-12-25）
 
-导入 [莉莉·精调](dist/dynamic/莉莉·精调/) 后，从 `E:\NRChimi\Launcher\App\Data\Skins\_user\` 实测读取到的完整落盘结构如下：
+导入 [莉莉](dist/dynamic/莉莉/) 后，从 `E:\NRChimi\Launcher\App\Data\Skins\_user\` 实测读取到的完整落盘结构如下：
 
 - **目录布局**
   - `user-skins.json`：注册表主文件（`schema: "EldenNR.UserSkins.v1"`）。
@@ -199,7 +199,7 @@ FFmpeg 的采集源使用 `gfxcapture=window_exe='(?i)^nightreign[.]exe$':captur
 
 在 E:\NRskin 中运行 `python -B -X utf8 src\dynamic_install.py check`，只读检查启动器文件和运行时数据。若更新整合包后配置丢失，先用 `plan` 查看差异，核实卡片和编号，再用 `install` 补齐。若要移除或重新分配自制槽，先在游戏关闭时用 `remove` 移除莉莉专属配置，再到启动器管理皮肤。该操作会保留其他配置。检测到文件被其他人改动时脚本会停止。
 
-完整重建可用 `python -B -X utf8 src\dynamic_build.py --slot 7900`。重建不会更新启动器已安装的四件套。选择 [动态版文件夹](dist/dynamic/莉莉·精调/) 执行导入，编号以启动器分配为准。中间数据放在 temp。单改动态可以直接使用 retune.py。重建需要下文所列的本机依赖及姿态插件的标准输入骨架。普通版使用通用材质 `C[AMSN].matxml`；动态版（本地 `lighting.revision=5`）除 `Lily_Star` 保留 `C[AMSN].matxml` 外，其余网格使用随包 `material/` 下的自制 `Lily_Fill_Glow.matbin`（与 `Bangs`、`Hair`、`Braid` 使用的 `Lily_Hair_Glow.matbin`，着色器均为 `C[AMSN]_Glow.spx`），并包含 8 个 `Ink*` 描边网格，未附加达妮娅的双形态或玻璃透明层。
+完整重建可用 `python -B -X utf8 src\dynamic_build.py --slot 7900`。重建不会更新启动器已安装的四件套。选择 [动态版文件夹](dist/dynamic/莉莉/) 执行导入，编号以启动器分配为准。中间数据放在 temp。单改动态可以直接使用 retune.py。重建需要下文所列的本机依赖及姿态插件的标准输入骨架。普通版使用通用材质 `C[AMSN].matxml`；动态版（本地 `lighting.revision=5`）除 `Lily_Star` 保留 `C[AMSN].matxml` 外，其余网格使用随包 `material/` 下的自制 `Lily_Fill_Glow.matbin`（与 `Bangs`、`Hair`、`Braid` 使用的 `Lily_Hair_Glow.matbin`，着色器均为 `C[AMSN]_Glow.spx`），并包含 8 个 `Ink*` 描边网格，未附加达妮娅的双形态或玻璃透明层。
 
 只需复查时，清空 temp 后先运行 `python -B -X utf8 src\dynamic_install.py check` 即可回读已安装四件。随后运行 `python -B -X utf8 src\verify_drape.py --workers 4 --output temp/drape.json`，自动从回读文件解出蒙皮并执行两档速度、两方向共 2,880 帧。无需依赖特定历史候选、缓存或录像。[物理链测试](src/motion_check.py) 只含 219 根链骨，另外用 [布片测试](src/cloth_check.py) 核对两层面料。调用完整构建时默认使用双片布面。原串行骨架升级脚本只用于旧版迁移。
 
