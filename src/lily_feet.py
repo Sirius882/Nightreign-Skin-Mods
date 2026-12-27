@@ -608,31 +608,46 @@ def fit_boots_over_feet(model, boot_tris, foot_pos, *, toe_extend: float = 0.22,
 
 
 def compute_footwear_params(foot_pos, boot_pos, lily_model, scale: float):
-    """Compute SponsorPose footwear offsets and barefoot ankle pitch from Lily's mesh."""
-    pitches, rot_sole_ys = [], []
+    """Compute SponsorPose footwear offsets and barefoot ankle pitch from Lily's mesh.
+
+    In-game verification on Lily (`PoseRetarget-v34`) showed positive `bare.footPitch`
+    rotates the foot plantar (toes down) around L_Foot, matching the opposite sign of
+    right-handed +X dorsiflexion. Sweep physical dorsiflexion angles to level heel,
+    ball, and toes within 1 mm, then negate `footPitch` for SponsorPose.
+    """
+    best_pitches, flat_ys = [], []
     for nm, sgn in (('左足首', 1.0), ('右足首', -1.0)):
         bone = next(b for b in lily_model.bones if b.name == nm)
-        fp = foot_pos[(foot_pos[:, 0] * sgn > 0.2) & (foot_pos[:, 1] < 2.2)]
-        ball = fp[(fp[:, 2] > -0.45) & (fp[:, 2] < -0.05)]
-        heel = fp[(fp[:, 2] > 0.85) & (fp[:, 2] < 1.35)]
-        by_pt = ball[int(np.argmin(ball[:, 1]))]
-        hy_pt = heel[int(np.argmin(heel[:, 1]))]
-        deg = float(np.degrees(np.arctan2(hy_pt[1] - by_pt[1], hy_pt[2] - by_pt[2])))
-        pitches.append(deg)
-        th = np.radians(deg)
-        dy = by_pt[1] - bone.pos[1]
-        dz = by_pt[2] - bone.pos[2]
-        rot_sole_ys.append(float((bone.pos[1] + dy * np.cos(th) - dz * np.sin(th)) * scale))
-    pitch_deg = round(float(np.mean(pitches)), 1)
-    # Leveling the bare foot around the ankle places ball and heel together at rot_sole_y;
-    # bareOffset drops the leveled sole cleanly onto ground (y=0).
-    bare_offset = -round(float(np.mean(rot_sole_ys)), 4)
+        ay, az = float(bone.pos[1]) * scale, float(bone.pos[2]) * scale
+        fp = foot_pos[(foot_pos[:, 0] * sgn > 0.2) & (foot_pos[:, 1] < 1.8)] * scale
+        best_deg, best_diff, best_y = 0.0, 1e9, 0.0
+        for deg in np.linspace(15.0, 35.0, 81):
+            th = np.radians(deg)
+            dy = fp[:, 1] - ay
+            dz = fp[:, 2] - az
+            ry = ay + dy * np.cos(th) - dz * np.sin(th)
+            rz = az + dy * np.sin(th) + dz * np.cos(th)
+            heel_m = (rz > az - 0.03)
+            ball_m = (rz < az - 0.11)
+            if not (heel_m.any() and ball_m.any()):
+                continue
+            hy = float(ry[heel_m].min())
+            by = float(ry[ball_m].min())
+            diff = abs(hy - by)
+            if diff < best_diff:
+                best_diff = diff
+                best_deg = float(deg)
+                best_y = 0.5 * (hy + by)
+        best_pitches.append(best_deg)
+        flat_ys.append(best_y)
+    phys_deg = round(float(np.mean(best_pitches)), 1)
+    bare_offset = -round(float(np.mean(flat_ys)), 4)
     return {
         'part': 'lg',
         'wornOffset': 0.0,
         'worn': {'footPitch': 0.0, 'toePitch': 0.0, 'toeFollow': 0},
         'bareOffset': bare_offset,
-        'bare': {'footPitch': pitch_deg, 'toePitch': -round(pitch_deg * 0.25, 1), 'toeFollow': 1},
+        'bare': {'footPitch': -phys_deg, 'toePitch': 0.0, 'toeFollow': 1},
     }
 
 
