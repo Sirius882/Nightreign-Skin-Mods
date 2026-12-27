@@ -1,6 +1,17 @@
 {
   "name": "莉莉·丝袜脚",
   "parts": {
+    "hd": {
+      "name": "裙装与双袖",
+      "removable": false
+    },
+    "bd": {
+      "name": "面容发辫与身体"
+    },
+    "am": {
+      "name": "头纱裙片与星饰",
+      "removable": false
+    },
     "lg": {
       "name": "丝袜脚",
       "removable": false

@@ -28,7 +28,7 @@
       "am",
       "lg"
     ],
-    "imported": "2026-12-27T09:21:24.464946+00:00",
+    "imported": "2026-12-27T09:30:40.378884+00:00",
     "files": [
       {
         "name": "hd_m_7900.partsbnd.dcx",
@@ -437,14 +437,14 @@
       0.6
     ]
   },
-  "verified": "2026-12-27T17:22:14.783198+08:00",
-  "profileCount": 65,
+  "verified": "2026-12-27T17:31:17.725968+08:00",
+  "profileCount": 66,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {
     "Lily-7900.json": "352ea854d0a03adcf05b3e6bbbfe37042046edd96ae6085bac6948f71d807bcf",
     "expressions/lily-morph.bin": "3d597292d662d6df13310e2ca4040881e8f0e318fa8bb39dd2e8cc91ac02fbda",
-    "expressions/faces.tsv": "94ec31ccf73878f67372e813d394ddbdadf24b7da13e2d0cccb5195a43420ce4",
-    "config.toml": "9220fdd7db9a9c0b3add911b1fd1f2229044dc772bd551a705ab745dc34f40df",
+    "expressions/faces.tsv": "2d1959e6c7d9486367b8cbab67e10104a86daef52d92f0b90417eb450b8bd363",
+    "config.toml": "c8acf9b0109f77cd01912a89fa921c8dccf02ec295761a272c40578d3e05e859",
     "expressions/events.tsv": "4357bbadb18a8993b8b1860c39d0aa6087fa9f0e6f801d4829b2b6a628572a54"
   },
   "scope": "Static readback only. Does not verify in-game plugin activation."

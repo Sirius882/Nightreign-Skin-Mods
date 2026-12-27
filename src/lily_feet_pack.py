@@ -1,10 +1,16 @@
-"""Pack, verify, and deploy Lily's companion lg-only stocking feet slot (7904).
+"""Pack, verify, and deploy Lily's companion full-set stocking-feet slot (7904).
 
 7900 (Lily Grace / 莉莉·精调) carries Down (no feet) in bd and Shoes in lg.
-7904 (莉莉·丝袜脚) carries ONLY StockingFoot + InkStockingFoot in lg using the
-exact same 556-bone skeleton and lg bone order as 7900, so switching the leg
-slot in WardrobePanel makes boots and stocking feet strictly mutually exclusive
-without touching regulation.bin.
+7904 (莉莉·丝袜脚) reuses 7900's exact hd/bd/am (no feet in bd) and carries
+StockingFoot + InkStockingFoot in lg using the exact same 556-bone skeleton
+and part bone orders as 7900.
+
+Making 7904 a complete 4-part set (["hd", "bd", "am", "lg"]) ensures:
+1. WardrobePanel lists 莉莉·丝袜脚 in 单件替换 -> 短靴 so boots and stocking
+   feet are swapped in lg and strictly mutually exclusive (no regulation.bin edit).
+2. Selecting 莉莉·丝袜脚 directly at the top outfit bar shows full Lily wearing
+   her sheer stocking feet (with matching SponsorPose physics & expressions)
+   instead of falling back to the vanilla hero.
 """
 from __future__ import annotations
 
@@ -14,11 +20,20 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import struct
 import subprocess
+import tomllib
 import numpy as np
 
-from dynamic_build import ART, BASE, DEST, EXPORT, GEO, NATIVE, PARTS, SMITH, WORK, digest, run
-from lighting import FILL_FLOAT_1, FILL_GLOW_SCALE, HAIR_MATERIAL, MATERIAL
+from dynamic_build import ART, BASE, DEST, EXPORT, GEO, NATIVE, PARTS, POSE, WORK, digest, run
+from lighting import (
+    FILL_FLOAT_1,
+    FILL_GLOW_SCALE,
+    HAIR_FLOAT_1,
+    HAIR_GLOW_SCALE,
+    HAIR_MATERIAL,
+    MATERIAL,
+)
 from matbin import glow_matbin
 
 USERSKINS = NATIVE.parents[1] / "Skins/_user"
@@ -27,15 +42,23 @@ FEET_DEST = DEST / "feet"
 FEET_DIR = FEET_DEST / "莉莉·丝袜脚"
 FEET_EXPORT = FEET_DIR / "parts"
 FEET_MAT_DIR = FEET_DIR / "material"
+FEET_POSE_DIR = FEET_DEST / "pose-retarget"
 FEET_CHECK = WORK / "feet_check"
 FEET_MODEL = 7904
 FEET_SOURCE = 5054
 FEET_SLOT = 4
-FEET_MAT_KEY = "l7904fillglow0"
+FEET_FILL_KEY = "l7904fillglow0"
+FEET_HAIR_KEY = "l7904hairglow0"
+FEET_PROFILE_NAME = f"Lily-Feet-{FEET_MODEL}"
+FEET_MORPH_NAME = "lily-feet"
+FEET_MORPH_FILE = "expressions/lily-feet-morph.bin"
 FEET_NAME = "莉莉·丝袜脚"
 FEET_META = {
     "name": FEET_NAME,
     "parts": {
+        "hd": {"name": "裙装与双袖", "removable": False},
+        "bd": {"name": "面容发辫与身体"},
+        "am": {"name": "头纱裙片与星饰", "removable": False},
         "lg": {"name": "丝袜脚", "removable": False},
     },
 }
@@ -124,8 +147,8 @@ def _spec_file() -> Path:
         "HairMaterial": HAIR_MATERIAL,
         "FillStrength": FILL_FLOAT_1,
         "FillHalo": list(FILL_GLOW_SCALE),
-        "HairStrength": 0.10,
-        "HairHalo": [1.0, 1.0, 1.0, 0.6],
+        "HairStrength": HAIR_FLOAT_1,
+        "HairHalo": list(HAIR_GLOW_SCALE),
         "HairAtlases": [],
         "UnchangedAtlases": [],
         "MetalAtlases": [],
@@ -137,6 +160,81 @@ def _spec_file() -> Path:
     return path
 
 
+def _body_spec_file() -> Path:
+    spec = {
+        "Prefix": "Lily",
+        "Carrier": "LilyMeshCarrier",
+        "Model": "5050",
+        "FillMaterial": MATERIAL,
+        "HairMaterial": HAIR_MATERIAL,
+        "FillStrength": FILL_FLOAT_1,
+        "FillHalo": list(FILL_GLOW_SCALE),
+        "HairStrength": HAIR_FLOAT_1,
+        "HairHalo": list(HAIR_GLOW_SCALE),
+        "HairAtlases": ["Bangs", "Hair", "Braid"],
+        "UnchangedAtlases": ["Star"],
+        "MetalAtlases": ["Gold"],
+        "ClothParts": ["bd", "hd"],
+        "PartsList": ["hd", "bd", "am"],
+    }
+    path = WORK / "feet_body_spec.json"
+    path.write_text(json.dumps(spec, indent=2), encoding="utf-8")
+    return path
+
+
+def _build_pose_assets() -> dict:
+    FEET_POSE_DIR.mkdir(parents=True, exist_ok=True)
+    expr_dir = FEET_POSE_DIR / "expressions"
+    expr_dir.mkdir(parents=True, exist_ok=True)
+
+    lily_profile_path = DEST / "pose-retarget/Lily-7900.json"
+    profile = json.loads(lily_profile_path.read_text("utf-8"))
+    old_ids = [1720001 + 100 * i for i in range(10)]
+    new_ids = [1720001 + (FEET_MODEL - 7900) + 100 * i for i in range(10)]
+    if profile["skinIds"] != old_ids:
+        raise ValueError(f"Unexpected Lily-7900 skinIds: {profile['skinIds']}")
+    profile["name"] = FEET_PROFILE_NAME
+    profile["skinIds"] = new_ids
+    out_profile = FEET_POSE_DIR / f"{FEET_PROFILE_NAME}.json"
+    out_profile.write_text(json.dumps(profile, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Clone Lily's verified NRMORPH2 binary for slot 4 (7904) with distinct name & skinIds.
+    blob = bytearray((DEST / "pose-retarget/expressions/lily-morph.bin").read_bytes())
+    if blob[:8] != b"NRMORPH2" or blob[112:144].rstrip(b"\0") != b"lily":
+        raise ValueError("Unexpected source lily-morph.bin header")
+    if list(struct.unpack_from("<10i", blob, 144)) != old_ids:
+        raise ValueError("Unexpected source lily-morph.bin skinIds")
+    blob[112:144] = FEET_MORPH_NAME.encode("ascii").ljust(32, b"\0")
+    struct.pack_into("<10i", blob, 144, *new_ids)
+    out_morph = expr_dir / "lily-feet-morph.bin"
+    out_morph.write_bytes(blob)
+
+    src_faces = (DEST / "pose-retarget/expressions/lily-faces.tsv").read_text("utf-8")
+    face_rows = []
+    for line in src_faces.splitlines():
+        fields = line.split("\t")
+        if fields[0] != "lily":
+            raise ValueError(f"Unexpected face mapping row: {line}")
+        face_rows.append(f"{FEET_MORPH_NAME}\t" + "\t".join(fields[1:]))
+    if len(face_rows) != 27:
+        raise ValueError(f"Expected 27 face rows, got {len(face_rows)}")
+    out_faces = expr_dir / "lily-feet-faces.tsv"
+    out_faces.write_text("\n".join(face_rows) + "\n", encoding="utf-8")
+
+    pf_sha = digest(out_profile)
+    (FEET_POSE_DIR / "lily-feet-profile.toml").write_text(
+        f'[[profiles]]\nfile = "{out_profile.name}"\nsha256 = "{pf_sha}"\n',
+        encoding="utf-8",
+    )
+    return {
+        "profileFile": out_profile.name,
+        "profileSha256": pf_sha,
+        "morphSha256": digest(out_morph),
+        "skinIds": new_ids,
+        "faceRows": len(face_rows),
+    }
+
+
 def _build_pack() -> dict:
     run("build", Path("src/Parts").resolve(), "--artifacts-path", ART, "-v:q")
     hkx_dir = FEET_GEO / "hkx"
@@ -144,6 +242,7 @@ def _build_pack() -> dict:
     shutil.copy2(GEO / "hkx/skeleton.hkx", hkx_dir / "skeleton.hkx")
 
     spec_path = _spec_file()
+    body_spec_path = _body_spec_file()
     out_5054 = WORK / "feet_export"
     if out_5054.exists():
         shutil.rmtree(out_5054)
@@ -155,76 +254,138 @@ def _build_pack() -> dict:
     shutil.copy2(out_5054 / f"lg_m_{FEET_SOURCE}.partsbnd.dcx", FEET_EXPORT / f"lg_m_{FEET_SOURCE}.partsbnd.dcx")
 
     FEET_MAT_DIR.mkdir(parents=True, exist_ok=True)
-    mat_path = FEET_MAT_DIR / f"{FEET_MAT_KEY}.matbin"
-    mat_path.write_bytes(
-        glow_matbin(FEET_MAT_KEY, color=(1.0, 1.0, 1.0), strength=FILL_FLOAT_1, halo=FILL_GLOW_SCALE)
+    fill_mat_path = FEET_MAT_DIR / f"{FEET_FILL_KEY}.matbin"
+    hair_mat_path = FEET_MAT_DIR / f"{FEET_HAIR_KEY}.matbin"
+    fill_mat_path.write_bytes(
+        glow_matbin(FEET_FILL_KEY, color=(1.0, 1.0, 1.0), strength=FILL_FLOAT_1, halo=FILL_GLOW_SCALE)
+    )
+    hair_mat_path.write_bytes(
+        glow_matbin(FEET_HAIR_KEY, color=(1.0, 1.0, 1.0), strength=HAIR_FLOAT_1, halo=HAIR_GLOW_SCALE)
     )
     (FEET_DIR / "skin.json").write_text(json.dumps(FEET_META, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Verify 5054 source pack.
+    # Verify 5054 lg source pack.
     pre = FEET_CHECK / "pre"
     if pre.exists():
         shutil.rmtree(pre)
     run(PARTS, "custom-verify", spec_path, FEET_EXPORT, pre)
 
-    # Remap 5054 -> 7904 with unique matbin key l7904fillglow0.
+    # Remap lg (5054 -> 7904) and hd/bd/am (5050 -> 7904) with unique 7904 matbin keys.
     remapped = FEET_CHECK / "remapped"
     if remapped.exists():
         shutil.rmtree(remapped)
-    mtd_map = {MATERIAL: f"{FEET_MAT_KEY}.matxml"}
+    mtd_map = {
+        MATERIAL: f"{FEET_FILL_KEY}.matxml",
+        HAIR_MATERIAL: f"{FEET_HAIR_KEY}.matxml",
+    }
     run(PARTS, "custom-remap", spec_path, FEET_EXPORT, remapped, FEET_MODEL, json.dumps(mtd_map))
+    run(PARTS, "custom-remap", body_spec_path, EXPORT, remapped, FEET_MODEL, json.dumps(mtd_map))
     post = FEET_CHECK / "post"
     if post.exists():
         shutil.rmtree(post)
     run(PARTS, "custom-verify", spec_path, remapped, post, FEET_MODEL, json.dumps(mtd_map))
+    run(PARTS, "custom-verify", body_spec_path, remapped, post, FEET_MODEL, json.dumps(mtd_map))
 
-    # Strict cross-check against Lily 7900 lg rig/order.
+    # Strict cross-check against Lily 7900 rig and all 4 part bone orders.
     lily_check = WORK / "check7900"
     if not (lily_check / "lg_m_7900.order.json").exists():
         lily_check = WORK / "decoded"
-        ref_prefix = "lg_m_5050"
-        bd_ref = WORK / "decoded/bd_m_5050.decoded"
-        bd_ord = WORK / "decoded/bd_m_5050.order.json"
+        ref_suffix = "5050"
     else:
-        ref_prefix = "lg_m_7900"
-        bd_ref = lily_check / "bd_m_7900.decoded"
-        bd_ord = lily_check / "bd_m_7900.order.json"
+        ref_suffix = "7900"
+    for part in ("hd", "bd", "am", "lg"):
+        feet_order = json.loads((post / f"{part}_m_{FEET_MODEL}.order.json").read_text("utf-8"))
+        lily_order = json.loads((lily_check / f"{part}_m_{ref_suffix}.order.json").read_text("utf-8"))
+        if feet_order != lily_order:
+            raise ValueError(f"7904 {part} bone order does not match 7900 {part} bone order")
+        if digest(post / f"{part}_m_{FEET_MODEL}.skeleton.hkx") != digest(lily_check / f"{part}_m_{ref_suffix}.skeleton.hkx"):
+            raise ValueError(f"7904 {part} skeleton.hkx does not match 7900")
 
-    feet_order = json.loads((post / f"lg_m_{FEET_MODEL}.order.json").read_text("utf-8"))
-    lily_lg_order = json.loads((lily_check / f"{ref_prefix}.order.json").read_text("utf-8"))
-    if feet_order != lily_lg_order:
-        raise ValueError("7904 lg bone order does not match 7900 lg bone order")
-    sk_feet = digest(post / f"lg_m_{FEET_MODEL}.skeleton.hkx")
-    sk_lily = digest(lily_check / f"{ref_prefix}.skeleton.hkx")
-    if sk_feet != sk_lily:
-        raise ValueError("7904 skeleton.hkx does not match 7900 skeleton.hkx")
+    lg_mats = json.loads((post / f"lg_m_{FEET_MODEL}.materials.json").read_text("utf-8"))
+    if [m["Name"] for m in lg_mats] != ["Lily_StockingFoot", "Lily_InkStockingFoot"]:
+        raise ValueError(f"Unexpected 7904 lg materials: {lg_mats}")
+    if any(m["MTD"].lower() != f"{FEET_FILL_KEY}.matxml" for m in lg_mats):
+        raise ValueError(f"Unexpected 7904 lg MTDs: {lg_mats}")
 
-    mats = json.loads((post / f"lg_m_{FEET_MODEL}.materials.json").read_text("utf-8"))
-    if [m["Name"] for m in mats] != ["Lily_StockingFoot", "Lily_InkStockingFoot"]:
-        raise ValueError(f"Unexpected 7904 materials: {mats}")
-    if any(m["MTD"].lower() != f"{FEET_MAT_KEY}.matxml" for m in mats):
-        raise ValueError(f"Unexpected 7904 MTDs: {mats}")
-
-    seam = _check_seam(bd_ref, bd_ord, post / f"lg_m_{FEET_MODEL}.decoded", post / f"lg_m_{FEET_MODEL}.order.json")
-    print("Seam check (bd_m_7900 Down <-> lg_m_7904 StockingFoot):", seam)
+    seam = _check_seam(
+        post / f"bd_m_{FEET_MODEL}.decoded",
+        post / f"bd_m_{FEET_MODEL}.order.json",
+        post / f"lg_m_{FEET_MODEL}.decoded",
+        post / f"lg_m_{FEET_MODEL}.order.json",
+    )
+    print("Seam check (bd_m_7904 Down <-> lg_m_7904 StockingFoot):", seam)
     if seam["minNormalDot"] < 0.99 or seam["maxBoneWeightDiff"] > 0.01:
-        raise ValueError(f"Seam mismatch between 7900 Down and 7904 StockingFoot: {seam}")
+        raise ValueError(f"Seam mismatch between 7904 Down and 7904 StockingFoot: {seam}")
 
+    pose_info = _build_pose_assets()
     info = {
         "model": FEET_MODEL,
         "source": FEET_SOURCE,
         "slot": FEET_SLOT,
         "name": FEET_NAME,
-        "materialKey": FEET_MAT_KEY,
-        "materialSha256": digest(mat_path),
-        "skeletonSha256": sk_feet,
-        "boneCount": len(feet_order),
-        "materials": mats,
+        "parts": ["hd", "bd", "am", "lg"],
+        "materialKeys": {
+            "fill": FEET_FILL_KEY,
+            "hair": FEET_HAIR_KEY,
+        },
+        "materialSha256": {
+            fill_mat_path.name: digest(fill_mat_path),
+            hair_mat_path.name: digest(hair_mat_path),
+        },
+        "skeletonSha256": digest(post / f"lg_m_{FEET_MODEL}.skeleton.hkx"),
+        "boneCount": len(json.loads((post / f"lg_m_{FEET_MODEL}.order.json").read_text("utf-8"))),
+        "lgMaterials": lg_mats,
         "seam": seam,
-        "lgSha256": digest(remapped / f"lg_m_{FEET_MODEL}.partsbnd.dcx"),
+        "pose": pose_info,
+        "partSha256": {
+            f"{part}_m_{FEET_MODEL}.partsbnd.dcx": digest(remapped / f"{part}_m_{FEET_MODEL}.partsbnd.dcx")
+            for part in ("hd", "bd", "am", "lg")
+        },
     }
     (FEET_DEST / "build.json").write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return info
+
+
+def _deploy_pose_profile() -> None:
+    cfg_path = POSE / "config.toml"
+    face_path = POSE / "expressions/faces.tsv"
+    pf_src = FEET_POSE_DIR / f"{FEET_PROFILE_NAME}.json"
+    pf_dst = POSE / f"{FEET_PROFILE_NAME}.json"
+    morph_src = FEET_POSE_DIR / "expressions/lily-feet-morph.bin"
+    morph_dst = POSE / FEET_MORPH_FILE
+    shutil.copy2(pf_src, pf_dst)
+    morph_dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(morph_src, morph_dst)
+
+    new_sha = digest(pf_dst)
+    block = f'\n[[profiles]]\nfile = "{FEET_PROFILE_NAME}.json"\nsha256 = "{new_sha}"\n'.encode("utf-8")
+    old_cfg = cfg_path.read_bytes()
+    parsed = tomllib.loads(old_cfg.decode("utf-8-sig"))
+    existing = [p for p in parsed["profiles"] if p["file"] == pf_dst.name]
+    if existing:
+        old_block = f'\n[[profiles]]\nfile = "{FEET_PROFILE_NAME}.json"\nsha256 = "{existing[0]["sha256"]}"\n'.encode("utf-8")
+        if old_cfg.count(old_block) != 1:
+            raise RuntimeError("Could not uniquely match existing Lily-Feet-7904 profile block in config.toml")
+        new_cfg = old_cfg.replace(old_block, block, 1)
+    else:
+        if not old_cfg.endswith(b"\n"):
+            old_cfg += b"\n"
+        new_cfg = old_cfg + block
+    if new_cfg != old_cfg:
+        # Validate TOML before overwriting.
+        tomllib.loads(new_cfg.decode("utf-8-sig"))
+        cfg_path.write_bytes(new_cfg)
+
+    rows = (FEET_POSE_DIR / "expressions/lily-feet-faces.tsv").read_text("utf-8").replace("\n", "\r\n").encode("utf-8")
+    old_face = face_path.read_bytes()
+    found = [ln for ln in old_face.splitlines() if FEET_MORPH_NAME.encode("utf-8") in ln.split(b"\t")[0].split(b",")]
+    if found:
+        if found != rows.splitlines():
+            raise RuntimeError("Existing lily-feet rows in faces.tsv differ")
+    else:
+        if not old_face.endswith(b"\n"):
+            old_face += b"\r\n"
+        face_path.write_bytes(old_face + rows)
 
 
 def _deploy() -> None:
@@ -254,12 +415,12 @@ def _deploy() -> None:
         "HairMaterial": HAIR_MATERIAL,
         "FillStrength": FILL_FLOAT_1,
         "FillHalo": list(FILL_GLOW_SCALE),
-        "HairStrength": 0.10,
-        "HairHalo": [1.0, 1.0, 1.0, 0.6],
+        "HairStrength": HAIR_FLOAT_1,
+        "HairHalo": list(HAIR_GLOW_SCALE),
         "HairAtlases": ["Bangs", "Hair", "Braid"],
         "UnchangedAtlases": ["Star"],
         "MetalAtlases": ["Gold"],
-        "ClothParts": ["bd", "hd", "am", "lg"],
+        "ClothParts": ["bd", "hd"],
     }
     lily_spec_path = WORK / "lily_spec.json"
     lily_spec_path.write_text(json.dumps(lily_spec, indent=2), encoding="utf-8")
@@ -284,16 +445,24 @@ def _deploy() -> None:
         "lg": {"name": "短靴", "removable": False},
     }
 
-    # 2. Deploy Lily Feet 7904 (lg-only).
-    feet_src = FEET_CHECK / f"remapped/lg_m_{FEET_MODEL}.partsbnd.dcx"
+    # 2. Deploy Lily Feet 7904 (full 4-part set reusing 7900 hd/bd/am + 7904 StockingFoot lg).
     feet_files = []
-    for suffix in ("", "_l"):
-        dst = parts_out / f"lg_m_{FEET_MODEL}{suffix}.partsbnd.dcx"
-        shutil.copy2(feet_src, dst)
-        feet_files.append(_file_entry(dst))
-    mat_src = FEET_MAT_DIR / f"{FEET_MAT_KEY}.matbin"
-    mat_dst = mats_out / f"{FEET_MAT_KEY}.matbin"
-    shutil.copy2(mat_src, mat_dst)
+    for part in ("hd", "bd", "am", "lg"):
+        feet_src = FEET_CHECK / f"remapped/{part}_m_{FEET_MODEL}.partsbnd.dcx"
+        for suffix in ("", "_l"):
+            dst = parts_out / f"{part}_m_{FEET_MODEL}{suffix}.partsbnd.dcx"
+            shutil.copy2(feet_src, dst)
+            feet_files.append(_file_entry(dst))
+    mats_reg = []
+    for key in (FEET_FILL_KEY, FEET_HAIR_KEY):
+        mat_src = FEET_MAT_DIR / f"{key}.matbin"
+        mat_dst = mats_out / f"{key}.matbin"
+        shutil.copy2(mat_src, mat_dst)
+        mats_reg.append({
+            "key": key,
+            "shader": "C[AMSN]_Glow",
+            "sha256": digest(mat_dst),
+        })
     feet_entry = {
         "slot": FEET_SLOT,
         "model": FEET_MODEL,
@@ -301,17 +470,14 @@ def _deploy() -> None:
         "source": FEET_SOURCE,
         "hero": 5,
         "print": _skin_print(feet_files),
-        "parts": ["lg"],
+        "parts": ["hd", "bd", "am", "lg"],
         "imported": now,
         "files": feet_files,
-        "materials": [
-            {
-                "key": FEET_MAT_KEY,
-                "shader": "C[AMSN]_Glow",
-                "sha256": digest(mat_dst),
-            }
-        ],
+        "materials": mats_reg,
         "partInfo": {
+            "hd": {"name": "裙装与双袖"},
+            "bd": {"name": "面容发辫与身体"},
+            "am": {"name": "头纱裙片与星饰"},
             "lg": {"name": "丝袜脚", "removable": False},
         },
         "glow": True,
@@ -323,7 +489,10 @@ def _deploy() -> None:
     others.sort(key=lambda s: s["slot"])
     index["skins"] = others
     index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Deployed 7900 (print={lily_entry['print']}) and 7904 (print={feet_entry['print']})")
+
+    # 3. Register Lily-Feet-7904 profile + morphs in SponsorPose.
+    _deploy_pose_profile()
+    print(f"Deployed 7900 (print={lily_entry['print']}) and 7904 full set (print={feet_entry['print']})")
 
 
 def _render_compare() -> None:
