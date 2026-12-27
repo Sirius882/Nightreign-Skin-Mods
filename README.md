@@ -4,7 +4,7 @@
 
 1. **退出游戏**，解压对应的 `v2.7z` 压缩包。
 2. 若之前导入过旧版 `v1` 卡片，请先在启动器里删除旧卡片。
-3. 在启动器中导入**完整皮肤文件夹**（例如 `莉莉·精调/`、`蜜桃冰/`、`阿斯代伦/`，文件夹内必须同时包含 `parts/`、`material/`、`skin.json`）。
+3. 在启动器中导入**完整皮肤文件夹**（例如 `莉莉/`、`蜜桃冰/`、`阿斯代伦/`，文件夹内必须同时包含 `parts/`、`material/`、`skin.json`）。
    - 启动器会自动分配空闲槽位、注册自定义 `.matbin`、设置 `glow: true` 并显示 `partInfo` 部位名称。
 4. 双击运行 **`安装物理和表情.bat`**（需要 Python 3.11+，无第三方依赖），按提示输入你的基米包 / NRChimi 根目录（或 `Launcher\App\Data` 目录）路径。
    - 也可以在命令行执行：
@@ -19,7 +19,7 @@
    - 若存在 `WardrobePanel\WardrobePanel\expressions\menu.tsv`，一并登记 15 表情切换菜单。
    - 若检测到旧版 `v1` 缺失材质且 `glow=false`，会打印警告提示重新导入新版完整目录。
 
-## 手动迁移说明（备选）
+## 手动迁移说明
 
 如果不想运行脚本，手动操作时请注意：
 1. 在 `<DATA>\Skins\_user\user-skins.json` 查看实际 `slot` 和 `model`，算出 10 个 `skinIds = [1720000 + 100 * h + (slot + 1) for h in range(10)]`。
@@ -30,7 +30,3 @@
 ## 维护提示
 
 - 启动器或整合包更新后有时会重置 `config.toml` 与 `faces.tsv`，更新后重新运行一次 `安装物理和表情.bat`（或 `install_skin_pose.py`）即可恢复。
-- 重新打包 `v2` 发布压缩包（需要 `7-Zip`）：
-  ```powershell
-  python -B -X utf8 tools/package_releases.py
-  ```
