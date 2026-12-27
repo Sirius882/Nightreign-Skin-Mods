@@ -135,26 +135,26 @@ def surface(world):
     return pos,tri,center,np.stack([x,y,normal],axis=1),bind,np.array(tailrows)
 
 def settings():
-    return dict(allGroups=3,bendCompliance=0.00036,compressCompliance=3.3e-05,
-        stretchCompliance=.00000015,tetherSlack=.052,damping=0.207,followDamping=0.113,
-        gravity=8.95,friction=.19,inertiaCarry=0.213,carryRelative=True,followVertical=0.565,
-        shapeRoot=0.76,shapeTip=0.013,shapePower=3.04,rangeRoot=.036,rangeTip=0.92,
+    return dict(allGroups=3,bendCompliance=0.00135,compressCompliance=4.0e-05,
+        stretchCompliance=.00000018,tetherSlack=.068,damping=0.175,followDamping=0.075,
+        gravity=8.1,friction=.17,inertiaCarry=0.26,carryRelative=True,followVertical=0.36,
+        shapeRoot=0.65,shapeTip=0.006,shapePower=3.45,rangeRoot=.042,rangeTip=1.16,
         radius=.0193,substeps=5,edgeCollision=True,groupMargin=[0.]*5,groupMask=31,
         keepSide=False,restSide=10,shell=1.,shellMargin=.008,legFollow=0.,
         maxDt=.05,teleport=1.5,torsoSpine=False,torsoAll=True,torsoDepth=.25,
-        airDrag=5.4,relSpeedMax=4.2,airFront=.87,ambientWind=1.47,windFlutter=3.15,
-        jumpRelSpeedMax=2.45,backShapeScale=.46,backShapeTip=.014,
-        backFollowDamping=.049,backCarry=.098,
-        # World-space turn and descent response. Moderate lift reaches the
-        # whole surface, with a shorter response at the sewn edge.
-        trainAir=dict(lift=21.,cycles=.78,sag=1.2,drag=2.12,descentDrag=1.87,
-                      descentLoad=0.,descentFollow=.67,depthPower=1.35),
-        turnChain=dict(frequency=4.35,damping=.82,gain=.78,pull=32.,velocity=.096,
-                       extraRange=.27,speed=6.6,angleLimit=82.,release=.22,
-                       carry=.29,start=.19,stationary=.36),
-        materialFlex=dict(rootHz=8.3,tipHz=3.18,damping=.81,transmit=.375,reach=.56,
-                          stiffness=.074,carry=.185,cross=.083,masterFrame=True,
-                          contact=1.,depthBias=.56,freedom=.78,seam=.33,plunge=.77))
+        airDrag=6.6,relSpeedMax=6.0,airFront=1.08,ambientWind=0.0,windFlutter=0.0,
+        jumpRelSpeedMax=3.6,backShapeScale=.36,backShapeTip=.007,
+        backFollowDamping=.040,backCarry=.14,
+        # World-space turn and descent response tuned for horizontal sprint
+        # streaming, S-wave ripples, and graceful jump bloom.
+        trainAir=dict(lift=26.,cycles=1.15,sag=1.05,drag=2.9,descentDrag=2.6,
+                      descentLoad=0.,descentFollow=.56,depthPower=1.22),
+        turnChain=dict(frequency=3.75,damping=.70,gain=1.02,pull=27.,velocity=.125,
+                       extraRange=.40,speed=7.2,angleLimit=90.,release=.19,
+                       carry=.38,start=.16,stationary=.28),
+        materialFlex=dict(rootHz=7.2,tipHz=2.55,damping=.70,transmit=.46,reach=.66,
+                          stiffness=.048,carry=.24,cross=.10,masterFrame=True,
+                          contact=1.,depthBias=.60,freedom=.90,seam=.28,plunge=.86))
 
 def attach(profile):
     target=profile['target']

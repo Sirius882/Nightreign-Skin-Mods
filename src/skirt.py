@@ -46,7 +46,19 @@ def attach(profile):
     phy['chains']=[c for c in phy['chains'] if not c['name'].startswith('Lily_Skirt_')]
     skirt=[(f'Lily_Skirt_121_{c}_{i:02}',COLS*r+2*c) for c in range(20) for i,r in enumerate(ROWS)]
     cols={c['name']:c for c in phy['colliders']}
-    names=['LUpperArm','LForearm','LPalm','RUpperArm','RForearm','RPalm',
+    # Dedicated dressed arm and hand volumes so the skirt clears hands, wrists,
+    # and flared sleeves instead of cutting through bare-bone stick radii.
+    arm_names=[]
+    for side in ('L','R'):
+        for part,extra in (('UpperArm',.015),('Forearm',.020),('Palm',.022)):
+            src_name=side+part
+            dst_name=src_name+'Skirt'
+            base=cols[src_name]
+            padded=dict(base,name=dst_name,radius=base['radius']+extra,height=base['height']+2*extra)
+            phy['colliders'].append(padded)
+            cols[dst_name]=padded
+            arm_names.append(dst_name)
+    names=[*arm_names,
            *['Section'+str(i) for i in range(8)],
            *[side+key for side in ('L','R') for key in ('Leg0','Leg1','Leg2','Leg3','Calf')]]
     colliders=[cols[k] for k in names]
@@ -106,13 +118,14 @@ def attach(profile):
             limits.append((i,k,float(dist[i])))
     record('I',len(limits))
     for row in limits:record('HHf',*row)
-    settings=dict(allGroups=3,bendCompliance=.00195,compressCompliance=.000165,damping=.263,
-        followDamping=.275,friction=.24,gravity=9.8,groupMargin=[0.]*5,groupMask=31,
-        inertiaCarry=.18,keepSide=True,legFollow=.72,maxDt=.05,radius=radius,
-        rangeRoot=.032,rangeTip=.365,restSide=10,shapeRoot=.96,shapeTip=.065,shell=1.,
-        shellMargin=.009,stretchCompliance=.00000012,substeps=3,teleport=1.5,tetherSlack=.034,
-        torsoAll=True,torsoDepth=.32,torsoSpine=False,edgeCollision=True,shapePower=4.9,
-        carryRelative=True,inwardRoot=.012,inwardTip=.048,inwardFacing=.3,followVertical=.58,airDrag=.078,relSpeedMax=4.1)
+    settings=dict(allGroups=3,bendCompliance=.0032,compressCompliance=.00020,damping=.215,
+        followDamping=.170,friction=.20,gravity=8.8,groupMargin=[0.]*5,groupMask=31,
+        inertiaCarry=.31,keepSide=True,legFollow=.72,maxDt=.05,radius=radius,
+        rangeRoot=.036,rangeTip=.56,restSide=10,shapeRoot=.96,shapeTip=.052,shell=1.,
+        shellMargin=.009,stretchCompliance=.00000014,substeps=3,teleport=1.5,tetherSlack=.046,
+        torsoAll=True,torsoDepth=.32,torsoSpine=False,edgeCollision=True,shapePower=4.5,
+        carryRelative=True,inwardRoot=.012,inwardTip=.048,inwardFacing=.3,followVertical=.46,
+        airDrag=2.15,relSpeedMax=5.8,jumpRelSpeedMax=3.6,ambientWind=0.0,windFlutter=0.0)
     phy['cloth']=[dict(name='lily-skirt',colliders=names,
               asset=base64.b64encode(out.getvalue()).decode('ascii'),params=settings)]
     from drape import weave

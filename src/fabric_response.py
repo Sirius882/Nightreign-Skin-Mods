@@ -38,32 +38,38 @@ def apply(profile):
     motion=profile['secondaryMotion']
     assert [v['name'] for v in motion['cloth']]==['lily-skirt','lily-veil']
     skirt,veil=motion['cloth']
-    # Keep a small hem-restoring force. Removing it as on Daniya leaves
-    # Lily's shorter layer caught on the thigh after a crouch.
-    skirt['params'].update(shapeRoot=.992,shapeTip=.062,shapePower=5.204,
-                           inertiaCarry=.269,followVertical=.673,
-                           damping=.299,legFollow=.782)
-    veil['params'].update(shapeRoot=.742,shapeTip=.009,shapePower=3.16,
-                          inertiaCarry=.18,followVertical=.43,damping=.243,
-                          bendCompliance=.00043,rangeTip=.83)
-    # Keep the skirt side loose enough for free motion, but reduce the
-    # size of a single contact correction when running through a turn.
-    veil['overCloth'].update(reach=.36,maxPush=.017,hemBorderPad=.023)
+    # Keep a modest hem-restoring force so Lily's shorter skirt clears thighs
+    # after crouch while billowing on jump descent and streaming during sprint.
+    skirt['params'].update(shapeRoot=.965,shapeTip=.056,shapePower=4.6,
+                           inertiaCarry=.29,followVertical=.48,
+                           damping=.225,followDamping=.180,legFollow=.72,
+                           airDrag=1.65,relSpeedMax=5.5,jumpRelSpeedMax=3.4,
+                           ambientWind=0.0,windFlutter=0.0,
+                           bendCompliance=.0029,rangeTip=.48,tetherSlack=.042)
+    veil['params'].update(shapeRoot=.65,shapeTip=.006,shapePower=3.45,
+                          inertiaCarry=.26,followVertical=.36,damping=.175,
+                          followDamping=.075,bendCompliance=.00135,rangeTip=1.16,
+                          tetherSlack=.068,airDrag=6.6,relSpeedMax=6.0,
+                          airFront=1.08,ambientWind=0.0,windFlutter=0.0,
+                          jumpRelSpeedMax=3.6)
+    # Keep the skirt side loose enough for airy lift and separation.
+    veil['overCloth'].update(margin=.014,backMargin=.022,reach=.40,maxPush=.016,hemBorderPad=.026)
     for chain in motion['chains']:
         if chain['name'].startswith(('Lily_Train_', 'Lily_Sash_')):
             _width_samples(chain)
         if not chain['name'].startswith('Lily_Sleeve_'):
             continue
-        # Outer columns lag a little more than the inner cuff. Preserve
-        # the weave across each sleeve and the original idle phase offset.
+        # Outer columns lag more than the inner cuff so the sleeves flare wide
+        # like wings during jumps and stream horizontally back during sprints,
+        # while staying pushed cleanly outside the moving skirt.
         outer=1-int(chain['name'][-1])/3
-        chain['runResponse'].update(horizontalFollow=.44-.024*outer,spring=.41)
-        chain['immobileVertical']=.51-.012*outer
-        chain['overCloth'].update(margin=.009,depth=.145,reach=.30,
-                                  maxPush=.011,pushVel=0.,displayMaxPush=.009)
+        chain['runResponse'].update(horizontalFollow=.35-.025*outer,spring=.41)
+        chain['immobileVertical']=.44-.015*outer
+        chain['overCloth'].update(margin=.020,edgeMargin=.014,depth=.165,reach=.34,
+                                  maxPush=.022,pushVel=.016,displayMaxPush=.018)
         for k,node in enumerate(chain['nodes']):
             t=k/(len(chain['nodes'])-1)
-            node['pull']*=1.02*(1.-.2*t)
-            node['maxAngle']=[a*(1.-.05*t) for a in node['maxAngle']]
-            node['wind']*=1.+.22*t
+            node['pull']*=.98*(1.-.18*t)
+            node['maxAngle']=[a*(1.+.02*t) for a in node['maxAngle']]
+            node['wind']*=1.30+.22*t
 

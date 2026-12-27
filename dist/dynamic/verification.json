@@ -18,7 +18,7 @@
   "installed": {
     "slot": 0,
     "model": 7900,
-    "name": "莉莉",
+    "name": "Lily Grace",
     "source": 5050,
     "hero": 5,
     "print": "8c8fd89dcf59b7c055c999fc39b0fcaf",
@@ -192,12 +192,12 @@
     "pinned": 40,
     "bones": 100,
     "colliders": [
-      "LUpperArm",
-      "LForearm",
-      "LPalm",
-      "RUpperArm",
-      "RForearm",
-      "RPalm",
+      "LUpperArmSkirt",
+      "LForearmSkirt",
+      "LPalmSkirt",
+      "RUpperArmSkirt",
+      "RForearmSkirt",
+      "RPalmSkirt",
       "Section0",
       "Section1",
       "Section2",
@@ -426,14 +426,14 @@
       0.6
     ]
   },
-  "verified": "2026-12-26T15:31:50.171259+08:00",
+  "verified": "2026-12-27T12:37:15.230207+08:00",
   "profileCount": 65,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {
-    "Lily-7900.json": "cfdc2dade10ad8a5ac18a0bb92ac6d2d6996f5724f9626e79c02055ba905d805",
+    "Lily-7900.json": "f3b11be289f6d00797a422a07be0cf775876be02f0368c2f6da43c56b7f62b95",
     "expressions/lily-morph.bin": "3d597292d662d6df13310e2ca4040881e8f0e318fa8bb39dd2e8cc91ac02fbda",
     "expressions/faces.tsv": "94ec31ccf73878f67372e813d394ddbdadf24b7da13e2d0cccb5195a43420ce4",
-    "config.toml": "3a58b9fdf4984d786fb8174ffaf069b233fdcbdb2df19ccc07c36426ad52bb45",
+    "config.toml": "40d83934ba16cf9c9bb5db565f528eb17cc491352776af8b1d12cceeb9deb1b2",
     "expressions/events.tsv": "4357bbadb18a8993b8b1860c39d0aa6087fa9f0e6f801d4829b2b6a628572a54"
   },
   "scope": "Static readback only. Does not verify in-game plugin activation."
