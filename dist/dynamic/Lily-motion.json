@@ -18,11 +18,11 @@
   "limits": "Rigid carrier, static capsules and sphere tips, circular cone limits, no wind or cloth self-contact.",
   "chains": 58,
   "links": 219,
-  "colliders": 121,
+  "colliders": 123,
   "max_length_error_mm": 1.249000902703301e-13,
   "max_residual_collision_mm": 0.05266735282184916,
-  "last_10_frames_drift_mm": 0.00033997428188237014,
-  "final_speed_mm_s": 2.437543587577803e-07,
+  "last_10_frames_drift_mm": 0.17638596836622913,
+  "final_speed_mm_s": 6.760906076267575,
   "residuals": [
     {
       "bone": "Lily_Fringe_460_00",
@@ -47,28 +47,24 @@
       "collider": "RCheek",
       "mm": 0.027142,
       "frame": 83
-    },
-    {
-      "bone": "Lily_Braid_496_04",
-      "collider": "BraidHem_2_0",
-      "mm": 0.013804,
-      "frame": 68
     }
   ],
-  "drift_over_001mm": {},
+  "drift_over_001mm": {
+    "Lily_Braid_496_01": 0.17638596836622913
+  },
   "samples": {
     "slide": {
       "frame": 88,
       "yaw_deg": 0.0,
       "displacement_mm": 33.899821382966174,
       "by_group_mm": {
-        "Braid": 22.797,
+        "Braid": 23.351,
         "Buckle": 9.039,
         "Charm": 23.86,
         "Corset": 1.386,
         "Flowers": 16.14,
         "Fringe": 20.252,
-        "Hair": 29.98,
+        "Hair": 29.827,
         "Ribbon": 24.975,
         "Sash": 32.587,
         "Sleeve": 33.36,
@@ -81,13 +77,13 @@
       "yaw_deg": 129.33858989197543,
       "displacement_mm": 65.50609993994723,
       "by_group_mm": {
-        "Braid": 14.404,
+        "Braid": 3.462,
         "Buckle": 3.211,
         "Charm": 13.24,
         "Corset": 0.408,
         "Flowers": 14.763,
         "Fringe": 8.615,
-        "Hair": 37.525,
+        "Hair": 37.188,
         "Ribbon": 21.565,
         "Sash": 21.51,
         "Sleeve": 65.506,
@@ -98,9 +94,9 @@
     "recovery": {
       "frame": 252,
       "yaw_deg": 130.0,
-      "displacement_mm": 0.00033990812529401267,
+      "displacement_mm": 0.17638596836468676,
       "by_group_mm": {
-        "Braid": 0.0,
+        "Braid": 0.176,
         "Buckle": 0.0,
         "Charm": 0.0,
         "Corset": 0.0,

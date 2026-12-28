@@ -38,13 +38,13 @@ def apply(profile):
         _,col,row = c['name'].split('_')
         col,row = int(col),int(row)
         if col in (2,3,4):
-            r=.033 if col==4 else (.035 if col==3 else .036)
-            z=-.007 if row<3 else -.011
+            r=.039 if col==4 else (.041 if col==3 else .042)
+            z=-.016 if row<3 else -.020
             c.update(position=[.004 if col==4 else .008,-.015,z],radius=r,height=.072+2*r)
         elif col in (0,1):
-            c.update(radius=.038,height=.072+2*.038)
+            c.update(radius=.042,height=.072+2*.042)
         elif 7<=col<=13:
-            c.update(position=[-.014 if col>=12 else .014 if col<=8 else 0.,-.012,.022 if row==1 else .048],
-                     radius=.048,height=.072+2*.048)
+            c.update(position=[-.014 if col>=12 else .014 if col<=8 else 0.,-.012,.024 if row==1 else .053],
+                     radius=.052,height=.072+2*.052)
     return profile
 

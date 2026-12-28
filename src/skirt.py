@@ -47,10 +47,11 @@ def attach(profile):
     skirt=[(f'Lily_Skirt_121_{c}_{i:02}',COLS*r+2*c) for c in range(20) for i,r in enumerate(ROWS)]
     cols={c['name']:c for c in phy['colliders']}
     # Dedicated dressed arm and hand volumes so the skirt clears hands, wrists,
-    # and flared sleeves instead of cutting through bare-bone stick radii.
+    # fingers, and flared sleeves across narrow-stance heroes like Duchess
+    # (the outer hd skirt flares ~7-9 cm outside the proxy bone ring).
     arm_names=[]
     for side in ('L','R'):
-        for part,extra in (('UpperArm',.016),('Forearm',.023),('Palm',.026)):
+        for part,extra in (('UpperArm',.016),('Forearm',.023),('Palm',.032)):
             src_name=side+part
             dst_name=src_name+'Skirt'
             base=cols[src_name]
@@ -58,6 +59,21 @@ def attach(profile):
             phy['colliders'].append(padded)
             cols[dst_name]=padded
             arm_names.append(dst_name)
+        hand_name=side+'_Hand'
+        a=world[hand_name]
+        p1=world[side+'_Finger02'][:3,3]
+        p2=world[side+'_Finger22'][:3,3]
+        v=a[:3,:3].T@(p2-p1)
+        seg=float(np.linalg.norm(v))
+        rf=.038
+        f_name=side+'FingersSkirt'
+        f_col=dict(name=f_name,bone=hand_name,shapeType=1,
+                   position=(a[:3,:3].T@((p1+p2)*.5-a[:3,3])).tolist(),
+                   rotation=Rotation.align_vectors(v/seg,[0,1,0])[0].as_quat().tolist(),
+                   radius=rf,height=seg+2*rf,insideBounds=False,bonesAsSpheres=False)
+        phy['colliders'].append(f_col)
+        cols[f_name]=f_col
+        arm_names.append(f_name)
     names=[*arm_names,
            *['Section'+str(i) for i in range(8)],
            *[side+key for side in ('L','R') for key in ('Leg0','Leg1','Leg2','Leg3','Calf')]]
@@ -124,7 +140,7 @@ def attach(profile):
         rangeRoot=.036,rangeTip=.58,restSide=10,shapeRoot=.955,shapeTip=.046,shell=1.,
         shellMargin=.009,stretchCompliance=.00000014,substeps=3,teleport=1.5,tetherSlack=.048,
         torsoAll=True,torsoDepth=.32,torsoSpine=False,edgeCollision=True,shapePower=4.35,
-        carryRelative=True,inwardRoot=.012,inwardTip=.048,inwardFacing=.3,followVertical=.44,
+        carryRelative=True,inwardRoot=.012,inwardTip=.058,inwardFacing=.3,followVertical=.44,
         airDrag=2.55,relSpeedMax=6.0,jumpRelSpeedMax=3.8,ambientWind=0.0,windFlutter=0.0)
     phy['cloth']=[dict(name='lily-skirt',colliders=names,
               asset=base64.b64encode(out.getvalue()).decode('ascii'),params=settings)]

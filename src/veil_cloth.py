@@ -37,19 +37,20 @@ def flatten(rig):
     # Dedicated rounded shoulder and sleeve volumes, in the same moving
     # skeleton as the cloth. Do not change the guards used by either braid.
     for side in ('L','R'):
-        for arm,extra in [('UpperArm',.0623),('Forearm',.0493),('Palm',.0181)]:
+        for arm,extra in [('UpperArm',.044),('Forearm',.040),('Palm',.018)]:
             key=side+arm
             c=next(x for x in rig.colliders if x['name']==key)
             rig.colliders.append(dict(c,name=key+'Veil',radius=c['radius']+extra,
                                       height=c['height']+2*extra))
         sign=1. if side=='L' else -1.
         rig.capsule('VeilYoke'+side,'Spine2',[.153*sign,1.446,.0836],
-                    [.224*sign,1.302,.1508],.0442)
-        # Smoothly ease over the back of the upper arm and a loose, wide cuff.
-        rig.capsule('VeilWing'+side,'Spine2',[.211*sign,1.298,.162],
-                    [.300*sign,1.024,.232],.078)
+                    [.224*sign,1.302,.1508],.034)
+        # Smoothly ease over the back of the upper arm and sleeve cuff without
+        # pinching the bind veil or trapping a warped panel forward of the arm.
+        rig.capsule('VeilWing'+side,'Spine2',[.211*sign,1.298,.138],
+                    [.296*sign,1.024,.185],.048)
         rig.capsule('VeilCuff'+side,side+'_Forearm',[.304*sign,1.082,.064],
-                    [.340*sign,.836,.145],.113)
+                    [.340*sign,.836,.145],.072)
 
 def interpolate(rows):
     # Each source interval is split into two. The solver has independent
@@ -135,26 +136,26 @@ def surface(world):
     return pos,tri,center,np.stack([x,y,normal],axis=1),bind,np.array(tailrows)
 
 def settings():
-    return dict(allGroups=3,bendCompliance=0.00118,compressCompliance=4.0e-05,
-        stretchCompliance=.00000018,tetherSlack=.064,damping=0.180,followDamping=0.080,
-        gravity=8.35,friction=.17,inertiaCarry=0.26,carryRelative=True,followVertical=0.36,
-        shapeRoot=0.65,shapeTip=0.006,shapePower=3.45,rangeRoot=.040,rangeTip=1.12,
+    return dict(allGroups=3,bendCompliance=0.00085,compressCompliance=3.6e-05,
+        stretchCompliance=.00000018,tetherSlack=.056,damping=0.225,followDamping=0.115,
+        gravity=8.75,friction=.035,inertiaCarry=0.22,carryRelative=True,followVertical=0.48,
+        shapeRoot=0.66,shapeTip=0.012,shapePower=3.30,rangeRoot=.040,rangeTip=1.04,
         radius=.0193,substeps=5,edgeCollision=True,groupMargin=[0.]*5,groupMask=31,
-        keepSide=False,restSide=10,shell=1.,shellMargin=.008,legFollow=0.,
-        maxDt=.05,teleport=1.5,torsoSpine=False,torsoAll=True,torsoDepth=.25,
-        airDrag=7.0,relSpeedMax=6.2,airFront=1.06,ambientWind=0.0,windFlutter=0.0,
-        jumpRelSpeedMax=3.5,backShapeScale=.35,backShapeTip=.007,
-        backFollowDamping=.040,backCarry=.14,
+        keepSide=True,restSide=10,shell=1.,shellMargin=.008,legFollow=0.,
+        maxDt=.05,teleport=1.5,torsoSpine=True,torsoAll=True,torsoDepth=.65,
+        airDrag=6.2,relSpeedMax=5.9,airFront=1.02,ambientWind=0.0,windFlutter=0.0,
+        jumpRelSpeedMax=2.35,backShapeScale=.34,backShapeTip=.012,
+        backFollowDamping=.050,backCarry=.12,
         # World-space turn and descent response tuned for horizontal sprint
-        # streaming, S-wave ripples, and graceful jump bloom.
-        trainAir=dict(lift=27.,cycles=1.12,sag=1.00,drag=2.90,descentDrag=2.55,
-                      descentLoad=0.,descentFollow=.56,depthPower=1.22),
-        turnChain=dict(frequency=3.80,damping=.72,gain=.98,pull=27.5,velocity=.122,
-                       extraRange=.38,speed=7.2,angleLimit=88.,release=.19,
-                       carry=.36,start=.16,stationary=.27),
-        materialFlex=dict(rootHz=7.4,tipHz=2.65,damping=.72,transmit=.45,reach=.64,
-                          stiffness=.052,carry=.23,cross=.098,masterFrame=True,
-                          contact=1.,depthBias=.59,freedom=.88,seam=.28,plunge=.85))
+        # streaming, soft S-wave ripples, and smooth jump landing without upward flip/ears.
+        trainAir=dict(lift=21.5,cycles=0.98,sag=1.65,drag=2.60,descentDrag=1.15,
+                      descentLoad=0.,descentFollow=.90,depthPower=1.48),
+        turnChain=dict(frequency=3.85,damping=.80,gain=.94,pull=28.5,velocity=.112,
+                       extraRange=.34,speed=7.0,angleLimit=85.,release=.20,
+                       carry=.33,start=.17,stationary=.30),
+        materialFlex=dict(rootHz=7.8,tipHz=2.85,damping=.85,transmit=.42,reach=.60,
+                          stiffness=.056,carry=.21,cross=.090,masterFrame=True,
+                          contact=1.,depthBias=.58,freedom=.84,seam=.30,plunge=.40))
 
 def attach(profile):
     target=profile['target']

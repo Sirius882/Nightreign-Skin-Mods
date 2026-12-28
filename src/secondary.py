@@ -292,5 +292,5 @@ class Physics:
                constraints=[],cloth=[]),nativeAxesOutput=True,
              facial=dict(enabled=True,profileAsset='expressions/lily-morph.bin',
                 eventAsset='expressions/events.tsv',hotkey='Ctrl+Shift+F4'),
-             bodyShape=dict(shoulder=0.,arm=3.),secondaryInputPartOrder=0)
+             bodyShape=dict(shoulder=0.,arm=6.),secondaryInputPartOrder=0)
 

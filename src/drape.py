@@ -104,12 +104,12 @@ def apply(rig):
     # the original parent, absolute weight curve and the last root link vector.
     # Balance chin/collar clearance with real braid thickness and skirt support
     # so the front braid neither clips the mouth/bodice/skirt nor floats loosely.
-    front=plane('FrontDrape','Spine2',[0,1.452,.028],[.08,.12,-.989])
+    front=plane('FrontDrape','Spine2',[0,1.452,.006],[.08,.16,-.984])
     chin_clear=plane('BraidChinClear','Head',[.046,1.498,.028],[.92,-.28,-.26])
-    collar_pad=rig.capsule('LeftClavicle','Spine2',[.064,1.416,.036],[.128,1.402,.032],.034)
-    seam=rig.capsule('LeftYoke','Spine2',[.080,1.365,.001],[.117,1.381,.013],.036)
+    collar_pad=rig.capsule('LeftClavicle','Spine2',[.064,1.418,.022],[.128,1.404,.018],.043)
+    seam=rig.capsule('LeftYoke','Spine2',[.080,1.365,-.015],[.117,1.381,-.003],.043)
     # Guard the skirt flare in pelvis space without launching the tip off the skirt.
-    pleat=plane('FrontPleat','Pelvis',[.155,1.05,-.078],[.02,.20,-.980])
+    pleat=plane('FrontPleat','Pelvis',[.155,1.05,-.115],[0.,.24,-.971])
     rear=plane('BackDrape','Spine2',[0,1.455,.124],[0,.21,.978])
     behind=plane('BackHem','Spine1',[0,1.10,.103],[0,0,1])
     # The long ties are fast enough to slip between discrete skirt pads.
@@ -128,7 +128,7 @@ def apply(rig):
         torso.append(rig.capsule('Section'+str(i),bone,[-w,y,z],[w,y,z],r))
     for sign,tag in ((1,'L'),(-1,'R')):
         torso.append(rig.capsule(tag+'Bodice','Spine2',[sign*.032,1.295,-.053],
-                                  [sign*.054,1.342,-.052],.048))
+                                  [sign*.054,1.342,-.052],.054))
     # Add short, overlapping ellipsoidal supports along the change in leg width.
     legs=[]
     for tag in ('L','R'):
@@ -140,7 +140,7 @@ def apply(rig):
         legs.append(tag+'Calf')
     body=torso+['NeckBase']+rig.arms
     full=body+legs
-    ramp=plane('ShoulderRamp','Spine2',[.09,1.430,.022],[.22,.42,-.88])
+    ramp=plane('ShoulderRamp','Spine2',[.09,1.434,.008],[.18,.55,-.815])
     # The braid sees the dressed arm. Other chains still use skin radius.
     dressed=body.copy()
     for key in ('LUpperArm','LForearm','LPalm'):
@@ -179,14 +179,14 @@ def apply(rig):
         elif cat=='Sleeve':ch['colliders']=full
         if cat in ('Lace','Train','Sash','Braid','Back','Sleeve'):
             ch['overCloth']=dict(cloth='lily-skirt',
-                margin=.022 if cat=='Sleeve' else .004 if cat=='Braid' else .012,
+                margin=.022 if cat=='Sleeve' else .006 if cat=='Braid' else .012,
                 depth=.170 if cat=='Sleeve' else .135,
                 reach=.35 if cat=='Sleeve' else .235,
-                maxPush=.024 if cat=='Sleeve' else .010 if cat=='Braid' else .015,
+                maxPush=.024 if cat=='Sleeve' else .012 if cat=='Braid' else .015,
                 midSample=True,
-                edgeMargin=.015 if cat=='Sleeve' else .004 if cat=='Braid' else .006,
+                edgeMargin=.015 if cat=='Sleeve' else .005 if cat=='Braid' else .006,
                 pushVel=.016 if cat=='Sleeve' else .015,
-                displayMaxPush=.020 if cat=='Sleeve' else .007 if cat=='Braid' else .010)
+                displayMaxPush=.020 if cat=='Sleeve' else .008 if cat=='Braid' else .010)
         if cat=='Lace':
             ch.update(collisionIterations=4,fixedStepContact=False,windPhase=phase,
                 idleMotion=dict(swayAmp=[.6205,.119,.85],swayHz=[.31,.193,.247],

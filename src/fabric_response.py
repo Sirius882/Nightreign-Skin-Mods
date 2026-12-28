@@ -48,16 +48,18 @@ def apply(profile):
                            airDrag=2.55,relSpeedMax=6.0,jumpRelSpeedMax=3.8,
                            ambientWind=0.0,windFlutter=0.0,
                            bendCompliance=.0035,compressCompliance=.00022,
-                           stretchCompliance=.00000014,rangeRoot=.036,rangeTip=.58,tetherSlack=.048)
-    veil['params'].update(shapeRoot=.65,shapeTip=.006,shapePower=3.45,
-                          inertiaCarry=.26,followVertical=.36,damping=.180,
-                          followDamping=.080,gravity=8.35,friction=.17,
-                          bendCompliance=.00118,compressCompliance=4.0e-05,
-                          stretchCompliance=.00000018,rangeRoot=.040,rangeTip=1.12,
-                          tetherSlack=.064,airDrag=7.0,relSpeedMax=6.2,
-                          airFront=1.06,ambientWind=0.0,windFlutter=0.0,
-                          jumpRelSpeedMax=3.5,backShapeScale=.35,backShapeTip=.007,
-                          backFollowDamping=.040,backCarry=.14)
+                           stretchCompliance=.00000014,rangeRoot=.036,rangeTip=.58,tetherSlack=.048,
+                           inwardTip=.058)
+    veil['params'].update(shapeRoot=.66,shapeTip=.012,shapePower=3.30,
+                          inertiaCarry=.22,followVertical=.48,damping=.225,
+                          followDamping=.115,gravity=8.75,friction=.035,
+                          bendCompliance=.00085,compressCompliance=3.6e-05,
+                          stretchCompliance=.00000018,rangeRoot=.040,rangeTip=1.04,
+                          tetherSlack=.056,airDrag=6.2,relSpeedMax=5.9,
+                          airFront=1.02,ambientWind=0.0,windFlutter=0.0,
+                          jumpRelSpeedMax=2.35,backShapeScale=.34,backShapeTip=.012,
+                          backFollowDamping=.050,backCarry=.12,
+                          keepSide=True,torsoSpine=True,torsoDepth=.65)
     # Keep the skirt side loose enough for airy lift and separation.
     veil['overCloth'].update(margin=.014,backMargin=.022,reach=.40,maxPush=.016,hemBorderPad=.026)
     for chain in motion['chains']:

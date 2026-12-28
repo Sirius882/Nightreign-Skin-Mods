@@ -189,7 +189,7 @@
   "nodes": 556,
   "chains": 58,
   "chainNodes": 219,
-  "colliders": 121,
+  "colliders": 123,
   "cloth": {
     "name": "lily-skirt",
     "vertices": 480,
@@ -200,9 +200,11 @@
       "LUpperArmSkirt",
       "LForearmSkirt",
       "LPalmSkirt",
+      "LFingersSkirt",
       "RUpperArmSkirt",
       "RForearmSkirt",
       "RPalmSkirt",
+      "RFingersSkirt",
       "Section0",
       "Section1",
       "Section2",
@@ -263,7 +265,7 @@
         "VeilWingR",
         "VeilCuffR"
       ],
-      "restLimits": 24,
+      "restLimits": 0,
       "freePanels": 2,
       "freeRows": 18
     }
