@@ -136,26 +136,27 @@ def surface(world):
     return pos,tri,center,np.stack([x,y,normal],axis=1),bind,np.array(tailrows)
 
 def settings():
-    return dict(allGroups=3,bendCompliance=0.00085,compressCompliance=3.6e-05,
-        stretchCompliance=.00000018,tetherSlack=.056,damping=0.225,followDamping=0.115,
-        gravity=8.75,friction=.035,inertiaCarry=0.22,carryRelative=True,followVertical=0.48,
-        shapeRoot=0.66,shapeTip=0.012,shapePower=3.30,rangeRoot=.040,rangeTip=1.04,
+    return dict(allGroups=3,bendCompliance=0.00048,compressCompliance=3.3e-05,
+        stretchCompliance=.00000018,tetherSlack=.048,damping=0.260,followDamping=0.145,
+        gravity=9.65,friction=.080,inertiaCarry=0.20,carryRelative=True,followVertical=0.66,
+        shapeRoot=0.72,shapeTip=0.014,shapePower=3.15,rangeRoot=.038,rangeTip=0.86,
         radius=.0193,substeps=5,edgeCollision=True,groupMargin=[0.]*5,groupMask=31,
         keepSide=True,restSide=10,shell=1.,shellMargin=.008,legFollow=0.,
         maxDt=.05,teleport=1.5,torsoSpine=True,torsoAll=True,torsoDepth=.65,
-        airDrag=6.2,relSpeedMax=5.9,airFront=1.02,ambientWind=0.0,windFlutter=0.0,
-        jumpRelSpeedMax=2.35,backShapeScale=.34,backShapeTip=.012,
-        backFollowDamping=.050,backCarry=.12,
-        # World-space turn and descent response tuned for horizontal sprint
-        # streaming, soft S-wave ripples, and smooth jump landing without upward flip/ears.
-        trainAir=dict(lift=21.5,cycles=0.98,sag=1.65,drag=2.60,descentDrag=1.15,
-                      descentLoad=0.,descentFollow=.90,depthPower=1.48),
-        turnChain=dict(frequency=3.85,damping=.80,gain=.94,pull=28.5,velocity=.112,
-                       extraRange=.34,speed=7.0,angleLimit=85.,release=.20,
-                       carry=.33,start=.17,stationary=.30),
-        materialFlex=dict(rootHz=7.8,tipHz=2.85,damping=.85,transmit=.42,reach=.60,
-                          stiffness=.056,carry=.21,cross=.090,masterFrame=True,
-                          contact=1.,depthBias=.58,freedom=.84,seam=.30,plunge=.40))
+        airDrag=5.6,relSpeedMax=5.5,airFront=0.96,ambientWind=0.0,windFlutter=0.0,
+        jumpRelSpeedMax=1.30,backShapeScale=.42,backShapeTip=.014,
+        backFollowDamping=.072,backCarry=.11,
+        # Decouple vertical jump-landing damping from horizontal sprint
+        # streaming so the veil flows flat/curved in sprints without flipping
+        # upside-down or bunching into ears on jump landings.
+        trainAir=dict(lift=19.0,cycles=0.88,sag=1.75,drag=2.45,descentDrag=0.20,
+                      descentLoad=0.,descentFollow=.97,depthPower=1.38),
+        turnChain=dict(frequency=4.0,damping=.84,gain=.88,pull=29.5,velocity=.105,
+                       extraRange=.30,speed=6.8,angleLimit=78.,release=.22,
+                       carry=.30,start=.18,stationary=.34),
+        materialFlex=dict(rootHz=8.1,tipHz=3.02,damping=.86,transmit=.40,reach=.58,
+                          stiffness=.068,carry=.195,cross=.086,masterFrame=True,
+                          contact=1.,depthBias=.57,freedom=.80,seam=.32,plunge=.10))
 
 def attach(profile):
     target=profile['target']

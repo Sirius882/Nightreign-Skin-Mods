@@ -50,15 +50,15 @@ def apply(profile):
                            bendCompliance=.0035,compressCompliance=.00022,
                            stretchCompliance=.00000014,rangeRoot=.036,rangeTip=.58,tetherSlack=.048,
                            inwardTip=.058)
-    veil['params'].update(shapeRoot=.66,shapeTip=.012,shapePower=3.30,
-                          inertiaCarry=.22,followVertical=.48,damping=.225,
-                          followDamping=.115,gravity=8.75,friction=.035,
-                          bendCompliance=.00085,compressCompliance=3.6e-05,
-                          stretchCompliance=.00000018,rangeRoot=.040,rangeTip=1.04,
-                          tetherSlack=.056,airDrag=6.2,relSpeedMax=5.9,
-                          airFront=1.02,ambientWind=0.0,windFlutter=0.0,
-                          jumpRelSpeedMax=2.35,backShapeScale=.34,backShapeTip=.012,
-                          backFollowDamping=.050,backCarry=.12,
+    veil['params'].update(shapeRoot=.72,shapeTip=.014,shapePower=3.15,
+                          inertiaCarry=.20,followVertical=.66,damping=.260,
+                          followDamping=.145,gravity=9.65,friction=.080,
+                          bendCompliance=.00048,compressCompliance=3.3e-05,
+                          stretchCompliance=.00000018,rangeRoot=.038,rangeTip=.86,
+                          tetherSlack=.048,airDrag=5.6,relSpeedMax=5.5,
+                          airFront=.96,ambientWind=0.0,windFlutter=0.0,
+                          jumpRelSpeedMax=1.30,backShapeScale=.42,backShapeTip=.014,
+                          backFollowDamping=.072,backCarry=.11,
                           keepSide=True,torsoSpine=True,torsoDepth=.65)
     # Keep the skirt side loose enough for airy lift and separation.
     veil['overCloth'].update(margin=.014,backMargin=.022,reach=.40,maxPush=.016,hemBorderPad=.026)
@@ -67,17 +67,17 @@ def apply(profile):
             _width_samples(chain)
         if not chain['name'].startswith('Lily_Sleeve_'):
             continue
-        # Outer columns lag more than the inner cuff so the sleeves flare wide
-        # like wings during jumps and stream horizontally back during sprints,
-        # while staying pushed cleanly outside the moving skirt.
+        # Outer columns lag gently more than the inner cuff while clamping
+        # vertical landing rebound and removing upward curl/contact kicks so
+        # sleeves drape into soft arches instead of flipping up like claws.
         outer=1-int(chain['name'][-1])/3
-        chain['runResponse'].update(horizontalFollow=.34-.025*outer,spring=.40)
-        chain['immobileVertical']=.43-.016*outer
-        chain['overCloth'].update(margin=.022,edgeMargin=.015,depth=.170,reach=.35,
-                                  maxPush=.024,pushVel=.016,displayMaxPush=.020)
+        chain['runResponse'].update(horizontalFollow=.41-.022*outer,spring=.44)
+        chain['immobileVertical']=.65-.015*outer
+        chain['overCloth'].update(margin=.018,edgeMargin=.012,depth=.165,reach=.34,
+                                  maxPush=.018,pushVel=0.,displayMaxPush=.014)
         for k,node in enumerate(chain['nodes']):
             t=k/(len(chain['nodes'])-1)
-            node['pull']*=.96*(1.-.18*t)
-            node['maxAngle']=[a*(1.+.03*t) for a in node['maxAngle']]
-            node['wind']*=1.32+.24*t
+            node['pull']*=1.06*(1.-.12*t)
+            node['maxAngle']=[a*(1.-.12*t) for a in node['maxAngle']]
+            node['wind']*=1.00+.14*t
 

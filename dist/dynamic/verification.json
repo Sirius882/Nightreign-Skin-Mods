@@ -449,14 +449,14 @@
       0.6
     ]
   },
-  "verified": "2026-12-28T13:58:30.652558+08:00",
+  "verified": "2026-12-28T14:16:54.305568+08:00",
   "profileCount": 65,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {
-    "Lily-7900.json": "4dc468ad66923ef8a9a965c519f196d91425c6ccbbe3b03118068cbd9e1c36b9",
+    "Lily-7900.json": "d33538827aafeeb8586f0e2e3d21c957ceaf06cd6200be998cbcac0244fb77af",
     "expressions/lily-morph.bin": "3d597292d662d6df13310e2ca4040881e8f0e318fa8bb39dd2e8cc91ac02fbda",
     "expressions/faces.tsv": "809a919f3dd664b7a62a520fda471edb06f82815f5aa6b5a4078a87a7ddc7eab",
-    "config.toml": "9d4b5d93e25e020644eaeaf060b738c1ef822eef6e4530fc56221176de5b1c81",
+    "config.toml": "01ff27e1f9b6382b2b711b14739ec9d873a046a893b68ae0206d84d9483524d0",
     "expressions/events.tsv": "4357bbadb18a8993b8b1860c39d0aa6087fa9f0e6f801d4829b2b6a628572a54"
   },
   "scope": "Static readback only. Does not verify in-game plugin activation."

@@ -21,8 +21,8 @@
   "colliders": 123,
   "max_length_error_mm": 1.249000902703301e-13,
   "max_residual_collision_mm": 0.05266735282184916,
-  "last_10_frames_drift_mm": 0.17638596836622913,
-  "final_speed_mm_s": 6.760906076267575,
+  "last_10_frames_drift_mm": 0.00033997428188237014,
+  "final_speed_mm_s": 2.437543587577803e-07,
   "residuals": [
     {
       "bone": "Lily_Fringe_460_00",
@@ -49,25 +49,23 @@
       "frame": 83
     }
   ],
-  "drift_over_001mm": {
-    "Lily_Braid_496_01": 0.17638596836622913
-  },
+  "drift_over_001mm": {},
   "samples": {
     "slide": {
       "frame": 88,
       "yaw_deg": 0.0,
       "displacement_mm": 33.899821382966174,
       "by_group_mm": {
-        "Braid": 23.351,
+        "Braid": 20.268,
         "Buckle": 9.039,
         "Charm": 23.86,
         "Corset": 1.386,
         "Flowers": 16.14,
         "Fringe": 20.252,
-        "Hair": 29.827,
+        "Hair": 24.913,
         "Ribbon": 24.975,
         "Sash": 32.587,
-        "Sleeve": 33.36,
+        "Sleeve": 30.815,
         "Train": 33.9
       },
       "max_edge_growth_mm": 18.319234546789296
@@ -75,18 +73,18 @@
     "turn": {
       "frame": 131,
       "yaw_deg": 129.33858989197543,
-      "displacement_mm": 65.50609993994723,
+      "displacement_mm": 58.71923177114763,
       "by_group_mm": {
-        "Braid": 3.462,
+        "Braid": 2.764,
         "Buckle": 3.211,
         "Charm": 13.24,
         "Corset": 0.408,
         "Flowers": 14.763,
         "Fringe": 8.615,
-        "Hair": 37.188,
+        "Hair": 27.58,
         "Ribbon": 21.565,
         "Sash": 21.51,
-        "Sleeve": 65.506,
+        "Sleeve": 58.719,
         "Train": 35.934
       },
       "max_edge_growth_mm": 17.622514867033775
@@ -94,9 +92,9 @@
     "recovery": {
       "frame": 252,
       "yaw_deg": 130.0,
-      "displacement_mm": 0.17638596836468676,
+      "displacement_mm": 0.00033990812529401267,
       "by_group_mm": {
-        "Braid": 0.176,
+        "Braid": 0.0,
         "Buckle": 0.0,
         "Charm": 0.0,
         "Corset": 0.0,
