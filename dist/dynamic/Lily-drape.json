@@ -1,5 +1,5 @@
 {
-  "sha256": "a18a9ed545bb416c39c8e2884cba8f12f3e45ae60efdbe77b87c1735e108d8ff",
+  "sha256": "886e934263645b658218264136359a290758f9611764c2425a3ecca81f2083bd",
   "reference_sha256": "da4ae62b6670ac19d7803242761e79a2314929d1fa15df40cc9895a4ac040ba5",
   "geometry": {
     "am_m_7900.decoded": "60dc66e374f742c4e1b64a5d529f815779ddc3801e4d718c73d0fd0d14ffd652",
@@ -41,12 +41,12 @@
           "idle_range": 6.931
         },
         "Lace": {
-          "idle": 2.225,
-          "run": 84.839,
-          "turn": 579.458,
-          "jump": 121.733,
-          "recovered": 1.261,
-          "idle_range": 4.868
+          "idle": 2.718,
+          "run": 127.135,
+          "turn": 702.363,
+          "jump": 163.956,
+          "recovered": 1.542,
+          "idle_range": 5.98
         },
         "Rear": {
           "idle": 9.189,
@@ -81,12 +81,12 @@
           "idle_range": 10.548
         },
         "Veil": {
-          "idle": 3.442,
-          "run": 51.313,
-          "turn": 62.464,
-          "jump": 53.986,
-          "recovered": 1.811,
-          "idle_range": 7.622
+          "idle": 3.605,
+          "run": 51.087,
+          "turn": 74.887,
+          "jump": 52.664,
+          "recovered": 1.938,
+          "idle_range": 8.032
         },
         "sides": {
           "front_z_max_mm": -64.03052297821151,
@@ -103,51 +103,51 @@
           "width_growth_max_mm": 5.154
         },
         "Lace870": {
-          "width_growth_p99_mm": 13.434,
-          "width_growth_max_mm": 52.531
+          "width_growth_p99_mm": 17.881,
+          "width_growth_max_mm": 85.468
         },
         "Lace909": {
-          "width_growth_p99_mm": 14.276,
-          "width_growth_max_mm": 43.766
+          "width_growth_p99_mm": 22.553,
+          "width_growth_max_mm": 58.535
         }
       },
       "panels": {
         "Lace_870": {
           "vertices": 973,
           "hem_vertices": 183,
-          "edge_growth_p999_mm": 4.774,
-          "edge_growth_peak_mm": 21.79,
-          "edge_peak_frame": 310,
-          "max_step_mm": 118.446,
-          "max_second_difference_mm": 37.762,
+          "edge_growth_p999_mm": 6.156,
+          "edge_growth_peak_mm": 24.725,
+          "edge_peak_frame": 314,
+          "max_step_mm": 122.152,
+          "max_second_difference_mm": 29.584,
           "peak_acceleration_frame": 314,
           "idle": {
-            "center_p95_mm": 17.07,
-            "hem_p95_mm": 17.255,
-            "range_mm": 33.186,
-            "step_p95_mm": 0.753
+            "center_p95_mm": 16.567,
+            "hem_p95_mm": 16.764,
+            "range_mm": 32.32,
+            "step_p95_mm": 0.738
           },
           "run": {
-            "center_p95_mm": 219.637,
-            "hem_p95_mm": 221.703,
-            "range_mm": 185.71,
-            "step_p95_mm": 12.601
+            "center_p95_mm": 220.329,
+            "hem_p95_mm": 221.784,
+            "range_mm": 211.368,
+            "step_p95_mm": 14.804
           },
           "turn": {
-            "center_p95_mm": 579.729,
-            "hem_p95_mm": 583.944,
-            "range_mm": 1107.67,
-            "step_p95_mm": 92.316
+            "center_p95_mm": 640.796,
+            "hem_p95_mm": 652.218,
+            "range_mm": 1211.87,
+            "step_p95_mm": 95.287
           },
           "jump": {
-            "center_p95_mm": 277.174,
-            "hem_p95_mm": 281.205,
-            "range_mm": 249.715,
-            "step_p95_mm": 30.589
+            "center_p95_mm": 267.426,
+            "hem_p95_mm": 270.789,
+            "range_mm": 276.579,
+            "step_p95_mm": 30.058
           },
           "rest": {
-            "center_p95_mm": 8.344,
-            "hem_p95_mm": 9.081,
+            "center_p95_mm": 8.445,
+            "hem_p95_mm": 9.128,
             "range_mm": 0.0,
             "step_p95_mm": 0.0
           }
@@ -155,39 +155,39 @@
         "Lace_909": {
           "vertices": 973,
           "hem_vertices": 183,
-          "edge_growth_p999_mm": 4.671,
-          "edge_growth_peak_mm": 16.961,
-          "edge_peak_frame": 258,
-          "max_step_mm": 118.653,
-          "max_second_difference_mm": 35.401,
+          "edge_growth_p999_mm": 6.182,
+          "edge_growth_peak_mm": 18.069,
+          "edge_peak_frame": 263,
+          "max_step_mm": 119.603,
+          "max_second_difference_mm": 29.403,
           "peak_acceleration_frame": 314,
           "idle": {
-            "center_p95_mm": 10.854,
-            "hem_p95_mm": 11.28,
-            "range_mm": 20.966,
-            "step_p95_mm": 0.471
+            "center_p95_mm": 10.672,
+            "hem_p95_mm": 11.07,
+            "range_mm": 20.648,
+            "step_p95_mm": 0.465
           },
           "run": {
-            "center_p95_mm": 193.907,
-            "hem_p95_mm": 198.679,
-            "range_mm": 173.46,
-            "step_p95_mm": 12.418
+            "center_p95_mm": 195.36,
+            "hem_p95_mm": 199.016,
+            "range_mm": 200.348,
+            "step_p95_mm": 14.345
           },
           "turn": {
-            "center_p95_mm": 516.0,
-            "hem_p95_mm": 525.081,
-            "range_mm": 1121.533,
-            "step_p95_mm": 93.361
+            "center_p95_mm": 578.893,
+            "hem_p95_mm": 596.254,
+            "range_mm": 1243.022,
+            "step_p95_mm": 98.546
           },
           "jump": {
-            "center_p95_mm": 235.206,
-            "hem_p95_mm": 240.781,
-            "range_mm": 255.873,
-            "step_p95_mm": 29.884
+            "center_p95_mm": 224.05,
+            "hem_p95_mm": 226.733,
+            "range_mm": 272.211,
+            "step_p95_mm": 30.193
           },
           "rest": {
-            "center_p95_mm": 5.189,
-            "hem_p95_mm": 6.292,
+            "center_p95_mm": 5.272,
+            "hem_p95_mm": 6.34,
             "range_mm": 0.0,
             "step_p95_mm": 0.0
           }
@@ -275,48 +275,48 @@
         "Veil_771": {
           "vertices": 910,
           "hem_vertices": 122,
-          "edge_growth_p999_mm": 5.444,
-          "edge_growth_peak_mm": 16.918,
-          "edge_peak_frame": 303,
-          "max_step_mm": 12.761,
-          "max_second_difference_mm": 5.797,
+          "edge_growth_p999_mm": 7.032,
+          "edge_growth_peak_mm": 26.533,
+          "edge_peak_frame": 253,
+          "max_step_mm": 15.498,
+          "max_second_difference_mm": 8.417,
           "peak_acceleration_frame": 367,
           "idle": {
-            "center_p95_mm": 2.885,
-            "hem_p95_mm": 5.388,
-            "range_mm": 5.52,
-            "step_p95_mm": 0.123
+            "center_p95_mm": 2.609,
+            "hem_p95_mm": 5.031,
+            "range_mm": 4.962,
+            "step_p95_mm": 0.11
           },
           "run": {
-            "center_p95_mm": 41.24,
-            "hem_p95_mm": 56.742,
-            "range_mm": 42.085,
-            "step_p95_mm": 2.733
+            "center_p95_mm": 40.865,
+            "hem_p95_mm": 55.519,
+            "range_mm": 42.258,
+            "step_p95_mm": 2.993
           },
           "turn": {
-            "center_p95_mm": 69.819,
-            "hem_p95_mm": 114.001,
-            "range_mm": 128.618,
-            "step_p95_mm": 8.776
+            "center_p95_mm": 77.098,
+            "hem_p95_mm": 120.466,
+            "range_mm": 146.503,
+            "step_p95_mm": 10.841
           },
           "jump": {
-            "center_p95_mm": 39.415,
-            "hem_p95_mm": 55.32,
-            "range_mm": 44.312,
-            "step_p95_mm": 4.853
+            "center_p95_mm": 38.412,
+            "hem_p95_mm": 54.545,
+            "range_mm": 45.78,
+            "step_p95_mm": 5.55
           },
           "rest": {
-            "center_p95_mm": 1.206,
-            "hem_p95_mm": 2.867,
+            "center_p95_mm": 1.069,
+            "hem_p95_mm": 2.694,
             "range_mm": 0.0,
             "step_p95_mm": 0.0
           }
         },
         "Lace_relative_range_mm": {
-          "idle": 22.365,
-          "run": 161.294,
-          "turn": 978.496,
-          "jump": 155.094,
+          "idle": 22.033,
+          "run": 170.784,
+          "turn": 1059.196,
+          "jump": 155.492,
           "rest": 0.0
         },
         "Sleeve_relative_range_mm": {
@@ -366,39 +366,39 @@
         },
         "veil": {
           "max_pin_error_mm": 0.0,
-          "max_edge_growth_mm": 7.096,
+          "max_edge_growth_mm": 7.064,
           "worst_frame": 303,
           "max_residual_overlap_mm": 0.0,
-          "max_edge_growth_p99_mm": 5.102,
+          "max_edge_growth_p99_mm": 5.113,
           "recovery_drift_mm": 0.0,
           "idle": {
-            "hem_p95_mm": 17.536,
-            "hem_peak_mm": 20.174,
-            "max_edge_growth_mm": 0.755,
+            "hem_p95_mm": 17.142,
+            "hem_peak_mm": 19.675,
+            "max_edge_growth_mm": 0.8,
             "max_overlap_mm": 0.0
           },
           "run": {
-            "hem_p95_mm": 231.077,
-            "hem_peak_mm": 254.807,
-            "max_edge_growth_mm": 1.776,
+            "hem_p95_mm": 230.32,
+            "hem_peak_mm": 256.979,
+            "max_edge_growth_mm": 1.886,
             "max_overlap_mm": 0.0
           },
           "turn": {
-            "hem_p95_mm": 622.546,
-            "hem_peak_mm": 777.717,
-            "max_edge_growth_mm": 7.096,
+            "hem_p95_mm": 685.317,
+            "hem_peak_mm": 801.361,
+            "max_edge_growth_mm": 7.064,
             "max_overlap_mm": 0.0
           },
           "jump": {
-            "hem_p95_mm": 270.573,
-            "hem_peak_mm": 326.493,
-            "max_edge_growth_mm": 2.181,
+            "hem_p95_mm": 274.243,
+            "hem_peak_mm": 312.385,
+            "max_edge_growth_mm": 2.588,
             "max_overlap_mm": 0.0
           },
           "rest": {
-            "hem_p95_mm": 9.647,
-            "hem_peak_mm": 9.647,
-            "max_edge_growth_mm": 0.401,
+            "hem_p95_mm": 9.814,
+            "hem_peak_mm": 9.814,
+            "max_edge_growth_mm": 0.472,
             "max_overlap_mm": 0.0
           }
         }
@@ -540,16 +540,16 @@
           "max_second_difference_mm": 12.517
         },
         "Veil": {
-          "step_p99_mm": 7.375,
-          "max_step_mm": 18.846,
-          "max_step_frame": 249,
-          "max_second_difference_mm": 14.425
+          "step_p99_mm": 9.202,
+          "max_step_mm": 29.704,
+          "max_step_frame": 311,
+          "max_second_difference_mm": 22.306
         },
         "Lace": {
-          "step_p99_mm": 55.539,
-          "max_step_mm": 121.594,
-          "max_step_frame": 311,
-          "max_second_difference_mm": 53.576
+          "step_p99_mm": 65.069,
+          "max_step_mm": 129.245,
+          "max_step_frame": 313,
+          "max_second_difference_mm": 74.898
         },
         "Sleeve": {
           "step_p99_mm": 56.001,
@@ -805,12 +805,12 @@
           "idle_range": 6.931
         },
         "Lace": {
-          "idle": 2.225,
-          "run": 84.839,
-          "turn": 551.85,
-          "jump": 121.751,
-          "recovered": 1.261,
-          "idle_range": 4.868
+          "idle": 2.718,
+          "run": 127.135,
+          "turn": 683.946,
+          "jump": 163.834,
+          "recovered": 1.542,
+          "idle_range": 5.98
         },
         "Rear": {
           "idle": 9.189,
@@ -845,12 +845,12 @@
           "idle_range": 10.548
         },
         "Veil": {
-          "idle": 3.442,
-          "run": 51.313,
-          "turn": 90.524,
-          "jump": 53.986,
-          "recovered": 1.811,
-          "idle_range": 7.622
+          "idle": 3.605,
+          "run": 51.087,
+          "turn": 96.426,
+          "jump": 53.078,
+          "recovered": 1.938,
+          "idle_range": 8.032
         },
         "sides": {
           "front_z_max_mm": -62.435462098894796,
@@ -867,51 +867,51 @@
           "width_growth_max_mm": 4.896
         },
         "Lace870": {
-          "width_growth_p99_mm": 13.312,
-          "width_growth_max_mm": 51.303
+          "width_growth_p99_mm": 15.937,
+          "width_growth_max_mm": 64.349
         },
         "Lace909": {
-          "width_growth_p99_mm": 14.124,
-          "width_growth_max_mm": 50.194
+          "width_growth_p99_mm": 18.517,
+          "width_growth_max_mm": 61.701
         }
       },
       "panels": {
         "Lace_870": {
           "vertices": 973,
           "hem_vertices": 183,
-          "edge_growth_p999_mm": 4.942,
-          "edge_growth_peak_mm": 19.871,
-          "edge_peak_frame": 260,
-          "max_step_mm": 105.104,
-          "max_second_difference_mm": 28.972,
+          "edge_growth_p999_mm": 6.373,
+          "edge_growth_peak_mm": 22.56,
+          "edge_peak_frame": 266,
+          "max_step_mm": 107.741,
+          "max_second_difference_mm": 26.014,
           "peak_acceleration_frame": 314,
           "idle": {
-            "center_p95_mm": 17.07,
-            "hem_p95_mm": 17.255,
-            "range_mm": 33.186,
-            "step_p95_mm": 0.753
+            "center_p95_mm": 16.567,
+            "hem_p95_mm": 16.764,
+            "range_mm": 32.32,
+            "step_p95_mm": 0.738
           },
           "run": {
-            "center_p95_mm": 219.637,
-            "hem_p95_mm": 221.703,
-            "range_mm": 185.71,
-            "step_p95_mm": 12.601
+            "center_p95_mm": 220.329,
+            "hem_p95_mm": 221.784,
+            "range_mm": 211.368,
+            "step_p95_mm": 14.804
           },
           "turn": {
-            "center_p95_mm": 580.731,
-            "hem_p95_mm": 585.052,
-            "range_mm": 1196.853,
-            "step_p95_mm": 99.684
+            "center_p95_mm": 633.85,
+            "hem_p95_mm": 644.705,
+            "range_mm": 1266.426,
+            "step_p95_mm": 103.298
           },
           "jump": {
-            "center_p95_mm": 277.18,
-            "hem_p95_mm": 281.218,
-            "range_mm": 249.731,
-            "step_p95_mm": 30.588
+            "center_p95_mm": 267.471,
+            "hem_p95_mm": 270.847,
+            "range_mm": 276.538,
+            "step_p95_mm": 30.051
           },
           "rest": {
-            "center_p95_mm": 8.344,
-            "hem_p95_mm": 9.081,
+            "center_p95_mm": 8.445,
+            "hem_p95_mm": 9.128,
             "range_mm": 0.0,
             "step_p95_mm": 0.0
           }
@@ -919,39 +919,39 @@
         "Lace_909": {
           "vertices": 973,
           "hem_vertices": 183,
-          "edge_growth_p999_mm": 4.67,
-          "edge_growth_peak_mm": 20.086,
-          "edge_peak_frame": 310,
-          "max_step_mm": 106.927,
-          "max_second_difference_mm": 31.559,
+          "edge_growth_p999_mm": 5.807,
+          "edge_growth_peak_mm": 20.07,
+          "edge_peak_frame": 315,
+          "max_step_mm": 106.624,
+          "max_second_difference_mm": 25.469,
           "peak_acceleration_frame": 314,
           "idle": {
-            "center_p95_mm": 10.854,
-            "hem_p95_mm": 11.28,
-            "range_mm": 20.966,
-            "step_p95_mm": 0.471
+            "center_p95_mm": 10.672,
+            "hem_p95_mm": 11.07,
+            "range_mm": 20.648,
+            "step_p95_mm": 0.465
           },
           "run": {
-            "center_p95_mm": 193.907,
-            "hem_p95_mm": 198.679,
-            "range_mm": 173.46,
-            "step_p95_mm": 12.418
+            "center_p95_mm": 195.36,
+            "hem_p95_mm": 199.016,
+            "range_mm": 200.348,
+            "step_p95_mm": 14.345
           },
           "turn": {
-            "center_p95_mm": 591.509,
-            "hem_p95_mm": 600.723,
-            "range_mm": 1207.067,
-            "step_p95_mm": 98.749
+            "center_p95_mm": 639.937,
+            "hem_p95_mm": 644.76,
+            "range_mm": 1277.198,
+            "step_p95_mm": 100.885
           },
           "jump": {
-            "center_p95_mm": 235.206,
-            "hem_p95_mm": 240.781,
-            "range_mm": 255.874,
-            "step_p95_mm": 29.882
+            "center_p95_mm": 224.05,
+            "hem_p95_mm": 226.733,
+            "range_mm": 272.195,
+            "step_p95_mm": 30.193
           },
           "rest": {
-            "center_p95_mm": 5.189,
-            "hem_p95_mm": 6.292,
+            "center_p95_mm": 5.272,
+            "hem_p95_mm": 6.34,
             "range_mm": 0.0,
             "step_p95_mm": 0.0
           }
@@ -1039,48 +1039,48 @@
         "Veil_771": {
           "vertices": 910,
           "hem_vertices": 122,
-          "edge_growth_p999_mm": 6.969,
-          "edge_growth_peak_mm": 26.773,
-          "edge_peak_frame": 303,
-          "max_step_mm": 15.139,
-          "max_second_difference_mm": 5.797,
+          "edge_growth_p999_mm": 8.633,
+          "edge_growth_peak_mm": 28.961,
+          "edge_peak_frame": 302,
+          "max_step_mm": 18.113,
+          "max_second_difference_mm": 8.399,
           "peak_acceleration_frame": 367,
           "idle": {
-            "center_p95_mm": 2.885,
-            "hem_p95_mm": 5.388,
-            "range_mm": 5.52,
-            "step_p95_mm": 0.123
+            "center_p95_mm": 2.609,
+            "hem_p95_mm": 5.031,
+            "range_mm": 4.962,
+            "step_p95_mm": 0.11
           },
           "run": {
-            "center_p95_mm": 41.24,
-            "hem_p95_mm": 56.742,
-            "range_mm": 42.084,
-            "step_p95_mm": 2.733
+            "center_p95_mm": 40.865,
+            "hem_p95_mm": 55.519,
+            "range_mm": 42.258,
+            "step_p95_mm": 2.993
           },
           "turn": {
-            "center_p95_mm": 89.265,
-            "hem_p95_mm": 139.843,
-            "range_mm": 170.469,
-            "step_p95_mm": 13.312
+            "center_p95_mm": 97.218,
+            "hem_p95_mm": 143.546,
+            "range_mm": 188.201,
+            "step_p95_mm": 16.107
           },
           "jump": {
-            "center_p95_mm": 39.415,
-            "hem_p95_mm": 55.32,
-            "range_mm": 44.312,
-            "step_p95_mm": 4.853
+            "center_p95_mm": 38.43,
+            "hem_p95_mm": 54.545,
+            "range_mm": 45.79,
+            "step_p95_mm": 5.542
           },
           "rest": {
-            "center_p95_mm": 1.206,
-            "hem_p95_mm": 2.867,
+            "center_p95_mm": 1.069,
+            "hem_p95_mm": 2.694,
             "range_mm": 0.0,
             "step_p95_mm": 0.0
           }
         },
         "Lace_relative_range_mm": {
-          "idle": 22.365,
-          "run": 161.294,
-          "turn": 1032.117,
-          "jump": 155.098,
+          "idle": 22.033,
+          "run": 170.784,
+          "turn": 1091.742,
+          "jump": 155.531,
           "rest": 0.0
         },
         "Sleeve_relative_range_mm": {
@@ -1130,39 +1130,39 @@
         },
         "veil": {
           "max_pin_error_mm": 0.0,
-          "max_edge_growth_mm": 8.781,
-          "worst_frame": 304,
+          "max_edge_growth_mm": 8.06,
+          "worst_frame": 303,
           "max_residual_overlap_mm": 0.0,
-          "max_edge_growth_p99_mm": 5.175,
+          "max_edge_growth_p99_mm": 5.216,
           "recovery_drift_mm": 0.0,
           "idle": {
-            "hem_p95_mm": 17.536,
-            "hem_peak_mm": 20.174,
-            "max_edge_growth_mm": 0.755,
+            "hem_p95_mm": 17.142,
+            "hem_peak_mm": 19.675,
+            "max_edge_growth_mm": 0.8,
             "max_overlap_mm": 0.0
           },
           "run": {
-            "hem_p95_mm": 231.077,
-            "hem_peak_mm": 254.807,
-            "max_edge_growth_mm": 1.776,
+            "hem_p95_mm": 230.32,
+            "hem_peak_mm": 256.979,
+            "max_edge_growth_mm": 1.886,
             "max_overlap_mm": 0.0
           },
           "turn": {
-            "hem_p95_mm": 655.209,
-            "hem_peak_mm": 785.018,
-            "max_edge_growth_mm": 8.781,
+            "hem_p95_mm": 700.181,
+            "hem_peak_mm": 837.397,
+            "max_edge_growth_mm": 8.06,
             "max_overlap_mm": 0.0
           },
           "jump": {
-            "hem_p95_mm": 270.575,
-            "hem_peak_mm": 326.505,
-            "max_edge_growth_mm": 2.181,
+            "hem_p95_mm": 274.243,
+            "hem_peak_mm": 312.335,
+            "max_edge_growth_mm": 2.588,
             "max_overlap_mm": 0.0
           },
           "rest": {
-            "hem_p95_mm": 9.647,
-            "hem_peak_mm": 9.647,
-            "max_edge_growth_mm": 0.401,
+            "hem_p95_mm": 9.814,
+            "hem_peak_mm": 9.814,
+            "max_edge_growth_mm": 0.472,
             "max_overlap_mm": 0.0
           }
         }
@@ -1304,16 +1304,16 @@
           "max_second_difference_mm": 11.865
         },
         "Veil": {
-          "step_p99_mm": 8.879,
-          "max_step_mm": 28.994,
-          "max_step_frame": 295,
-          "max_second_difference_mm": 23.624
+          "step_p99_mm": 10.546,
+          "max_step_mm": 29.427,
+          "max_step_frame": 300,
+          "max_second_difference_mm": 26.608
         },
         "Lace": {
-          "step_p99_mm": 56.9,
-          "max_step_mm": 92.871,
-          "max_step_frame": 262,
-          "max_second_difference_mm": 43.07
+          "step_p99_mm": 64.652,
+          "max_step_mm": 103.123,
+          "max_step_frame": 249,
+          "max_second_difference_mm": 42.356
         },
         "Sleeve": {
           "step_p99_mm": 55.014,
@@ -1446,8 +1446,54 @@
             ]
           }
         },
-        "arms": {},
-        "sleeves": {}
+        "arms": {
+          "Lace_870": {
+            "crossing_frames": 6,
+            "peak_pairs": 214,
+            "worst_frame": 304,
+            "spans": [
+              [
+                301,
+                306
+              ]
+            ]
+          },
+          "Lace_909": {
+            "crossing_frames": 6,
+            "peak_pairs": 193,
+            "worst_frame": 248,
+            "spans": [
+              [
+                246,
+                251
+              ]
+            ]
+          }
+        },
+        "sleeves": {
+          "Lace_870": {
+            "crossing_frames": 7,
+            "peak_pairs": 237,
+            "worst_frame": 302,
+            "spans": [
+              [
+                301,
+                307
+              ]
+            ]
+          },
+          "Lace_909": {
+            "crossing_frames": 5,
+            "peak_pairs": 233,
+            "worst_frame": 250,
+            "spans": [
+              [
+                248,
+                252
+              ]
+            ]
+          }
+        }
       },
       "fringe_contacts": {
         "bind": {
@@ -1569,12 +1615,12 @@
           "idle_range": 22.588
         },
         "Lace": {
-          "idle": 26.122,
-          "run": 148.859,
-          "turn": 661.987,
-          "jump": 246.068,
-          "recovered": 26.513,
-          "idle_range": 64.232
+          "idle": 28.884,
+          "run": 210.807,
+          "turn": 707.783,
+          "jump": 287.302,
+          "recovered": 30.137,
+          "idle_range": 74.586
         },
         "Rear": {
           "idle": 89.1,
@@ -1609,12 +1655,12 @@
           "idle_range": 12.544
         },
         "Veil": {
-          "idle": 68.247,
-          "run": 91.646,
-          "turn": 123.692,
-          "jump": 93.808,
-          "recovered": 69.182,
-          "idle_range": 168.108
+          "idle": 77.863,
+          "run": 100.421,
+          "turn": 124.35,
+          "jump": 103.31,
+          "recovered": 77.345,
+          "idle_range": 184.774
         },
         "sides": {
           "front_z_max_mm": -26.003679727000538,
@@ -1631,93 +1677,93 @@
           "width_growth_max_mm": 10.489
         },
         "Lace870": {
-          "width_growth_p99_mm": 24.321,
-          "width_growth_max_mm": 59.485
+          "width_growth_p99_mm": 28.217,
+          "width_growth_max_mm": 113.932
         },
         "Lace909": {
-          "width_growth_p99_mm": 20.237,
-          "width_growth_max_mm": 55.59
+          "width_growth_p99_mm": 31.325,
+          "width_growth_max_mm": 71.196
         }
       },
       "panels": {
         "Lace_870": {
           "vertices": 973,
           "hem_vertices": 183,
-          "edge_growth_p999_mm": 7.68,
-          "edge_growth_peak_mm": 22.238,
-          "edge_peak_frame": 252,
-          "max_step_mm": 149.199,
-          "max_second_difference_mm": 46.864,
-          "peak_acceleration_frame": 299,
+          "edge_growth_p999_mm": 9.242,
+          "edge_growth_peak_mm": 30.756,
+          "edge_peak_frame": 249,
+          "max_step_mm": 147.827,
+          "max_second_difference_mm": 62.248,
+          "peak_acceleration_frame": 248,
           "idle": {
-            "center_p95_mm": 539.755,
-            "hem_p95_mm": 553.542,
-            "range_mm": 737.862,
-            "step_p95_mm": 45.705
+            "center_p95_mm": 533.235,
+            "hem_p95_mm": 547.759,
+            "range_mm": 731.501,
+            "step_p95_mm": 45.307
           },
           "run": {
-            "center_p95_mm": 359.477,
-            "hem_p95_mm": 368.187,
-            "range_mm": 243.762,
-            "step_p95_mm": 22.615
+            "center_p95_mm": 375.986,
+            "hem_p95_mm": 387.45,
+            "range_mm": 275.412,
+            "step_p95_mm": 25.067
           },
           "turn": {
-            "center_p95_mm": 749.048,
-            "hem_p95_mm": 746.967,
-            "range_mm": 1389.089,
-            "step_p95_mm": 134.409
+            "center_p95_mm": 741.629,
+            "hem_p95_mm": 756.698,
+            "range_mm": 1434.301,
+            "step_p95_mm": 137.626
           },
           "jump": {
-            "center_p95_mm": 434.619,
-            "hem_p95_mm": 432.479,
-            "range_mm": 410.069,
-            "step_p95_mm": 46.648
+            "center_p95_mm": 437.728,
+            "hem_p95_mm": 441.115,
+            "range_mm": 424.308,
+            "step_p95_mm": 46.8
           },
           "rest": {
-            "center_p95_mm": 267.916,
-            "hem_p95_mm": 286.797,
-            "range_mm": 0.018,
-            "step_p95_mm": 0.003
+            "center_p95_mm": 266.979,
+            "hem_p95_mm": 285.756,
+            "range_mm": 0.079,
+            "step_p95_mm": 0.01
           }
         },
         "Lace_909": {
           "vertices": 973,
           "hem_vertices": 183,
-          "edge_growth_p999_mm": 7.613,
-          "edge_growth_peak_mm": 18.745,
-          "edge_peak_frame": 258,
-          "max_step_mm": 155.273,
-          "max_second_difference_mm": 45.695,
-          "peak_acceleration_frame": 260,
+          "edge_growth_p999_mm": 9.171,
+          "edge_growth_peak_mm": 22.11,
+          "edge_peak_frame": 262,
+          "max_step_mm": 146.967,
+          "max_second_difference_mm": 40.672,
+          "peak_acceleration_frame": 250,
           "idle": {
-            "center_p95_mm": 440.685,
-            "hem_p95_mm": 453.806,
-            "range_mm": 602.83,
-            "step_p95_mm": 35.781
+            "center_p95_mm": 436.485,
+            "hem_p95_mm": 450.32,
+            "range_mm": 599.152,
+            "step_p95_mm": 35.54
           },
           "run": {
-            "center_p95_mm": 435.709,
-            "hem_p95_mm": 440.26,
-            "range_mm": 242.889,
-            "step_p95_mm": 22.533
+            "center_p95_mm": 440.568,
+            "hem_p95_mm": 446.795,
+            "range_mm": 275.06,
+            "step_p95_mm": 25.054
           },
           "turn": {
-            "center_p95_mm": 840.252,
-            "hem_p95_mm": 851.179,
-            "range_mm": 1338.5,
-            "step_p95_mm": 129.673
+            "center_p95_mm": 858.16,
+            "hem_p95_mm": 873.692,
+            "range_mm": 1364.574,
+            "step_p95_mm": 125.595
           },
           "jump": {
-            "center_p95_mm": 553.424,
-            "hem_p95_mm": 556.293,
-            "range_mm": 421.692,
-            "step_p95_mm": 49.574
+            "center_p95_mm": 543.909,
+            "hem_p95_mm": 548.851,
+            "range_mm": 447.419,
+            "step_p95_mm": 49.512
           },
           "rest": {
-            "center_p95_mm": 226.556,
-            "hem_p95_mm": 246.432,
-            "range_mm": 0.017,
-            "step_p95_mm": 0.003
+            "center_p95_mm": 226.509,
+            "hem_p95_mm": 244.732,
+            "range_mm": 0.076,
+            "step_p95_mm": 0.01
           }
         },
         "Sleeve_547": {
@@ -1803,49 +1849,49 @@
         "Veil_771": {
           "vertices": 910,
           "hem_vertices": 122,
-          "edge_growth_p999_mm": 10.793,
-          "edge_growth_peak_mm": 27.327,
-          "edge_peak_frame": 250,
-          "max_step_mm": 22.194,
-          "max_second_difference_mm": 7.945,
+          "edge_growth_p999_mm": 11.536,
+          "edge_growth_peak_mm": 30.756,
+          "edge_peak_frame": 249,
+          "max_step_mm": 24.479,
+          "max_second_difference_mm": 9.406,
           "peak_acceleration_frame": 298,
           "idle": {
-            "center_p95_mm": 116.775,
-            "hem_p95_mm": 162.271,
-            "range_mm": 164.962,
-            "step_p95_mm": 10.023
+            "center_p95_mm": 112.879,
+            "hem_p95_mm": 154.785,
+            "range_mm": 160.031,
+            "step_p95_mm": 10.126
           },
           "run": {
-            "center_p95_mm": 100.081,
-            "hem_p95_mm": 135.795,
-            "range_mm": 62.024,
-            "step_p95_mm": 7.063
+            "center_p95_mm": 99.02,
+            "hem_p95_mm": 133.044,
+            "range_mm": 64.566,
+            "step_p95_mm": 7.155
           },
           "turn": {
-            "center_p95_mm": 144.0,
-            "hem_p95_mm": 200.67,
-            "range_mm": 191.502,
-            "step_p95_mm": 18.832
+            "center_p95_mm": 144.839,
+            "hem_p95_mm": 202.491,
+            "range_mm": 202.614,
+            "step_p95_mm": 20.932
           },
           "jump": {
-            "center_p95_mm": 107.552,
-            "hem_p95_mm": 131.753,
-            "range_mm": 80.82,
-            "step_p95_mm": 10.411
+            "center_p95_mm": 101.415,
+            "hem_p95_mm": 128.338,
+            "range_mm": 85.9,
+            "step_p95_mm": 11.477
           },
           "rest": {
-            "center_p95_mm": 63.528,
-            "hem_p95_mm": 104.627,
+            "center_p95_mm": 61.392,
+            "hem_p95_mm": 100.566,
             "range_mm": 0.0,
             "step_p95_mm": 0.0
           }
         },
         "Lace_relative_range_mm": {
-          "idle": 511.277,
-          "run": 203.969,
-          "turn": 1128.189,
-          "jump": 215.905,
-          "rest": 0.018
+          "idle": 499.618,
+          "run": 206.512,
+          "turn": 1159.941,
+          "jump": 215.247,
+          "rest": 0.095
         },
         "Sleeve_relative_range_mm": {
           "idle": 7.683,
@@ -1894,39 +1940,39 @@
         },
         "veil": {
           "max_pin_error_mm": 0.0,
-          "max_edge_growth_mm": 10.062,
-          "worst_frame": 251,
+          "max_edge_growth_mm": 9.786,
+          "worst_frame": 250,
           "max_residual_overlap_mm": 0.0,
-          "max_edge_growth_p99_mm": 6.304,
+          "max_edge_growth_p99_mm": 5.721,
           "recovery_drift_mm": 0.0,
           "idle": {
-            "hem_p95_mm": 508.122,
-            "hem_peak_mm": 695.361,
-            "max_edge_growth_mm": 6.867,
+            "hem_p95_mm": 505.879,
+            "hem_peak_mm": 693.141,
+            "max_edge_growth_mm": 6.25,
             "max_overlap_mm": 0.0
           },
           "run": {
-            "hem_p95_mm": 462.245,
-            "hem_peak_mm": 493.02,
-            "max_edge_growth_mm": 1.939,
+            "hem_p95_mm": 471.777,
+            "hem_peak_mm": 501.528,
+            "max_edge_growth_mm": 1.963,
             "max_overlap_mm": 0.0
           },
           "turn": {
-            "hem_p95_mm": 844.474,
-            "hem_peak_mm": 1031.113,
-            "max_edge_growth_mm": 10.062,
+            "hem_p95_mm": 864.17,
+            "hem_peak_mm": 985.366,
+            "max_edge_growth_mm": 9.786,
             "max_overlap_mm": 0.0
           },
           "jump": {
-            "hem_p95_mm": 522.085,
-            "hem_peak_mm": 654.78,
-            "max_edge_growth_mm": 3.838,
+            "hem_p95_mm": 542.044,
+            "hem_peak_mm": 638.143,
+            "max_edge_growth_mm": 4.139,
             "max_overlap_mm": 0.0
           },
           "rest": {
-            "hem_p95_mm": 300.026,
-            "hem_peak_mm": 300.029,
-            "max_edge_growth_mm": 0.401,
+            "hem_p95_mm": 300.923,
+            "hem_peak_mm": 301.029,
+            "max_edge_growth_mm": 0.472,
             "max_overlap_mm": 0.0
           }
         }
@@ -2068,16 +2114,16 @@
           "max_second_difference_mm": 24.68
         },
         "Veil": {
-          "step_p99_mm": 14.848,
-          "max_step_mm": 32.687,
-          "max_step_frame": 416,
-          "max_second_difference_mm": 31.467
+          "step_p99_mm": 16.575,
+          "max_step_mm": 44.647,
+          "max_step_frame": 290,
+          "max_second_difference_mm": 35.873
         },
         "Lace": {
-          "step_p99_mm": 80.891,
-          "max_step_mm": 146.255,
-          "max_step_frame": 258,
-          "max_second_difference_mm": 65.931
+          "step_p99_mm": 86.408,
+          "max_step_mm": 154.601,
+          "max_step_frame": 247,
+          "max_second_difference_mm": 103.103
         },
         "Sleeve": {
           "step_p99_mm": 82.746,
@@ -2198,80 +2244,79 @@
         },
         "arms": {
           "Veil": {
-            "crossing_frames": 16,
-            "peak_pairs": 20,
-            "worst_frame": 415,
+            "crossing_frames": 20,
+            "peak_pairs": 41,
+            "worst_frame": 362,
             "spans": [
               [
                 147,
-                148
+                149
               ],
               [
-                181,
-                182
+                164,
+                165
               ],
               [
-                214,
-                215
+                198,
+                199
               ],
               [
-                243,
-                244
+                231,
+                232
               ],
               [
-                315,
-                316
+                362,
+                366
               ],
               [
-                332,
-                332
-              ],
-              [
-                365,
-                365
-              ],
-              [
-                415,
+                412,
                 417
-              ],
-              [
-                433,
-                433
               ]
             ]
           },
           "Lace_870": {
-            "crossing_frames": 4,
-            "peak_pairs": 191,
-            "worst_frame": 246,
+            "crossing_frames": 6,
+            "peak_pairs": 288,
+            "worst_frame": 247,
             "spans": [
               [
                 244,
-                247
+                249
+              ]
+            ]
+          },
+          "Lace_909": {
+            "crossing_frames": 5,
+            "peak_pairs": 225,
+            "worst_frame": 291,
+            "spans": [
+              [
+                290,
+                294
               ]
             ]
           }
         },
         "sleeves": {
           "Lace_870": {
-            "crossing_frames": 4,
-            "peak_pairs": 148,
-            "worst_frame": 247,
+            "crossing_frames": 6,
+            "peak_pairs": 276,
+            "worst_frame": 246,
             "spans": [
               [
                 245,
-                248
+                250
               ]
             ]
           },
           "Lace_909": {
-            "crossing_frames": 3,
-            "peak_pairs": 27,
-            "worst_frame": 292,
+            "crossing_frames": 7,
+            "peak_pairs": 293,
+            "worst_frame": 290,
             "spans": [
               [
-                291,
-                293
+                289,
+                295
               ]
             ]
           }
@@ -2397,12 +2442,12 @@
           "idle_range": 23.128
         },
         "Lace": {
-          "idle": 36.174,
-          "run": 150.261,
-          "turn": 673.783,
-          "jump": 240.772,
-          "recovered": 36.196,
-          "idle_range": 66.168
+          "idle": 39.884,
+          "run": 210.743,
+          "turn": 707.222,
+          "jump": 284.398,
+          "recovered": 40.653,
+          "idle_range": 77.862
         },
         "Rear": {
           "idle": 21.7,
@@ -2437,12 +2482,12 @@
           "idle_range": 11.168
         },
         "Veil": {
-          "idle": 68.961,
-          "run": 101.031,
-          "turn": 121.909,
-          "jump": 93.834,
-          "recovered": 69.427,
-          "idle_range": 170.161
+          "idle": 71.811,
+          "run": 99.995,
+          "turn": 125.59,
+          "jump": 104.085,
+          "recovered": 72.182,
+          "idle_range": 179.365
         },
         "sides": {
           "front_z_max_mm": -30.686233681458365,
@@ -2459,93 +2504,93 @@
           "width_growth_max_mm": 5.384
         },
         "Lace870": {
-          "width_growth_p99_mm": 25.471,
-          "width_growth_max_mm": 57.741
+          "width_growth_p99_mm": 32.918,
+          "width_growth_max_mm": 107.351
         },
         "Lace909": {
-          "width_growth_p99_mm": 22.023,
-          "width_growth_max_mm": 70.164
+          "width_growth_p99_mm": 29.972,
+          "width_growth_max_mm": 86.037
         }
       },
       "panels": {
         "Lace_870": {
           "vertices": 973,
           "hem_vertices": 183,
-          "edge_growth_p999_mm": 7.393,
-          "edge_growth_peak_mm": 24.202,
-          "edge_peak_frame": 291,
-          "max_step_mm": 173.375,
-          "max_second_difference_mm": 57.229,
-          "peak_acceleration_frame": 299,
+          "edge_growth_p999_mm": 8.703,
+          "edge_growth_peak_mm": 29.292,
+          "edge_peak_frame": 292,
+          "max_step_mm": 169.265,
+          "max_second_difference_mm": 69.121,
+          "peak_acceleration_frame": 287,
           "idle": {
-            "center_p95_mm": 555.416,
-            "hem_p95_mm": 565.412,
-            "range_mm": 756.016,
-            "step_p95_mm": 45.115
+            "center_p95_mm": 550.475,
+            "hem_p95_mm": 559.967,
+            "range_mm": 750.516,
+            "step_p95_mm": 44.928
           },
           "run": {
-            "center_p95_mm": 545.987,
-            "hem_p95_mm": 556.411,
-            "range_mm": 244.253,
-            "step_p95_mm": 22.615
+            "center_p95_mm": 547.136,
+            "hem_p95_mm": 557.737,
+            "range_mm": 275.503,
+            "step_p95_mm": 25.067
           },
           "turn": {
-            "center_p95_mm": 829.004,
-            "hem_p95_mm": 835.021,
-            "range_mm": 1327.89,
-            "step_p95_mm": 128.246
+            "center_p95_mm": 858.617,
+            "hem_p95_mm": 863.051,
+            "range_mm": 1407.209,
+            "step_p95_mm": 144.249
           },
           "jump": {
-            "center_p95_mm": 610.008,
-            "hem_p95_mm": 614.013,
-            "range_mm": 409.887,
-            "step_p95_mm": 46.62
+            "center_p95_mm": 591.66,
+            "hem_p95_mm": 594.015,
+            "range_mm": 424.341,
+            "step_p95_mm": 46.385
           },
           "rest": {
-            "center_p95_mm": 309.152,
-            "hem_p95_mm": 326.223,
-            "range_mm": 0.018,
-            "step_p95_mm": 0.003
+            "center_p95_mm": 308.24,
+            "hem_p95_mm": 325.139,
+            "range_mm": 0.077,
+            "step_p95_mm": 0.01
           }
         },
         "Lace_909": {
           "vertices": 973,
           "hem_vertices": 183,
-          "edge_growth_p999_mm": 7.387,
-          "edge_growth_peak_mm": 18.779,
-          "edge_peak_frame": 297,
-          "max_step_mm": 172.268,
-          "max_second_difference_mm": 56.563,
-          "peak_acceleration_frame": 299,
+          "edge_growth_p999_mm": 8.116,
+          "edge_growth_peak_mm": 23.347,
+          "edge_peak_frame": 300,
+          "max_step_mm": 170.094,
+          "max_second_difference_mm": 48.907,
+          "peak_acceleration_frame": 295,
           "idle": {
-            "center_p95_mm": 444.047,
-            "hem_p95_mm": 451.355,
-            "range_mm": 606.689,
-            "step_p95_mm": 35.748
+            "center_p95_mm": 439.928,
+            "hem_p95_mm": 447.395,
+            "range_mm": 603.106,
+            "step_p95_mm": 35.553
           },
           "run": {
-            "center_p95_mm": 408.164,
-            "hem_p95_mm": 431.726,
-            "range_mm": 242.87,
-            "step_p95_mm": 22.533
+            "center_p95_mm": 420.343,
+            "hem_p95_mm": 442.674,
+            "range_mm": 275.5,
+            "step_p95_mm": 25.072
           },
           "turn": {
-            "center_p95_mm": 610.559,
-            "hem_p95_mm": 625.76,
-            "range_mm": 1276.221,
-            "step_p95_mm": 125.61
+            "center_p95_mm": 628.706,
+            "hem_p95_mm": 658.779,
+            "range_mm": 1346.485,
+            "step_p95_mm": 125.018
           },
           "jump": {
-            "center_p95_mm": 478.612,
-            "hem_p95_mm": 490.659,
-            "range_mm": 421.669,
-            "step_p95_mm": 49.497
+            "center_p95_mm": 458.858,
+            "hem_p95_mm": 467.47,
+            "range_mm": 446.719,
+            "step_p95_mm": 49.541
           },
           "rest": {
-            "center_p95_mm": 259.282,
-            "hem_p95_mm": 281.549,
-            "range_mm": 0.018,
-            "step_p95_mm": 0.003
+            "center_p95_mm": 258.926,
+            "hem_p95_mm": 279.96,
+            "range_mm": 0.079,
+            "step_p95_mm": 0.01
           }
         },
         "Sleeve_547": {
@@ -2631,49 +2676,49 @@
         "Veil_771": {
           "vertices": 910,
           "hem_vertices": 122,
-          "edge_growth_p999_mm": 10.471,
-          "edge_growth_peak_mm": 24.244,
-          "edge_peak_frame": 291,
-          "max_step_mm": 22.609,
-          "max_second_difference_mm": 8.648,
+          "edge_growth_p999_mm": 10.981,
+          "edge_growth_peak_mm": 29.594,
+          "edge_peak_frame": 53,
+          "max_step_mm": 26.397,
+          "max_second_difference_mm": 10.849,
           "peak_acceleration_frame": 298,
           "idle": {
-            "center_p95_mm": 119.814,
-            "hem_p95_mm": 162.753,
-            "range_mm": 167.717,
-            "step_p95_mm": 9.767
+            "center_p95_mm": 114.38,
+            "hem_p95_mm": 156.929,
+            "range_mm": 161.053,
+            "step_p95_mm": 9.513
           },
           "run": {
-            "center_p95_mm": 116.873,
-            "hem_p95_mm": 159.007,
-            "range_mm": 62.025,
-            "step_p95_mm": 7.063
+            "center_p95_mm": 112.764,
+            "hem_p95_mm": 155.99,
+            "range_mm": 63.838,
+            "step_p95_mm": 7.057
           },
           "turn": {
-            "center_p95_mm": 134.583,
-            "hem_p95_mm": 201.727,
-            "range_mm": 155.906,
-            "step_p95_mm": 13.577
+            "center_p95_mm": 132.402,
+            "hem_p95_mm": 200.018,
+            "range_mm": 177.594,
+            "step_p95_mm": 16.183
           },
           "jump": {
-            "center_p95_mm": 117.908,
-            "hem_p95_mm": 155.754,
-            "range_mm": 82.63,
-            "step_p95_mm": 10.542
+            "center_p95_mm": 113.559,
+            "hem_p95_mm": 152.861,
+            "range_mm": 86.693,
+            "step_p95_mm": 11.322
           },
           "rest": {
-            "center_p95_mm": 66.435,
-            "hem_p95_mm": 108.627,
+            "center_p95_mm": 64.103,
+            "hem_p95_mm": 105.781,
             "range_mm": 0.0,
             "step_p95_mm": 0.0
           }
         },
         "Lace_relative_range_mm": {
-          "idle": 509.419,
-          "run": 203.971,
-          "turn": 1145.199,
-          "jump": 216.07,
-          "rest": 0.018
+          "idle": 496.767,
+          "run": 206.303,
+          "turn": 1219.933,
+          "jump": 214.535,
+          "rest": 0.095
         },
         "Sleeve_relative_range_mm": {
           "idle": 7.72,
@@ -2722,39 +2767,39 @@
         },
         "veil": {
           "max_pin_error_mm": 0.0,
-          "max_edge_growth_mm": 10.425,
-          "worst_frame": 290,
+          "max_edge_growth_mm": 10.784,
+          "worst_frame": 292,
           "max_residual_overlap_mm": 0.0,
-          "max_edge_growth_p99_mm": 5.824,
+          "max_edge_growth_p99_mm": 5.374,
           "recovery_drift_mm": 0.0,
           "idle": {
-            "hem_p95_mm": 505.041,
-            "hem_peak_mm": 692.532,
-            "max_edge_growth_mm": 7.725,
+            "hem_p95_mm": 506.08,
+            "hem_peak_mm": 692.349,
+            "max_edge_growth_mm": 7.147,
             "max_overlap_mm": 0.0
           },
           "run": {
-            "hem_p95_mm": 593.724,
-            "hem_peak_mm": 620.35,
-            "max_edge_growth_mm": 1.937,
+            "hem_p95_mm": 594.207,
+            "hem_peak_mm": 624.8,
+            "max_edge_growth_mm": 1.934,
             "max_overlap_mm": 0.0
           },
           "turn": {
-            "hem_p95_mm": 861.269,
-            "hem_peak_mm": 1062.807,
-            "max_edge_growth_mm": 10.425,
+            "hem_p95_mm": 891.871,
+            "hem_peak_mm": 1106.19,
+            "max_edge_growth_mm": 10.784,
             "max_overlap_mm": 0.0
           },
           "jump": {
-            "hem_p95_mm": 611.662,
-            "hem_peak_mm": 707.796,
-            "max_edge_growth_mm": 3.288,
+            "hem_p95_mm": 611.243,
+            "hem_peak_mm": 683.801,
+            "max_edge_growth_mm": 4.206,
             "max_overlap_mm": 0.0
           },
           "rest": {
-            "hem_p95_mm": 343.111,
-            "hem_peak_mm": 343.114,
-            "max_edge_growth_mm": 0.401,
+            "hem_p95_mm": 344.831,
+            "hem_peak_mm": 344.957,
+            "max_edge_growth_mm": 0.472,
             "max_overlap_mm": 0.0
           }
         }
@@ -2896,16 +2941,16 @@
           "max_second_difference_mm": 15.069
         },
         "Veil": {
-          "step_p99_mm": 14.674,
-          "max_step_mm": 31.188,
-          "max_step_frame": 297,
-          "max_second_difference_mm": 37.827
+          "step_p99_mm": 16.422,
+          "max_step_mm": 33.879,
+          "max_step_frame": 322,
+          "max_second_difference_mm": 28.951
         },
         "Lace": {
-          "step_p99_mm": 80.052,
-          "max_step_mm": 188.046,
-          "max_step_frame": 298,
-          "max_second_difference_mm": 80.18
+          "step_p99_mm": 88.684,
+          "max_step_mm": 182.871,
+          "max_step_frame": 299,
+          "max_second_difference_mm": 105.93
         },
         "Sleeve": {
           "step_p99_mm": 83.454,
@@ -3030,50 +3075,68 @@
         },
         "arms": {
           "Veil": {
-            "crossing_frames": 13,
-            "peak_pairs": 15,
-            "worst_frame": 416,
+            "crossing_frames": 16,
+            "peak_pairs": 25,
+            "worst_frame": 415,
             "spans": [
               [
-                147,
-                148
+                164,
+                165
               ],
               [
-                181,
-                182
+                197,
+                199
               ],
               [
-                214,
-                215
+                231,
+                232
               ],
               [
-                249,
-                249
+                265,
+                266
               ],
               [
-                264,
-                265
-              ],
-              [
-                365,
+                364,
                 365
               ],
               [
-                415,
-                417
+                412,
+                416
+              ]
+            ]
+          },
+          "Lace_909": {
+            "crossing_frames": 4,
+            "peak_pairs": 28,
+            "worst_frame": 327,
+            "spans": [
+              [
+                325,
+                328
               ]
             ]
           }
         },
         "sleeves": {
-          "Lace_909": {
-            "crossing_frames": 2,
-            "peak_pairs": 26,
-            "worst_frame": 327,
+          "Lace_870": {
+            "crossing_frames": 3,
+            "peak_pairs": 155,
+            "worst_frame": 445,
             "spans": [
               [
-                326,
-                327
+                444,
+                446
+              ]
+            ]
+          },
+          "Lace_909": {
+            "crossing_frames": 5,
+            "peak_pairs": 400,
+            "worst_frame": 328,
+            "spans": [
+              [
+                325,
+                329
               ]
             ]
           }

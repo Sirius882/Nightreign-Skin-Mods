@@ -50,16 +50,16 @@ def apply(profile):
                            bendCompliance=.0035,compressCompliance=.00022,
                            stretchCompliance=.00000014,rangeRoot=.036,rangeTip=.58,tetherSlack=.048,
                            inwardTip=.058)
-    veil['params'].update(shapeRoot=.80,shapeTip=.036,shapePower=2.55,
-                          inertiaCarry=.11,followVertical=.90,damping=.305,
-                          followDamping=.195,gravity=11.40,friction=.120,
-                          bendCompliance=.00036,compressCompliance=2.8e-05,
-                          stretchCompliance=.00000018,rangeRoot=.036,rangeTip=.68,
-                          tetherSlack=.040,airDrag=4.3,relSpeedMax=4.6,
-                          airFront=.78,ambientWind=0.0,windFlutter=0.0,
-                          jumpRelSpeedMax=.35,backShapeScale=.70,backShapeTip=.036,
-                          backFollowDamping=.120,backCarry=.05,
-                          keepSide=True,torsoSpine=True,torsoDepth=.65)
+    veil['params'].update(shapeRoot=.70,shapeTip=.009,shapePower=3.35,
+                          inertiaCarry=.07,followVertical=.84,damping=.275,
+                          followDamping=.125,gravity=11.00,friction=.110,
+                          bendCompliance=.00030,compressCompliance=2.4e-05,
+                          stretchCompliance=.00000018,rangeRoot=.036,rangeTip=.72,
+                          tetherSlack=.040,airDrag=3.6,relSpeedMax=4.6,
+                          airFront=.74,ambientWind=0.0,windFlutter=0.0,
+                          jumpRelSpeedMax=.25,backShapeScale=.24,backShapeTip=.006,
+                          backFollowDamping=.060,backCarry=.02,
+                          keepSide=False,torsoSpine=False,torsoDepth=.25)
     # Keep the skirt side loose enough for airy lift and separation.
     veil['overCloth'].update(margin=.014,backMargin=.022,reach=.40,maxPush=.016,hemBorderPad=.026)
     for chain in motion['chains']:
