@@ -274,17 +274,26 @@ class Generator
 
     static void Main(string[] args)
     {
+        if (args.Length == 4 && args[2] == "--cloth")
+        {
+            var nodes = JsonSerializer.Deserialize<Node[]>(File.ReadAllText(args[0]), new JsonSerializerOptions { PropertyNameCaseInsensitive=true });
+            var generator = new Generator(nodes);
+            Directory.CreateDirectory(args[1]);
+            generator.Write(args[1],"skeleton");
+            ClothBuilder.BuildAll(generator.skeleton, generator.world, args[3], args[1]);
+            return;
+        }
         if (args.Length is < 3 or > 4)
-            throw new ArgumentException("Havok skeleton.json output_dir body_leaf [head_leaf]");
-        var nodes = JsonSerializer.Deserialize<Node[]>(File.ReadAllText(args[0]), new JsonSerializerOptions { PropertyNameCaseInsensitive=true });
-        var generator = new Generator(nodes);
+            throw new ArgumentException("Havok skeleton.json output_dir (--cloth spec.json | body_leaf [head_leaf])");
+        var nodesLegacy = JsonSerializer.Deserialize<Node[]>(File.ReadAllText(args[0]), new JsonSerializerOptions { PropertyNameCaseInsensitive=true });
+        var generatorLegacy = new Generator(nodesLegacy);
         Directory.CreateDirectory(args[1]);
-        generator.Write(args[1],"skeleton");
-        generator.Write(args[1],"bd",args[2]);
+        generatorLegacy.Write(args[1],"skeleton");
+        generatorLegacy.Write(args[1],"bd",args[2]);
         if (args.Length == 4)
         {
             Require(args[3] != args[2], "Use a separate unweighted leaf for each part");
-            generator.Write(args[1],"hd",args[3]);
+            generatorLegacy.Write(args[1],"hd",args[3]);
         }
     }
 }

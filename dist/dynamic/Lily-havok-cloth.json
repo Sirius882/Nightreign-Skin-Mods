@@ -1,0 +1,762 @@
+{
+  "scenarios": [
+    "idle",
+    "sprint",
+    "turn180",
+    "jump_land",
+    "head_turn"
+  ],
+  "clothDatas": {
+    "Lily_Fringe": {
+      "ok": true,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.0093,
+          "maxDispFromRef": 0.036,
+          "finalMaxDisp": 0.0359,
+          "finalMedianDisp": 0.0075,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.0259,
+          "maxDispFromRef": 0.0366,
+          "finalMaxDisp": 0.0361,
+          "finalMedianDisp": 0.0161,
+          "maxPenetration": 0.002,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.0282,
+          "maxDispFromRef": 0.0364,
+          "finalMaxDisp": 0.0361,
+          "finalMedianDisp": 0.0163,
+          "maxPenetration": 0.016,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": true,
+          "maxStretchRatio": 1.1131,
+          "maxDispFromRef": 0.0365,
+          "finalMaxDisp": 0.036,
+          "finalMedianDisp": 0.0153,
+          "maxPenetration": 0.0102,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.0107,
+          "maxDispFromRef": 0.0361,
+          "finalMaxDisp": 0.0359,
+          "finalMedianDisp": 0.0159,
+          "maxPenetration": 0.0013,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_BraidL": {
+      "ok": true,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.0146,
+          "maxDispFromRef": 0.105,
+          "finalMaxDisp": 0.1049,
+          "finalMedianDisp": 0.0464,
+          "maxPenetration": 0.0026,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.003,
+          "maxDispFromRef": 0.105,
+          "finalMaxDisp": 0.105,
+          "finalMedianDisp": 0.0539,
+          "maxPenetration": 0.0032,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.0708,
+          "maxDispFromRef": 0.1054,
+          "finalMaxDisp": 0.105,
+          "finalMedianDisp": 0.0539,
+          "maxPenetration": 0.0121,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": true,
+          "maxStretchRatio": 1.1063,
+          "maxDispFromRef": 0.1051,
+          "finalMaxDisp": 0.1049,
+          "finalMedianDisp": 0.0539,
+          "maxPenetration": 0.0242,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.0188,
+          "maxDispFromRef": 0.105,
+          "finalMaxDisp": 0.105,
+          "finalMedianDisp": 0.0433,
+          "maxPenetration": 0.0029,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_BraidR": {
+      "ok": true,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.0103,
+          "maxDispFromRef": 0.16,
+          "finalMaxDisp": 0.16,
+          "finalMedianDisp": 0.0694,
+          "maxPenetration": 0.0013,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.0238,
+          "maxDispFromRef": 0.16,
+          "finalMaxDisp": 0.1593,
+          "finalMedianDisp": 0.08,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.0415,
+          "maxDispFromRef": 0.1602,
+          "finalMaxDisp": 0.1593,
+          "finalMedianDisp": 0.08,
+          "maxPenetration": 0.0173,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": true,
+          "maxStretchRatio": 1.1081,
+          "maxDispFromRef": 0.1601,
+          "finalMaxDisp": 0.1595,
+          "finalMedianDisp": 0.08,
+          "maxPenetration": 0.0024,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.0099,
+          "maxDispFromRef": 0.16,
+          "finalMaxDisp": 0.16,
+          "finalMedianDisp": 0.0759,
+          "maxPenetration": 0.0021,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_HairBack": {
+      "ok": true,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.013,
+          "maxDispFromRef": 0.09,
+          "finalMaxDisp": 0.0896,
+          "finalMedianDisp": 0.031,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.0236,
+          "maxDispFromRef": 0.0901,
+          "finalMaxDisp": 0.09,
+          "finalMedianDisp": 0.0471,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.0623,
+          "maxDispFromRef": 0.0903,
+          "finalMaxDisp": 0.09,
+          "finalMedianDisp": 0.0471,
+          "maxPenetration": 0.0157,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": true,
+          "maxStretchRatio": 1.2521,
+          "maxDispFromRef": 0.0906,
+          "finalMaxDisp": 0.09,
+          "finalMedianDisp": 0.0471,
+          "maxPenetration": 0.0052,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.0174,
+          "maxDispFromRef": 0.0901,
+          "finalMaxDisp": 0.09,
+          "finalMedianDisp": 0.0431,
+          "maxPenetration": 0.0018,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_Flowers": {
+      "ok": true,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.0329,
+          "maxDispFromRef": 0.0481,
+          "finalMaxDisp": 0.0479,
+          "finalMedianDisp": 0.0207,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.0415,
+          "maxDispFromRef": 0.048,
+          "finalMaxDisp": 0.0479,
+          "finalMedianDisp": 0.0259,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.2611,
+          "maxDispFromRef": 0.0485,
+          "finalMaxDisp": 0.0479,
+          "finalMedianDisp": 0.0259,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": true,
+          "maxStretchRatio": 1.2231,
+          "maxDispFromRef": 0.0485,
+          "finalMaxDisp": 0.0479,
+          "finalMedianDisp": 0.0259,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.0382,
+          "maxDispFromRef": 0.0481,
+          "finalMaxDisp": 0.048,
+          "finalMedianDisp": 0.0204,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_ChestAcc": {
+      "ok": true,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.0524,
+          "maxDispFromRef": 0.0361,
+          "finalMaxDisp": 0.036,
+          "finalMedianDisp": 0.014,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.0568,
+          "maxDispFromRef": 0.055,
+          "finalMaxDisp": 0.0549,
+          "finalMedianDisp": 0.0208,
+          "maxPenetration": 0.0012,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.3436,
+          "maxDispFromRef": 0.0551,
+          "finalMaxDisp": 0.0549,
+          "finalMedianDisp": 0.0208,
+          "maxPenetration": 0.0067,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": true,
+          "maxStretchRatio": 1.2302,
+          "maxDispFromRef": 0.055,
+          "finalMaxDisp": 0.0549,
+          "finalMedianDisp": 0.0208,
+          "maxPenetration": 0.0068,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.0524,
+          "maxDispFromRef": 0.0361,
+          "finalMaxDisp": 0.036,
+          "finalMedianDisp": 0.0141,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_Sash": {
+      "ok": true,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.0072,
+          "maxDispFromRef": 0.0769,
+          "finalMaxDisp": 0.0705,
+          "finalMedianDisp": 0.0298,
+          "maxPenetration": 0.0021,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.0122,
+          "maxDispFromRef": 0.1617,
+          "finalMaxDisp": 0.1599,
+          "finalMedianDisp": 0.0801,
+          "maxPenetration": 0.0023,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.035,
+          "maxDispFromRef": 0.1619,
+          "finalMaxDisp": 0.16,
+          "finalMedianDisp": 0.0796,
+          "maxPenetration": 0.0312,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": true,
+          "maxStretchRatio": 1.134,
+          "maxDispFromRef": 0.1608,
+          "finalMaxDisp": 0.1597,
+          "finalMedianDisp": 0.0727,
+          "maxPenetration": 0.0083,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.0072,
+          "maxDispFromRef": 0.0769,
+          "finalMaxDisp": 0.0709,
+          "finalMedianDisp": 0.0299,
+          "maxPenetration": 0.0021,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_Train": {
+      "ok": false,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.0436,
+          "maxDispFromRef": 0.2199,
+          "finalMaxDisp": 0.184,
+          "finalMedianDisp": 0.0613,
+          "maxPenetration": 0.0018,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.1081,
+          "maxDispFromRef": 0.22,
+          "finalMaxDisp": 0.2196,
+          "finalMedianDisp": 0.1071,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.1824,
+          "maxDispFromRef": 0.22,
+          "finalMaxDisp": 0.2196,
+          "finalMedianDisp": 0.1071,
+          "maxPenetration": 0.0223,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": false,
+          "maxStretchRatio": 1.369,
+          "maxDispFromRef": 0.2204,
+          "finalMaxDisp": 0.2199,
+          "finalMedianDisp": 0.1072,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.0436,
+          "maxDispFromRef": 0.2199,
+          "finalMaxDisp": 0.1819,
+          "finalMedianDisp": 0.0607,
+          "maxPenetration": 0.0018,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_Skirt": {
+      "ok": true,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.015,
+          "maxDispFromRef": 0.1235,
+          "finalMaxDisp": 0.1144,
+          "finalMedianDisp": 0.0263,
+          "maxPenetration": 0.0019,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.0377,
+          "maxDispFromRef": 0.2,
+          "finalMaxDisp": 0.1993,
+          "finalMedianDisp": 0.0701,
+          "maxPenetration": 0.0072,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.0786,
+          "maxDispFromRef": 0.2004,
+          "finalMaxDisp": 0.1993,
+          "finalMedianDisp": 0.0702,
+          "maxPenetration": 0.0406,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": true,
+          "maxStretchRatio": 1.2502,
+          "maxDispFromRef": 0.2003,
+          "finalMaxDisp": 0.1995,
+          "finalMedianDisp": 0.0613,
+          "maxPenetration": 0.024,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.015,
+          "maxDispFromRef": 0.1235,
+          "finalMaxDisp": 0.1142,
+          "finalMedianDisp": 0.0271,
+          "maxPenetration": 0.0019,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_Sleeve_L": {
+      "ok": false,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.0176,
+          "maxDispFromRef": 0.18,
+          "finalMaxDisp": 0.1799,
+          "finalMedianDisp": 0.061,
+          "maxPenetration": 0.0026,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.0506,
+          "maxDispFromRef": 0.18,
+          "finalMaxDisp": 0.18,
+          "finalMedianDisp": 0.0817,
+          "maxPenetration": 0.002,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.1861,
+          "maxDispFromRef": 0.1803,
+          "finalMaxDisp": 0.18,
+          "finalMedianDisp": 0.0817,
+          "maxPenetration": 0.033,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": false,
+          "maxStretchRatio": 1.3616,
+          "maxDispFromRef": 0.1803,
+          "finalMaxDisp": 0.1801,
+          "finalMedianDisp": 0.0818,
+          "maxPenetration": 0.0151,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.0176,
+          "maxDispFromRef": 0.18,
+          "finalMaxDisp": 0.1799,
+          "finalMedianDisp": 0.0614,
+          "maxPenetration": 0.0026,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_Sleeve_R": {
+      "ok": false,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.0176,
+          "maxDispFromRef": 0.18,
+          "finalMaxDisp": 0.1799,
+          "finalMedianDisp": 0.061,
+          "maxPenetration": 0.0026,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.0506,
+          "maxDispFromRef": 0.18,
+          "finalMaxDisp": 0.18,
+          "finalMedianDisp": 0.0817,
+          "maxPenetration": 0.002,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.2051,
+          "maxDispFromRef": 0.1803,
+          "finalMaxDisp": 0.18,
+          "finalMedianDisp": 0.0818,
+          "maxPenetration": 0.0381,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": false,
+          "maxStretchRatio": 1.3616,
+          "maxDispFromRef": 0.1803,
+          "finalMaxDisp": 0.1801,
+          "finalMedianDisp": 0.0818,
+          "maxPenetration": 0.0151,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.0176,
+          "maxDispFromRef": 0.18,
+          "finalMaxDisp": 0.1799,
+          "finalMedianDisp": 0.0614,
+          "maxPenetration": 0.0026,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_ArmRibbons": {
+      "ok": true,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.027,
+          "maxDispFromRef": 0.0603,
+          "finalMaxDisp": 0.0524,
+          "finalMedianDisp": 0.0163,
+          "maxPenetration": 0.0013,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.09,
+          "maxDispFromRef": 0.0764,
+          "finalMaxDisp": 0.0756,
+          "finalMedianDisp": 0.0388,
+          "maxPenetration": 0.009,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.2294,
+          "maxDispFromRef": 0.0766,
+          "finalMaxDisp": 0.0741,
+          "finalMedianDisp": 0.0388,
+          "maxPenetration": 0.0299,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": true,
+          "maxStretchRatio": 1.2544,
+          "maxDispFromRef": 0.0772,
+          "finalMaxDisp": 0.0743,
+          "finalMedianDisp": 0.0391,
+          "maxPenetration": 0.0162,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.027,
+          "maxDispFromRef": 0.0603,
+          "finalMaxDisp": 0.0519,
+          "finalMedianDisp": 0.0162,
+          "maxPenetration": 0.0013,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_Veil": {
+      "ok": false,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.1584,
+          "maxDispFromRef": 0.2616,
+          "finalMaxDisp": 0.22,
+          "finalMedianDisp": 0.0837,
+          "maxPenetration": 0.001,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.1886,
+          "maxDispFromRef": 0.278,
+          "finalMaxDisp": 0.278,
+          "finalMedianDisp": 0.0841,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.2727,
+          "maxDispFromRef": 0.2783,
+          "finalMaxDisp": 0.278,
+          "finalMedianDisp": 0.0847,
+          "maxPenetration": 0.0086,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": false,
+          "maxStretchRatio": 1.3923,
+          "maxDispFromRef": 0.278,
+          "finalMaxDisp": 0.2779,
+          "finalMedianDisp": 0.0725,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.1954,
+          "maxDispFromRef": 0.239,
+          "finalMaxDisp": 0.239,
+          "finalMedianDisp": 0.0811,
+          "maxPenetration": 0.004,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_AmCharms": {
+      "ok": true,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.0,
+          "maxDispFromRef": 0.0012,
+          "finalMaxDisp": 0.0012,
+          "finalMedianDisp": 0.0006,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.0,
+          "maxDispFromRef": 0.0397,
+          "finalMaxDisp": 0.0393,
+          "finalMedianDisp": 0.0196,
+          "maxPenetration": 0.0005,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.0,
+          "maxDispFromRef": 0.0396,
+          "finalMaxDisp": 0.0393,
+          "finalMedianDisp": 0.0197,
+          "maxPenetration": 0.0132,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": true,
+          "maxStretchRatio": 1.0,
+          "maxDispFromRef": 0.0423,
+          "finalMaxDisp": 0.0398,
+          "finalMedianDisp": 0.0199,
+          "maxPenetration": 0.0014,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.0,
+          "maxDispFromRef": 0.0012,
+          "finalMaxDisp": 0.0012,
+          "finalMedianDisp": 0.0006,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        }
+      }
+    },
+    "Lily_BootRibbons": {
+      "ok": true,
+      "results": {
+        "idle": {
+          "ok": true,
+          "maxStretchRatio": 1.0427,
+          "maxDispFromRef": 0.0388,
+          "finalMaxDisp": 0.0287,
+          "finalMedianDisp": 0.0107,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "sprint": {
+          "ok": true,
+          "maxStretchRatio": 1.0743,
+          "maxDispFromRef": 0.0407,
+          "finalMaxDisp": 0.0405,
+          "finalMedianDisp": 0.0199,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "turn180": {
+          "ok": true,
+          "maxStretchRatio": 1.1779,
+          "maxDispFromRef": 0.0422,
+          "finalMaxDisp": 0.0406,
+          "finalMedianDisp": 0.0199,
+          "maxPenetration": 0.0322,
+          "sideViolations": 0
+        },
+        "jump_land": {
+          "ok": true,
+          "maxStretchRatio": 1.2081,
+          "maxDispFromRef": 0.0421,
+          "finalMaxDisp": 0.0409,
+          "finalMedianDisp": 0.0204,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        },
+        "head_turn": {
+          "ok": true,
+          "maxStretchRatio": 1.0427,
+          "maxDispFromRef": 0.0388,
+          "finalMaxDisp": 0.0287,
+          "finalMedianDisp": 0.0108,
+          "maxPenetration": 0.0,
+          "sideViolations": 0
+        }
+      }
+    }
+  },
+  "allOk": false
+}

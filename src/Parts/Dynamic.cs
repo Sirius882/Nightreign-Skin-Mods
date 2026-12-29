@@ -130,7 +130,7 @@ partial class Program
         var animation=new BND4 { Version=bnd.Version };
         animation.Files.Add(new BinderFile(flags,SkeletonId,$@"{dir}\hkx\skeleton.hkx",Hkx("skeleton.hkx")));
         bnd.Files.Add(new BinderFile(flags,400,$@"{dir}\{basename}.anibnd",animation.Write()));
-        if (WithCloth(part)) {
+        if (WithCloth(part) || File.Exists(Path.Combine(src,"hkx",part+"_c.hkx"))) {
             bnd.Files.Add(new BinderFile(flags,700,$@"{dir}\{basename}_c.clm2",EmptyClm(meshes)));
             bnd.Files.Add(new BinderFile(flags,900,$@"{dir}\{basename}_c.hkx",Hkx(part+"_c.hkx")));
         }
@@ -156,7 +156,8 @@ partial class Program
         byte[] skeleton;
 
         public void VerifyPart(BND4 b,FLVER2 f,string part,string name,string dest) {
-            int[] ids=WithCloth(part)?[100,200,400,700,900]:[100,200,400];
+            bool hasCloth=WithCloth(part) || b.Files.Any(file=>file.ID is 700 or 900);
+            int[] ids=hasCloth?[100,200,400,700,900]:[100,200,400];
             Check(b.Files.Select(file=>file.ID).SequenceEqual(ids),"Unexpected entries in "+name);
             var ani=BND4.Read(FileOf(b,400).Bytes);
             var hkx=FileOf(ani,SkeletonId);
@@ -174,7 +175,7 @@ partial class Program
             skeleton??=hkx.Bytes.ToArray();
             Check(hkx.Bytes.Span.SequenceEqual(skeleton),"Inconsistent Havok skeletons");
             File.WriteAllBytes(Path.Combine(dest,name+".skeleton.hkx"),skeleton);
-            if(WithCloth(part)) {
+            if(hasCloth) {
                 Check(FileOf(b,700).Bytes.Span.SequenceEqual(EmptyClm(f.Meshes.Count)),"Invalid CLM2");
                 var cloth=FileOf(b,900);
                 CheckTag(cloth.Bytes.Span,cloth.Name);

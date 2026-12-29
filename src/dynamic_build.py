@@ -223,12 +223,14 @@ def build():
     parser.add_argument('--runtime-only',action='store_true')
     parser.add_argument('--geometry-only',action='store_true')
     parser.add_argument('--stage-veil',action='store_true',help='stage a complete two-layer build under temp only')
+    parser.add_argument('--havok-cloth',action='store_true',help='build real Havok hk_2018.1.0-r1 pure bone-driven cloth and strip SponsorPose secondaryMotion')
     args=parser.parse_args()
     manifest=DEST/'build.json'
     current=json.loads(manifest.read_text('utf8')) if manifest.exists() else {}
+    havok_mode=args.havok_cloth or (not args.stage_veil and current.get('physicsEngine')=='havok-cloth-hk2018-bone-driven')
     # A clean source build must default to the released surface rig even
     # when there is no dist manifest. Respect an existing legacy rig.
-    surface=args.stage_veil or not current or 'veil' in current.get('cloth',{})
+    surface=args.stage_veil or not current or 'veil' in current.get('cloth',{}) or havok_mode
     if args.stage_veil:
         if args.runtime_only:parser.error('Staging the veil needs a full skeleton rebuild')
         WORK=WORK/'surface-build'
@@ -247,7 +249,13 @@ def build():
         run(PARTS,'rig',BASE,WORK/'ref')
         profile,orders,sections=geometry(model,extra,args.slot,surface=surface)
         if args.geometry_only:return
-        run(HAVOK,GEO/'skeleton.json',GEO/'hkx','LilyRegistration','LilyHead')
+        if havok_mode:
+            import havok_cloth
+            _,cloth_summary=havok_cloth.build_spec(profile['target'],GEO/'cloth-spec.json')
+            run(HAVOK,GEO/'skeleton.json',GEO/'hkx','--cloth',GEO/'cloth-spec.json')
+        else:
+            cloth_summary=None
+            run(HAVOK,GEO/'skeleton.json',GEO/'hkx','LilyRegistration','LilyHead')
         maps=args.use_maps
         if not maps:
             maps=WORK/'maps'
@@ -293,7 +301,18 @@ def build():
             profile['secondaryMotion']=old_p['secondaryMotion']
             preserved_motion=True
             print('Preserved existing secondaryMotion verbatim from',existing_pf.name)
-    if not preserved_motion:
+    if havok_mode:
+        # Real Havok Cloth owns all 400 movable Lily_* bones. Keep SponsorPose strictly
+        # for 150->556 pose retargeting and NRMORPH2 expressions (zero double-driving).
+        if cloth_summary is None:
+            import havok_cloth
+            _,cloth_summary=havok_cloth.build_spec(profile['target'],GEO/'cloth-spec.json')
+        profile['secondaryMotion']=dict(
+            engine='native-physbone-v1',schema='EldenNR.NativePhysBone.v1',
+            sourceScale=1.,originJumpContinuity=10.,
+            chains=[],colliders=[],constraints=[],cloth=[],slackLinks=[])
+        cloth=cloth_summary
+    elif not preserved_motion:
         chains=profile['secondaryMotion']['chains']
         for chain in chains:
             if chain['limitType']==1:
@@ -309,7 +328,9 @@ def build():
     previous=json.loads((DEST/'build.json').read_text('utf8')) if args.runtime_only else {}
     report=dict(skin=profile['name'],model=args.slot,heroSkinIds=profile['skinIds'],source=5050,
                 credit='鸣潮 / 1010浣',meshes=sections,triangles=sum(s['Faces'] for s in sections),
-                nodes=len(profile['target']),chains=len(profile['secondaryMotion']['chains']),
+                nodes=len(profile['target']),
+                physicsEngine='havok-cloth-hk2018-bone-driven' if havok_mode else 'sponsor-pose-secondary-motion',
+                chains=len(profile['secondaryMotion']['chains']),
                 chainNodes=sum(len(x['nodes']) for x in profile['secondaryMotion']['chains']),
                 colliders=len(profile['secondaryMotion']['colliders']),cloth=cloth,expressions=face,
                 sha256={f.name:digest(f) for f in sorted(EXPORT.glob('*_5050.partsbnd.dcx'))})
@@ -332,6 +353,10 @@ def build():
         veil=solve(view(profile))
         (DEST/'Lily-veil-cloth.json').write_text(json.dumps(veil,indent=2),encoding='utf8')
         print('Staged veil',report['cloth']['veil'],digest(WORK/'profile.json'))
+        return
+    if havok_mode:
+        from havok_verify import run_all as verify_havok
+        verify_havok(GEO/'cloth-spec.json',GEO/'skeleton.json',DEST/'Lily-havok-cloth.json')
         return
     face_sheet()
     motion_check(WORK/'profile.json',CHECK,GEO/'orders.json',DEST/'Lily-motion.png')

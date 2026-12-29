@@ -12,9 +12,10 @@
     1720801,
     1720901
   ],
+  "physicsEngine": "havok-cloth-hk2018-bone-driven",
   "heroTableMatchesCheckedVersion": true,
   "verifiedCustomPartMappings": 400,
-  "regulationSHA256": "07d6e863cb91fe725c666ff56219b7b50794072f1635722ecd387914a450fb50",
+  "regulationSHA256": "d9985f525c3fed2e090b9df958877fe260fba49447090b9d240dfb0ab7e70e19",
   "installed": {
     "slot": 0,
     "model": 7900,
@@ -32,43 +33,43 @@
     "files": [
       {
         "name": "hd_m_7900.partsbnd.dcx",
-        "length": 9541184,
-        "sha256": "e15d9a22e54c5ab20a7b276f8472f46a511ae1a3faa1a896fc73e198fb62b481"
+        "length": 9578496,
+        "sha256": "d4363f85847aab267000dc41d2285459a37d53ee3fdd2d1f4b95f8d93af27839"
       },
       {
         "name": "hd_m_7900_l.partsbnd.dcx",
-        "length": 9541184,
-        "sha256": "e15d9a22e54c5ab20a7b276f8472f46a511ae1a3faa1a896fc73e198fb62b481"
+        "length": 9578496,
+        "sha256": "d4363f85847aab267000dc41d2285459a37d53ee3fdd2d1f4b95f8d93af27839"
       },
       {
         "name": "bd_m_7900.partsbnd.dcx",
-        "length": 47018544,
-        "sha256": "cc662f02467db6ce171ac6dd1eb2a9eb8a076633c6e0307d7fdb83a6f55a5a81"
+        "length": 47068512,
+        "sha256": "05afb007de18ab7e0a098f317b1f4553212ae74ab107a62ae97f985210a9db92"
       },
       {
         "name": "bd_m_7900_l.partsbnd.dcx",
-        "length": 47018544,
-        "sha256": "cc662f02467db6ce171ac6dd1eb2a9eb8a076633c6e0307d7fdb83a6f55a5a81"
+        "length": 47068512,
+        "sha256": "05afb007de18ab7e0a098f317b1f4553212ae74ab107a62ae97f985210a9db92"
       },
       {
         "name": "am_m_7900.partsbnd.dcx",
-        "length": 10497280,
-        "sha256": "b4d47a8de87e17f0aa2c1665d30d4187198386a27ff22610d00b1bb01826a632"
+        "length": 10575200,
+        "sha256": "0706627e0b8dd9773c1733c105d5ea1379675f08683abe05fb9d15cd4656fa45"
       },
       {
         "name": "am_m_7900_l.partsbnd.dcx",
-        "length": 10497280,
-        "sha256": "b4d47a8de87e17f0aa2c1665d30d4187198386a27ff22610d00b1bb01826a632"
+        "length": 10575200,
+        "sha256": "0706627e0b8dd9773c1733c105d5ea1379675f08683abe05fb9d15cd4656fa45"
       },
       {
         "name": "lg_m_7900.partsbnd.dcx",
-        "length": 7352016,
-        "sha256": "03bf36af76aadbce64ab9d4d56a19c1f16a12d007527d834afe863a0922ae629"
+        "length": 7373744,
+        "sha256": "4d32c3ec6dae760db1188189dcc4194eac969ebc752af48b69516c8457e4f1a6"
       },
       {
         "name": "lg_m_7900_l.partsbnd.dcx",
-        "length": 7352016,
-        "sha256": "03bf36af76aadbce64ab9d4d56a19c1f16a12d007527d834afe863a0922ae629"
+        "length": 7373744,
+        "sha256": "4d32c3ec6dae760db1188189dcc4194eac969ebc752af48b69516c8457e4f1a6"
       }
     ],
     "materials": [
@@ -107,7 +108,7 @@
         "200": "EB022AD023699B44465207E2861055AB52A4D9232580304B356ACBC19D253EC5",
         "400": "494CE139C829F70E51590B8E4061AD74A7D162F22AA457EB0065168F6DF73DB2",
         "700": "F16B20BC347A791EB84FCC521845C98DDEB702740B1AFA914E1BBF09178CFA36",
-        "900": "29F9E95886CD914D3E82FE01A69982584106716E05BEA419E2CD7FCD75645283"
+        "900": "243EBAE1C8D28F4B351A166A4224BF204D4C435FABD8F315E6B00C1548AD1BDE"
       },
       "anibnd": {
         "path": "N:\\Lily\\BD_M_7900\\hkx\\skeleton.hkx",
@@ -124,7 +125,7 @@
         "200": "70A783B3738767439D9E6928B4C6B8207ABBF4F57FE083483046DD7820EA1881",
         "400": "29016E2690C644E809AE8FA28B98A9EB46ED463DEEE380DCCA6E234AFE185EA3",
         "700": "1C7F3F3607425E3DFAB5D5BC582F77C876BD652901CC18F484728F5B0982EDDC",
-        "900": "67019DA3978E3414E446CD389E6CBE0985410A483167268C698004534797A379"
+        "900": "08D336C2F597B9B47ADB4AE83EDF894DD8A7EA3D8417D60B23F855254C5BE9AC"
       },
       "anibnd": {
         "path": "N:\\Lily\\HD_M_7900\\hkx\\skeleton.hkx",
@@ -139,7 +140,9 @@
       "entries": {
         "100": "C1C2849E8B7335ECA896871A8EF7BB6FD7FFD2F2A527F9349D2308B60B921261",
         "200": "57A21C873871AA82C76B92F2119DA8B09F8D5BE32BE4C89241E24DCBB82AF39E",
-        "400": "CD88DAF2E4B2FC56183EA7E956B32B62452531943C00FCEBEE5392017B80FF95"
+        "400": "CD88DAF2E4B2FC56183EA7E956B32B62452531943C00FCEBEE5392017B80FF95",
+        "700": "139BF8409232D0024F9DA38D33DA01F55028F64B6C9C425A25D4F8604FB4AB20",
+        "900": "D8813213034E94A47154CCB6A6DF68FB7A951ED9413945E1E34FF1CAF46B9387"
       },
       "anibnd": {
         "path": "N:\\Lily\\AM_M_7900\\hkx\\skeleton.hkx",
@@ -154,7 +157,9 @@
       "entries": {
         "100": "7A32BEEC90EC52E0F67A3CB91475EF79DB34A94DACAFEEA4E0AE4E6EC940F893",
         "200": "71C07612F6E1BBE71858BC708F2EDFD4C8E2FD443F936662819B14CA06961B8C",
-        "400": "EDC15488D7B66C528361A634C02BD0B0AFBDB419D300B787ADD3B5E44B410AF2"
+        "400": "EDC15488D7B66C528361A634C02BD0B0AFBDB419D300B787ADD3B5E44B410AF2",
+        "700": "1C7F3F3607425E3DFAB5D5BC582F77C876BD652901CC18F484728F5B0982EDDC",
+        "900": "797FA1689242678BBCFE59D1196E43CB54BE463B9DDC47D19B4C0FBD54D80BC3"
       },
       "anibnd": {
         "path": "N:\\Lily\\LG_M_7900\\hkx\\skeleton.hkx",
@@ -184,91 +189,259 @@
     "张嘴"
   ],
   "situations": 27,
-  "chainCount": 58,
-  "alignedConeLinks": 219,
+  "chainCount": 0,
+  "alignedConeLinks": 0,
   "cloth": {
-    "name": "lily-skirt",
-    "vertices": 480,
-    "triangles": 880,
-    "pinned": 40,
-    "bones": 100,
-    "colliders": [
-      "LUpperArmSkirt",
-      "LForearmSkirt",
-      "LPalmSkirt",
-      "LFingersSkirt",
-      "RUpperArmSkirt",
-      "RForearmSkirt",
-      "RPalmSkirt",
-      "RFingersSkirt",
-      "Section0",
-      "Section1",
-      "Section2",
-      "Section3",
-      "Section4",
-      "Section5",
-      "Section6",
-      "Section7",
-      "LLeg0",
-      "LLeg1",
-      "LLeg2",
-      "LLeg3",
-      "LCalf",
-      "RLeg0",
-      "RLeg1",
-      "RLeg2",
-      "RLeg3",
-      "RCalf"
+    "engine": "havok-cloth-hk2018-bone-driven",
+    "rigidAnchors": [
+      "Lily_Corset_449_00",
+      "Lily_Corset_454_00",
+      "Lily_Veil_771_3_00"
     ],
-    "restLimits": 49,
-    "veil": {
-      "name": "lily-veil",
-      "vertices": 297,
-      "triangles": 480,
-      "pinned": 13,
-      "bones": 84,
-      "colliders": [
-        "LUpperArmVeil",
-        "LForearmVeil",
-        "LPalmVeil",
-        "RUpperArmVeil",
-        "RForearmVeil",
-        "RPalmVeil",
-        "Section0",
-        "Section1",
-        "Section2",
-        "Section3",
-        "Section4",
-        "Section5",
-        "Section6",
-        "Section7",
-        "NeckBase",
-        "Scalp",
-        "LLeg0",
-        "LLeg1",
-        "LLeg2",
-        "LLeg3",
-        "LCalf",
-        "RLeg0",
-        "RLeg1",
-        "RLeg2",
-        "RLeg3",
-        "RCalf",
-        "VeilYokeL",
-        "VeilWingL",
-        "VeilCuffL",
-        "VeilYokeR",
-        "VeilWingR",
-        "VeilCuffR"
+    "drivenUniqueBones": 400,
+    "restPenetrationsCleared": 4,
+    "parts": {
+      "bd": [
+        {
+          "name": "Lily_Fringe",
+          "particles": 68,
+          "fixed": 18,
+          "triangles": 50,
+          "boneOutputs": 25,
+          "colliders": 3,
+          "compressibleLinks": 125,
+          "stretchLinks": 50,
+          "localRanges": 50,
+          "bendLinks": 41
+        },
+        {
+          "name": "Lily_BraidL",
+          "particles": 16,
+          "fixed": 2,
+          "triangles": 14,
+          "boneOutputs": 7,
+          "colliders": 11,
+          "compressibleLinks": 35,
+          "stretchLinks": 14,
+          "localRanges": 14,
+          "bendLinks": 13
+        },
+        {
+          "name": "Lily_BraidR",
+          "particles": 16,
+          "fixed": 2,
+          "triangles": 14,
+          "boneOutputs": 7,
+          "colliders": 8,
+          "compressibleLinks": 35,
+          "stretchLinks": 14,
+          "localRanges": 14,
+          "bendLinks": 13
+        },
+        {
+          "name": "Lily_HairBack",
+          "particles": 24,
+          "fixed": 6,
+          "triangles": 18,
+          "boneOutputs": 9,
+          "colliders": 4,
+          "compressibleLinks": 45,
+          "stretchLinks": 18,
+          "localRanges": 18,
+          "bendLinks": 15
+        },
+        {
+          "name": "Lily_Flowers",
+          "particles": 44,
+          "fixed": 8,
+          "triangles": 36,
+          "boneOutputs": 18,
+          "colliders": 3,
+          "compressibleLinks": 90,
+          "stretchLinks": 36,
+          "localRanges": 36,
+          "bendLinks": 32
+        },
+        {
+          "name": "Lily_ChestAcc",
+          "particles": 48,
+          "fixed": 8,
+          "triangles": 40,
+          "boneOutputs": 20,
+          "colliders": 4,
+          "compressibleLinks": 100,
+          "stretchLinks": 40,
+          "localRanges": 40,
+          "bendLinks": 36
+        },
+        {
+          "name": "Lily_Sash",
+          "particles": 24,
+          "fixed": 4,
+          "triangles": 20,
+          "boneOutputs": 10,
+          "colliders": 7,
+          "compressibleLinks": 50,
+          "stretchLinks": 20,
+          "localRanges": 20,
+          "bendLinks": 18
+        },
+        {
+          "name": "Lily_Train",
+          "particles": 52,
+          "fixed": 4,
+          "triangles": 48,
+          "boneOutputs": 24,
+          "colliders": 7,
+          "compressibleLinks": 120,
+          "stretchLinks": 48,
+          "localRanges": 48,
+          "bendLinks": 46
+        },
+        {
+          "name": "Lily_Skirt",
+          "particles": 120,
+          "fixed": 20,
+          "triangles": 200,
+          "boneOutputs": 100,
+          "colliders": 12,
+          "compressibleLinks": 400,
+          "stretchLinks": 100,
+          "localRanges": 100,
+          "bendLinks": 280
+        }
       ],
-      "restLimits": 0,
-      "freePanels": 2,
-      "freeRows": 18
+      "hd": [
+        {
+          "name": "Lily_Skirt",
+          "particles": 120,
+          "fixed": 20,
+          "triangles": 200,
+          "boneOutputs": 100,
+          "colliders": 12,
+          "compressibleLinks": 400,
+          "stretchLinks": 100,
+          "localRanges": 100,
+          "bendLinks": 280
+        },
+        {
+          "name": "Lily_Sleeve_L",
+          "particles": 42,
+          "fixed": 7,
+          "triangles": 60,
+          "boneOutputs": 35,
+          "colliders": 7,
+          "compressibleLinks": 125,
+          "stretchLinks": 35,
+          "localRanges": 35,
+          "bendLinks": 79
+        },
+        {
+          "name": "Lily_Sleeve_R",
+          "particles": 42,
+          "fixed": 7,
+          "triangles": 60,
+          "boneOutputs": 35,
+          "colliders": 7,
+          "compressibleLinks": 125,
+          "stretchLinks": 35,
+          "localRanges": 35,
+          "bendLinks": 79
+        },
+        {
+          "name": "Lily_ArmRibbons",
+          "particles": 48,
+          "fixed": 16,
+          "triangles": 32,
+          "boneOutputs": 16,
+          "colliders": 3,
+          "compressibleLinks": 80,
+          "stretchLinks": 32,
+          "localRanges": 32,
+          "bendLinks": 24
+        }
+      ],
+      "am": [
+        {
+          "name": "Lily_Veil",
+          "particles": 297,
+          "fixed": 13,
+          "triangles": 480,
+          "boneOutputs": 83,
+          "colliders": 20,
+          "compressibleLinks": 764,
+          "stretchLinks": 524,
+          "localRanges": 284,
+          "bendLinks": 664
+        },
+        {
+          "name": "Lily_Train",
+          "particles": 52,
+          "fixed": 4,
+          "triangles": 48,
+          "boneOutputs": 24,
+          "colliders": 7,
+          "compressibleLinks": 120,
+          "stretchLinks": 48,
+          "localRanges": 48,
+          "bendLinks": 46
+        },
+        {
+          "name": "Lily_Sash",
+          "particles": 24,
+          "fixed": 4,
+          "triangles": 20,
+          "boneOutputs": 10,
+          "colliders": 7,
+          "compressibleLinks": 50,
+          "stretchLinks": 20,
+          "localRanges": 20,
+          "bendLinks": 18
+        },
+        {
+          "name": "Lily_Skirt",
+          "particles": 120,
+          "fixed": 20,
+          "triangles": 200,
+          "boneOutputs": 100,
+          "colliders": 12,
+          "compressibleLinks": 400,
+          "stretchLinks": 100,
+          "localRanges": 100,
+          "bendLinks": 280
+        },
+        {
+          "name": "Lily_AmCharms",
+          "particles": 12,
+          "fixed": 6,
+          "triangles": 6,
+          "boneOutputs": 3,
+          "colliders": 2,
+          "compressibleLinks": 15,
+          "stretchLinks": 6,
+          "localRanges": 6,
+          "bendLinks": 3
+        }
+      ],
+      "lg": [
+        {
+          "name": "Lily_BootRibbons",
+          "particles": 24,
+          "fixed": 8,
+          "triangles": 16,
+          "boneOutputs": 8,
+          "colliders": 2,
+          "compressibleLinks": 40,
+          "stretchLinks": 16,
+          "localRanges": 16,
+          "bendLinks": 12
+        }
+      ]
     }
   },
   "referenceFilesMatch": true,
   "shared": true,
-  "sharedModel": 7900,
+  "sharedModel": 7840,
   "installedMaterials": {
     "Lily_Fill_Glow.matxml": "q512rr9bzw4jgr.matxml",
     "Lily_Hair_Glow.matxml": "qoddypb2oy51om.matxml"
@@ -449,14 +622,14 @@
       0.6
     ]
   },
-  "verified": "2026-12-28T17:13:02.418289+08:00",
-  "profileCount": 65,
+  "verified": "2026-12-29T18:07:32.830820+08:00",
+  "profileCount": 63,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {
-    "Lily-7900.json": "886e934263645b658218264136359a290758f9611764c2425a3ecca81f2083bd",
+    "Lily-7900.json": "786de953b40e4da939d07039941f3e677f751e03f7ac31c2f883b2a1be7404c1",
     "expressions/lily-morph.bin": "3d597292d662d6df13310e2ca4040881e8f0e318fa8bb39dd2e8cc91ac02fbda",
-    "expressions/faces.tsv": "809a919f3dd664b7a62a520fda471edb06f82815f5aa6b5a4078a87a7ddc7eab",
-    "config.toml": "3f71b16977d09a24ad5b5bca4cc9598462aa812aa9465f3690778c104332fbe5",
+    "expressions/faces.tsv": "3d4eba54b9ff7e9c874320bad0a7612e01b928e33da0329299536c11dacefafc",
+    "config.toml": "5384411e60f3bafb6ff1c39cd13ce08abc234298cb3dec54ace25f478eff55fe",
     "expressions/events.tsv": "4357bbadb18a8993b8b1860c39d0aa6087fa9f0e6f801d4829b2b6a628572a54"
   },
   "scope": "Static readback only. Does not verify in-game plugin activation."

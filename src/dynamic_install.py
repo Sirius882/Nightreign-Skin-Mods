@@ -118,6 +118,30 @@ def check_files():
     require(len(set(x.split('\t')[1] for x in rows))==len(rows)==27 and
             {name.split('*')[0] for x in rows for name in x.split('\t')[2:]}==set(EXPRESSIONS),'Expression set incomplete')
     phy=profile['secondaryMotion']
+    havok_mode=build.get('physicsEngine')=='havok-cloth-hk2018-bone-driven'
+    if havok_mode:
+        require(len(phy.get('chains',[]))==0 and len(phy.get('cloth',[]))==0
+                and len(phy.get('colliders',[]))==0 and len(phy.get('slackLinks',[]))==0,
+                'SponsorPose secondaryMotion must be empty in Havok Cloth mode to avoid double-driving')
+        for k in parts:
+            require((post/f'{k}_m_{n}_c.hkx').is_file() and (post/f'{k}_m_{n}_c.hkx').stat().st_size>65536,
+                    f'Missing real Havok Cloth HKX for {k}')
+        regulation=digest(BASE.parent/'regulation.bin')
+        run(PARTS,'slots',BASE.parent/'regulation.bin',SMITH/'Assets/PARAM/NR/Defs',WORK/'slots.json')
+        table=load(WORK/'slots.json')
+        require(all(table.get(str(1720001+100*h+s))==[7900+s]*4 for h in range(10) for s in range(10)),
+                'A CharaInitParam custom slot no longer matches its four protector models')
+        require(all(table.get(str(1710080+100*h))==[7840]*4 for h in range(10)), 'Reference costume ID changed')
+        r=dict(model=n,skinIds=ids,physicsEngine=build['physicsEngine'],heroTableMatchesCheckedVersion=True,
+               verifiedCustomPartMappings=400,regulationSHA256=regulation,installed=skin,
+               verifiedPayloadsAfterRenaming=hashes,expressions=list(EXPRESSIONS),situations=len(rows),
+               chainCount=0,alignedConeLinks=0,cloth=build['cloth'],referenceFilesMatch=True,
+               shared='share_all 1' in (NATIVE/'WardrobePanel/WardrobePanel/selections.txt').read_text('utf-8-sig').splitlines())
+        selections=(NATIVE/'WardrobePanel/WardrobePanel/selections.txt').read_text('utf-8-sig').splitlines()
+        r['sharedModel']=next((int(l.split()[2]) for l in selections if l.startswith('10 ')),None)
+        if mtd_map:r['installedMaterials']=mtd_map
+        r['lighting']=build.get('lighting')
+        return pf,r
     c=phy['cloth'][0]
     head=struct.unpack_from('<4s8I',base64.b64decode(c['asset'],validate=True))
     require(head[:3]==(b'NROC',2,len(bones)) and head[4:8]==(480,880,40,100),'Cloth counts')
