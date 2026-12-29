@@ -50,10 +50,11 @@ class SkinSpec:
     tag: str
     folder: str
     dist_rel: str
+    legacy_names: tuple[str, ...] = ()
 
 
 SPECS = (
-    SkinSpec("lily", "莉莉", 5050, "Lily", "lily", "莉莉", "dist/dynamic/pose-retarget"),
+    SkinSpec("lily", "莉莉", 5050, "Lily", "lily", "莉莉", "dist/dynamic/pose-retarget", ("莉莉·精调",)),
     SkinSpec("peach", "蜜桃冰", 5051, "Peach", "peach", "蜜桃冰", "dist/peach/pose-retarget"),
     SkinSpec("astarion", "阿斯代伦", 5052, "Astarion", "astarion", "阿斯代伦", "dist/astarion/pose-retarget"),
 )
@@ -130,6 +131,97 @@ def find_template_dir(spec: SkinSpec, base_dir: Path) -> Path | None:
         if len(jsons) == 1 and morph.is_file() and faces.is_file():
             return cand
     return None
+
+
+def find_skin_dir(spec: SkinSpec, base_dir: Path) -> Path | None:
+    dist_parent = Path(spec.dist_rel).parent
+    candidates = [
+        base_dir / spec.folder,
+        base_dir.parent / dist_parent / spec.folder,
+    ]
+    for cand in candidates:
+        if cand.is_dir() and (cand / "parts").is_dir():
+            return cand
+    return None
+
+
+def load_expected_materials(spec: SkinSpec, base_dir: Path) -> set[str]:
+    skin_dir = find_skin_dir(spec, base_dir)
+    if skin_dir is None:
+        return set()
+    mat_dir = skin_dir / "material"
+    if not mat_dir.is_dir():
+        return set()
+    return {sha256_file(p).lower() for p in sorted(mat_dir.glob("*.matbin"))}
+
+
+def _format_entries(entries: list[dict]) -> str:
+    return ", ".join(
+        f"「{s.get('name', '?')}」(slot={s.get('slot')}, model={s.get('model')})"
+        for s in entries
+    )
+
+
+def match_skin_entry(
+    spec: SkinSpec,
+    skins_list: list[dict],
+    expected_mats: set[str],
+) -> tuple[dict | None, list[str]]:
+    """Match a skin inside user-skins.json, disambiguating shared source IDs (e.g. 5050)."""
+    by_source = [s for s in skins_list if s.get("source") == spec.source]
+    if not by_source:
+        return None, []
+
+    if expected_mats:
+        by_mat = [
+            s
+            for s in by_source
+            if expected_mats <= {(m.get("sha256") or "").lower() for m in (s.get("materials") or [])}
+        ]
+        if len(by_mat) == 1:
+            notes = []
+            if len(by_source) > 1:
+                notes.append(
+                    f"[{spec.display_name}] 检测到多个 source={spec.source} 条目，"
+                    f"已通过材质 SHA-256 精确匹配到「{by_mat[0].get('name')}」（model={by_mat[0].get('model')}）。"
+                )
+            return by_mat[0], notes
+        if len(by_mat) > 1:
+            raise RuntimeError(
+                f"user-skins.json 中存在多个 {spec.display_name}（材质一致）条目: {_format_entries(by_mat)}，请先在启动器删除重复卡片。"
+            )
+
+    by_name = [s for s in by_source if s.get("name") == spec.display_name]
+    if not by_name and spec.legacy_names:
+        by_name = [s for s in by_source if s.get("name") in spec.legacy_names]
+    if len(by_name) == 1:
+        notes = []
+        if len(by_source) > 1:
+            notes.append(
+                f"[{spec.display_name}] 检测到多个 source={spec.source} 条目，"
+                f"已按名称匹配到「{by_name[0].get('name')}」（model={by_name[0].get('model')}）。"
+            )
+        return by_name[0], notes
+    if len(by_name) > 1:
+        raise RuntimeError(
+            f"user-skins.json 中存在多个名为「{by_name[0].get('name')}」且 source={spec.source} 的条目: {_format_entries(by_name)}，请先去重。"
+        )
+
+    if len(by_source) == 1:
+        cand = by_source[0]
+        entry_mats = {(m.get("sha256") or "").lower() for m in (cand.get("materials") or []) if m.get("sha256")}
+        if expected_mats and entry_mats and not (expected_mats & entry_mats):
+            return None, [
+                f"[{spec.display_name}] 仅发现 source={spec.source} 的「{cand.get('name')}」，"
+                f"但名称和材质均不匹配，已跳过以免误改其他皮肤。"
+            ]
+        return cand, []
+
+    raise RuntimeError(
+        f"user-skins.json 中存在多个 source={spec.source} 条目（{_format_entries(by_source)}），"
+        f"且无法通过材质哈希或名称（{spec.display_name}）唯一匹配 {spec.display_name}。"
+        f"请在启动器保留原皮肤名「{spec.display_name}」或移除冲突卡片后重试。"
+    )
 
 
 def compute_skin_ids(slot: int) -> list[int]:
@@ -400,19 +492,19 @@ def main() -> int:
         tmpl = find_template_dir(spec, script_dir)
         if tmpl is None:
             raise RuntimeError(f"未找到 {spec.display_name} 的模板目录（pose-retarget）。")
-        matches = [s for s in skins_list if s.get("source") == spec.source]
-        if len(matches) == 0:
+        expected_mats = load_expected_materials(spec, script_dir)
+        entry, match_notes = match_skin_entry(spec, skins_list, expected_mats)
+        warnings.extend(match_notes)
+        if entry is None:
             if args.skin == "all" and len(selected) > 1:
-                warnings.append(f"[{spec.display_name}] 未在 user-skins.json 中找到 source={spec.source}，已跳过。")
+                if not match_notes:
+                    warnings.append(f"[{spec.display_name}] 未在 user-skins.json 中找到 source={spec.source}，已跳过。")
                 continue
+            detail = ("；" + " ".join(match_notes)) if match_notes else ""
             raise RuntimeError(
-                f"未在 {index_path} 中找到 {spec.display_name}（source={spec.source}）。"
+                f"未在 {index_path} 中找到 {spec.display_name}（source={spec.source}）{detail}。"
                 f"请先在启动器导入 {spec.folder} 目录。"
             )
-        if len(matches) > 1:
-            raise RuntimeError(f"user-skins.json 中存在多个 {spec.display_name}（source={spec.source}）条目，请先去重。")
-
-        entry = matches[0]
         found_any = True
         slot = int(entry["slot"])
         model = int(entry["model"])

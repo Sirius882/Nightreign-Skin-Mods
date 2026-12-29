@@ -152,7 +152,10 @@ def main() -> int:
         shutil.copy2(item.pose_dir / "expressions" / f"{item.tag}-morph.bin", expr_out / f"{item.tag}-morph.bin")
         shutil.copy2(item.pose_dir / "expressions" / f"{item.tag}-faces.tsv", expr_out / f"{item.tag}-faces.tsv")
         shutil.copy2(INSTALLER, box / INSTALLER.name)
-        shutil.copy2(BAT, box / BAT.name)
+        bat_bytes = BAT.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n").replace(b"\n", b"\r\n")
+        if b"\r\n" not in bat_bytes or b"\n" in bat_bytes.replace(b"\r\n", b""):
+            raise RuntimeError(f"批处理换行符校验失败: {BAT}")
+        (box / BAT.name).write_bytes(bat_bytes)
         (box / "使用说明.txt").write_bytes(make_readme(item).encode("utf-8"))
 
         out_arc = RELEASES / item.archive_name
