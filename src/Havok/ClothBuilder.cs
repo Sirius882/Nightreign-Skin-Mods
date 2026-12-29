@@ -546,12 +546,20 @@ static class ClothBuilder
                 m_enabled = true,
                 m_transform = Matrix4x4.Identity,
                 m_shape = BuildShape(c),
+                m_pinchDetectionRadius = 0.01f,
+                m_pinchDetectionPriority = 0,
                 m_pinchDetectionEnabled = false,
                 m_virtualCollisionPointCollisionEnabled = false
             };
             sc.m_perInstanceCollidables.Add(col);
             sc.m_collidableTransformMap.m_transformIndices.Add((uint)c.Bone);
             sc.m_collidableTransformMap.m_offsets.Add(invW);
+            sc.m_collidablePinchingDatas.Add(new()
+            {
+                m_pinchDetectionEnabled = false,
+                m_pinchDetectionPriority = 0,
+                m_pinchDetectionRadius = 0.01f
+            });
             colBones.Add(c.Bone);
             colObjects.Add(col);
         }
@@ -889,6 +897,13 @@ static class ClothBuilder
                 Require(!cd.m_bufferDefinitions.Any(b => b.m_type is 4 or 5), "Unexpected display buffer in pure bone-driven cloth");
                 var sc = cd.m_simClothDatas.Single();
                 var pose = sc.m_simClothPoses.Single().m_positions;
+                Require(sc.m_collidablePinchingDatas.Count == sc.m_perInstanceCollidables.Count
+                    && sc.m_collidableTransformMap.m_transformIndices.Count == sc.m_perInstanceCollidables.Count
+                    && sc.m_collidableTransformMap.m_offsets.Count == sc.m_perInstanceCollidables.Count
+                    && sc.m_staticCollisionMasks.Count == sc.m_particleDatas.Count
+                    && sc.m_perParticlePinchDetectionEnabledFlags.Count == sc.m_particleDatas.Count
+                    && sc.m_triangleFlips.Count == (sc.m_triangleIndices.Count / 3 + 7) / 8,
+                    $"Parallel array count mismatch in {cd.m_name}");
                 for (int ci = 0; ci < sc.m_perInstanceCollidables.Count; ci++)
                 {
                     int bi = (int)sc.m_collidableTransformMap.m_transformIndices[ci];
