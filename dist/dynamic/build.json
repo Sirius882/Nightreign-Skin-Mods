@@ -199,7 +199,7 @@
       "Lily_Veil_771_3_00"
     ],
     "drivenUniqueBones": 400,
-    "restPenetrationsCleared": 4,
+    "restPenetrationsCleared": 3,
     "parts": {
       "bd": [
         {
@@ -208,9 +208,9 @@
           "fixed": 18,
           "triangles": 50,
           "boneOutputs": 25,
-          "colliders": 3,
+          "colliders": 4,
           "compressibleLinks": 125,
-          "stretchLinks": 50,
+          "stretchLinks": 75,
           "localRanges": 50,
           "bendLinks": 41
         },
@@ -222,7 +222,7 @@
           "boneOutputs": 7,
           "colliders": 11,
           "compressibleLinks": 35,
-          "stretchLinks": 14,
+          "stretchLinks": 21,
           "localRanges": 14,
           "bendLinks": 13
         },
@@ -234,7 +234,7 @@
           "boneOutputs": 7,
           "colliders": 8,
           "compressibleLinks": 35,
-          "stretchLinks": 14,
+          "stretchLinks": 21,
           "localRanges": 14,
           "bendLinks": 13
         },
@@ -246,7 +246,7 @@
           "boneOutputs": 9,
           "colliders": 4,
           "compressibleLinks": 45,
-          "stretchLinks": 18,
+          "stretchLinks": 27,
           "localRanges": 18,
           "bendLinks": 15
         },
@@ -258,7 +258,7 @@
           "boneOutputs": 18,
           "colliders": 3,
           "compressibleLinks": 90,
-          "stretchLinks": 36,
+          "stretchLinks": 54,
           "localRanges": 36,
           "bendLinks": 32
         },
@@ -270,7 +270,7 @@
           "boneOutputs": 20,
           "colliders": 4,
           "compressibleLinks": 100,
-          "stretchLinks": 40,
+          "stretchLinks": 60,
           "localRanges": 40,
           "bendLinks": 36
         },
@@ -282,7 +282,7 @@
           "boneOutputs": 10,
           "colliders": 7,
           "compressibleLinks": 50,
-          "stretchLinks": 20,
+          "stretchLinks": 30,
           "localRanges": 20,
           "bendLinks": 18
         },
@@ -294,7 +294,7 @@
           "boneOutputs": 24,
           "colliders": 7,
           "compressibleLinks": 120,
-          "stretchLinks": 48,
+          "stretchLinks": 72,
           "localRanges": 48,
           "bendLinks": 46
         },
@@ -356,7 +356,7 @@
           "boneOutputs": 16,
           "colliders": 3,
           "compressibleLinks": 80,
-          "stretchLinks": 32,
+          "stretchLinks": 48,
           "localRanges": 32,
           "bendLinks": 24
         }
@@ -382,7 +382,7 @@
           "boneOutputs": 24,
           "colliders": 7,
           "compressibleLinks": 120,
-          "stretchLinks": 48,
+          "stretchLinks": 72,
           "localRanges": 48,
           "bendLinks": 46
         },
@@ -394,7 +394,7 @@
           "boneOutputs": 10,
           "colliders": 7,
           "compressibleLinks": 50,
-          "stretchLinks": 20,
+          "stretchLinks": 30,
           "localRanges": 20,
           "bendLinks": 18
         },
@@ -418,7 +418,7 @@
           "boneOutputs": 3,
           "colliders": 2,
           "compressibleLinks": 15,
-          "stretchLinks": 6,
+          "stretchLinks": 9,
           "localRanges": 6,
           "bendLinks": 3
         }
@@ -432,7 +432,7 @@
           "boneOutputs": 8,
           "colliders": 2,
           "compressibleLinks": 40,
-          "stretchLinks": 16,
+          "stretchLinks": 24,
           "localRanges": 16,
           "bendLinks": 12
         }
@@ -460,10 +460,10 @@
     ]
   },
   "sha256": {
-    "am_m_5050.partsbnd.dcx": "35ab65f9e8929cd6e5b5df2ad6fecf947efdc48da30338ed26ca634c424cb795",
-    "bd_m_5050.partsbnd.dcx": "371f0d766c8108068bde63af58613fd6bb14974ea80c95f3f85c141a769b4669",
-    "hd_m_5050.partsbnd.dcx": "406582bc7845174970aee22f3feb0ee756e493a48741c9cda0e201d1f2b48629",
-    "lg_m_5050.partsbnd.dcx": "91a5d616e79e146429f82bc5e49eeb457d54ca229ed4dc8407f3340122a9dfa4"
+    "am_m_5050.partsbnd.dcx": "55a6d48544a79fc6ce740a92939f38f863cc4b8197e2e527d011d542976daab5",
+    "bd_m_5050.partsbnd.dcx": "17c06734c03885f5a6735bb5e39e126c2eb87f1c53527ef68d812bd1d17fff76",
+    "hd_m_5050.partsbnd.dcx": "27b96e48a34445cfac2cc9d9c3ab2e58d296c8c7932efa909cb4ed4e432ea895",
+    "lg_m_5050.partsbnd.dcx": "0b3b282ad4d1efca8f338f8742572cde0a2b301ac338d99b01d8db351c31fd7d"
   },
   "materials": {
     "Lily_Fill_Glow.matbin": "ceb949b63f63519b8f8c943758cf2bd2d8687a795c485b3d34d70d9128b01ba6",

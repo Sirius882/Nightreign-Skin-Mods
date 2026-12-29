@@ -104,6 +104,25 @@ def _build_scenario(name: str, nodes: list[dict], dt: float = 1.0 / 60.0):
             hy = math.radians(35.0) * math.sin(phase)
             hp = math.radians(20.0) * math.sin(phase * 2.0)
             frames.append((np.zeros(3), 0.0, hy, hp))
+    elif name == "waterfowl":
+        # Rapid triple-flurry multi-spin + dash-slash motion (720 deg/s yaw bursts & 7.5 m/s surges).
+        pos = np.zeros(3)
+        yaw = 0.0
+        for f in range(120):
+            if 10 <= f < 35:
+                yaw += math.radians(18.0)
+                pos += np.array([math.sin(yaw), 0.0, -math.cos(yaw)]) * (7.5 * dt)
+            elif 42 <= f < 66:
+                yaw -= math.radians(22.0)
+                pos += np.array([math.sin(yaw), 0.0, -math.cos(yaw)]) * (8.2 * dt)
+            elif 72 <= f < 96:
+                yaw += math.radians(24.0)
+                pos += np.array([math.sin(yaw), 0.0, -math.cos(yaw)]) * (6.8 * dt)
+            elif f < 10:
+                pos[2] -= 5.0 * dt
+            # Smooth landing deceleration after each flurry
+            y_off = 0.45 * math.sin(math.pi * min(1.0, max(0.0, (f - 10) / 86.0))) if 10 <= f <= 96 else 0.0
+            frames.append((np.array([pos[0], y_off, pos[2]]), yaw, 0.0, 0.0))
     else:
         raise ValueError(name)
     return [_bone_poses(nodes, *fr) for fr in frames]
@@ -111,6 +130,7 @@ def _build_scenario(name: str, nodes: list[dict], dt: float = 1.0 / 60.0):
 
 def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndarray]], ids: dict[str, int], dt: float = 1.0 / 60.0) -> dict:
     pos = np.asarray(cd["positions"], dtype=float)
+    pos0_ref = pos.copy()
     prev = pos.copy()
     n_p = len(pos)
     fixed_set = set(cd["fixedParticles"])
@@ -186,20 +206,37 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
         wD = -(wA * tA + wB * tB)
         bend.append((a, b, c, d, wA, wB, wC, wD, min(0.25, abs(bl["stiffness"])), (wA * pA + wB * pB + wC * pC + wD * pD)))
 
+    pre_normals = np.asarray(cd["normals"], dtype=float)
     prev_ref = skin_at(frames[0])
     prev_cols = cols_at(frames[0])
     max_stretch_ratio = 1.0
     max_disp_from_ref = 0.0
     max_pen = 0.0
+    max_back_sink = 0.0
     side_violations = 0
     spine2_idx = ids["Spine2"]
+    head_idx = ids["Head"]
+
+    def skin_normals_at(pose):
+        out = np.empty_like(pre_normals)
+        for i, ((bs, ws), _lrs) in enumerate(zip(skin_items, local_ref)):
+            acc = np.zeros(3)
+            for b, w in zip(bs, ws):
+                acc += w * (pose[b][:3, :3] @ (bind_inv[b][:3, :3] @ pre_normals[i]))
+            nl = float(np.linalg.norm(acc))
+            out[i] = acc / nl if nl > 1e-6 else pre_normals[i]
+        return out
+
+    prev_ref_n = skin_normals_at(frames[0])
 
     for f_idx, pose in enumerate(frames[1:], start=1):
         curr_ref = skin_at(pose)
+        curr_ref_n = skin_normals_at(pose)
         curr_cols = cols_at(pose)
         for s in range(substeps):
             alpha = (s + 1) / substeps
             ref_s = (1.0 - alpha) * prev_ref + alpha * curr_ref
+            ref_n_s = (1.0 - alpha) * prev_ref_n + alpha * curr_ref_n
             # Verlet integrate.
             vel = (pos - prev) * eff_damp
             prev = pos.copy()
@@ -239,6 +276,16 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
                         continue
                     rv = ref_s[lr["refVertex"]]
                     dvec = pos[p_i] - rv
+                    if lr.get("applyNormal"):
+                        nv = ref_n_s[lr["refVertex"]]
+                        nlen = float(np.linalg.norm(nv))
+                        if nlen > 1e-6:
+                            nu = nv / nlen
+                            proj = float(dvec @ nu)
+                            min_n = float(lr["minNormal"])
+                            if proj < min_n:
+                                dvec = dvec + nu * (min_n - proj)
+                                pos[p_i] = rv + dvec
                     dl = float(np.linalg.norm(dvec))
                     md = lr["maxDistance"]
                     if dl > md and dl > 1e-8:
@@ -295,6 +342,7 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
                         pos[b] -= wb * corr
 
         prev_ref = curr_ref
+        prev_ref_n = curr_ref_n
         prev_cols = curr_cols
 
         if not np.isfinite(pos).all():
@@ -310,7 +358,7 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
         if disp > max_disp_from_ref:
             max_disp_from_ref = disp
 
-        # Front/back side check for braids in bind-aligned Spine2 frame (+Z back, -Z front).
+        # Front/back side check for braids and forehead inward-sink check for fringe.
         if cd["name"] in ("Lily_BraidL", "Lily_BraidR"):
             sp_inv = np.linalg.inv(pose[spine2_idx] @ bind_inv[spine2_idx])
             # Lower 4 rows (last 8 particles) must stay on their authored side.
@@ -320,10 +368,23 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
                     side_violations += 1
                 if cd["name"] == "Lily_BraidR" and loc[2] < -0.02:
                     side_violations += 1
+        elif cd["name"] in ("Lily_Fringe", "Lily_ChestAcc", "Lily_Sash"):
+            ref_inv = np.linalg.inv(pose[head_idx if cd["name"] == "Lily_Fringe" else spine2_idx] @ bind_inv[head_idx if cd["name"] == "Lily_Fringe" else spine2_idx])
+            for pi in range(n_p):
+                if inv_mass[pi] == 0.0:
+                    continue
+                if cd["name"] == "Lily_Fringe" and pos0_ref[pi, 2] > -0.015:
+                    continue
+                loc_p = ref_inv[:3, :3] @ pos[pi] + ref_inv[:3, 3]
+                loc_r = ref_inv[:3, :3] @ curr_ref[pi] + ref_inv[:3, 3]
+                sink = float(loc_p[2] - loc_r[2])
+                if sink > max_back_sink:
+                    max_back_sink = sink
 
     final_disp = float(np.linalg.norm(pos - prev_ref, axis=1).max())
     final_med = float(np.median(np.linalg.norm(pos - prev_ref, axis=1)))
-    ok = (max_stretch_ratio < 1.35) and (side_violations == 0)
+    sink_ok = (max_back_sink < 0.004) if cd["name"] in ("Lily_Fringe", "Lily_ChestAcc") else (max_back_sink < 0.015 if cd["name"] == "Lily_Sash" else True)
+    ok = (max_stretch_ratio < 1.35) and (side_violations == 0) and sink_ok
     return {
         "ok": ok,
         "maxStretchRatio": round(max_stretch_ratio, 4),
@@ -331,6 +392,7 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
         "finalMaxDisp": round(final_disp, 4),
         "finalMedianDisp": round(final_med, 4),
         "maxPenetration": round(max_pen, 4),
+        "maxBackSink": round(max_back_sink, 4),
         "sideViolations": side_violations,
     }
 
@@ -351,7 +413,7 @@ def run_all(spec_path: Path, skeleton_path: Path, out_path: Path | None = None) 
                 seen.add(cd["name"])
                 cds.append(cd)
 
-    scenarios = ("idle", "sprint", "turn180", "jump_land", "head_turn")
+    scenarios = ("idle", "sprint", "turn180", "jump_land", "head_turn", "waterfowl")
     frame_sets = {sc: _build_scenario(sc, nodes) for sc in scenarios}
     report = {"scenarios": list(scenarios), "clothDatas": {}, "allOk": True}
 
@@ -368,10 +430,9 @@ def run_all(spec_path: Path, skeleton_path: Path, out_path: Path | None = None) 
             report["allOk"] = False
         print(
             f"{cd['name']:18s} ok={str(cd_ok):5s} "
-            f"idle(med={res['idle']['finalMedianDisp']:.3f},max={res['idle']['finalMaxDisp']:.3f},str={res['idle']['maxStretchRatio']:.3f}) "
+            f"idle(max={res['idle']['finalMaxDisp']:.3f},sink={res['idle']['maxBackSink']:.3f}) "
             f"sprint(disp={res['sprint']['maxDispFromRef']:.3f},str={res['sprint']['maxStretchRatio']:.3f}) "
-            f"turn(disp={res['turn180']['maxDispFromRef']:.3f},sv={res['turn180']['sideViolations']}) "
-            f"jump(disp={res['jump_land']['maxDispFromRef']:.3f},pen={res['jump_land']['maxPenetration']:.3f})"
+            f"wf(disp={res['waterfowl']['maxDispFromRef']:.3f},str={res['waterfowl']['maxStretchRatio']:.3f},sv={res['waterfowl']['sideViolations']},sink={res['waterfowl']['maxBackSink']:.3f})"
         )
 
     if out_path is not None:

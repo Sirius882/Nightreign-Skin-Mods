@@ -64,6 +64,7 @@ def _build_body_colliders(ids: dict[str, int], world: dict[str, np.ndarray]) -> 
     cols: dict[str, dict] = {}
     cols["HeadCore"] = _make_sphere("Lily_Col_HeadCore", ids["Head"], [0.0, 1.600, 0.042], 0.072)
     cols["Scalp"] = _make_sphere("Lily_Col_Scalp", ids["Head"], [0.0, 1.655, 0.042], 0.072)
+    cols["ForeheadGuard"] = _make_sphere("Lily_Col_Forehead", ids["Head"], [0.0, 1.652, 0.015], 0.056)
     cols["FaceGuard"] = _make_sphere("Lily_Col_Face", ids["Head"], [0.0, 1.592, 0.008], 0.048)
     cols["ChinGuard"] = _make_sphere("Lily_Col_Chin", ids["Head"], [0.0, 1.525, 0.015], 0.040)
     cols["Neck"] = _make_capsule("Lily_Col_Neck", ids["Neck"], [0.0, 1.430, 0.054], [0.0, 1.520, 0.052], 0.040, 0.038)
@@ -447,7 +448,10 @@ def _build_strands_cloth(
         rad_tip: float = float(st.get("radiusTip", rad_root))
         range_root: float = float(st.get("rangeRoot", 0.025))
         range_tip: float = float(st.get("rangeTip", 0.18))
-        side_hint = np.asarray(st.get("sideHint", [0.0, 0.0, 1.0]), dtype=float)
+        st_apply_normal: bool = bool(st.get("applyNormal", apply_normal))
+        st_min_normal: float = float(st.get("minNormal", min_normal))
+        outward_dir = st.get("outwardDir")
+        side_hint = np.asarray(st.get("sideHint", outward_dir if outward_dir is not None else [0.0, 0.0, 1.0]), dtype=float)
         tip_dir = st.get("tipOffset")
 
         pts = [world[bn][:3, 3].copy() for bn in bnames]
@@ -460,12 +464,22 @@ def _build_strands_cloth(
             off = np.asarray(tip_dir if tip_dir is not None else [0.0, -0.045, 0.0], dtype=float)
             pts.append(pts[0] + off)
 
-        # Build orthogonal side vector perpendicular to the overall strand direction.
+        # Build orthogonal side vector perpendicular to both strand direction and outward normal hint.
         overall = _unit(pts[-1] - pts[0], (0.0, -1.0, 0.0))
         side = np.cross(overall, side_hint)
         if np.linalg.norm(side) < 1e-3:
             side = np.cross(overall, np.array([1.0, 0.0, 0.0]))
+        if np.linalg.norm(side) < 1e-3:
+            side = np.cross(overall, np.array([0.0, 0.0, 1.0]))
         side = _unit(side, (1.0, 0.0, 0.0))
+
+        # Orient strip winding so triangle/vertex normals align with outwardDir (prevents inward sinking).
+        flip_winding = False
+        if outward_dir is not None:
+            out_u = _unit(outward_dir, (0.0, 0.0, -1.0))
+            n_test = np.cross(-2.0 * side * half_w, pts[1] - pts[0])
+            if float(np.dot(n_test, out_u)) < 0.0:
+                flip_winding = True
 
         base = len(positions)
         n_rows = len(pts)
@@ -495,16 +509,22 @@ def _build_strands_cloth(
             l0, r0 = base + 2 * r, base + 2 * r + 1
             l1, r1 = base + 2 * (r + 1), base + 2 * (r + 1) + 1
             ti_a = len(tris)
-            tris.append([l0, r0, l1])
-            tris.append([r0, r1, l1])
-            # Drive bone r from triangle [l0, r0, l1] (non-degenerate, well-conditioned).
+            if flip_winding:
+                tris.append([l0, l1, r0])
+                tris.append([r0, l1, r1])
+            else:
+                tris.append([l0, r0, l1])
+                tris.append([r0, r1, l1])
+            # Drive bone r from triangle ti_a (non-degenerate, outward-oriented).
             bone_outputs.append(dict(bone=ids[bnames[r]], triangle=ti_a))
 
-        # Links (width bar + vertical warp + diagonal shear).
+        # Soft width/warp/shear links (avoid overly rigid width bar that can cause high-frequency jitter).
+        width_stiff = min(0.28, max(comp_stiff * 1.25, 0.14))
         for r in range(n_rows):
             l0, r0 = base + 2 * r, base + 2 * r + 1
             if r > 0:
-                _add_link(comp, pos_arr, l0, r0, 0.90, max(comp_stiff, 0.55), seen_c)
+                _add_link(comp, pos_arr, l0, r0, 0.85, width_stiff, seen_c)
+                _add_link(stretch, pos_arr, l0, r0, 1.0, 0.92, seen_s)
             if r + 1 < n_rows:
                 l1, r1 = base + 2 * (r + 1), base + 2 * (r + 1) + 1
                 _add_link(comp, pos_arr, l0, l1, comp_ratio, comp_stiff, seen_c)
@@ -524,8 +544,8 @@ def _build_strands_cloth(
                     particle=p_idx,
                     refVertex=p_idx,
                     maxDistance=round(float(max_d), 5),
-                    applyNormal=bool(apply_normal),
-                    minNormal=float(min_normal),
+                    applyNormal=bool(st_apply_normal),
+                    minNormal=float(st_min_normal),
                     maxNormal=1e9,
                     stiffness=1.0,
                 ))
@@ -604,22 +624,22 @@ def _build_skirt(ids, world, cols, stats) -> dict:
         skin_fn=skin_fn,
         colliders=skirt_cols,
         gravity=(0.0, -9.81, 0.0),
-        damping=0.975,
+        damping=0.90,
         substeps=2,
-        iterations=4,
+        iterations=2,
         mass=0.14,
         radius_root=0.008,
         radius_tip=0.014,
-        friction=0.22,
-        comp_stiff=0.22,
-        comp_ratio=0.72,
-        shear_stiff=0.14,
-        stretch_stiff=1.0,
-        bend_stiff=0.055,
-        range_root=0.018,
-        range_tip=0.20,
+        friction=0.18,
+        comp_stiff=0.055,
+        comp_ratio=0.70,
+        shear_stiff=0.035,
+        stretch_stiff=0.98,
+        bend_stiff=0.025,
+        range_root=0.025,
+        range_tip=0.38,
         apply_normal=True,
-        min_normal=-0.012,
+        min_normal=-0.010,
         per_particle_filter=p_filter,
         stats=stats,
     )
@@ -652,22 +672,22 @@ def _build_sleeve(side: str, pid: int, ids, world, cols, stats) -> dict:
         world=world,
         skin_fn=skin_fn,
         colliders=sl_cols,
-        gravity=(0.0, -8.0, 0.0),
-        damping=0.980,
+        gravity=(0.0, -7.5, 0.0),
+        damping=0.88,
         substeps=2,
-        iterations=4,
-        mass=0.10,
+        iterations=2,
+        mass=0.12,
         radius_root=0.008,
         radius_tip=0.012,
-        friction=0.25,
-        comp_stiff=0.28,
-        comp_ratio=0.74,
-        shear_stiff=0.16,
-        stretch_stiff=1.0,
-        bend_stiff=0.075,
-        range_root=0.018,
-        range_tip=0.18,
-        apply_normal=True,
+        friction=0.18,
+        comp_stiff=0.080,
+        comp_ratio=0.72,
+        shear_stiff=0.045,
+        stretch_stiff=0.98,
+        bend_stiff=0.022,
+        range_root=0.030,
+        range_tip=0.48,
+        apply_normal=False,
         min_normal=-0.012,
         stats=stats,
     )
@@ -716,24 +736,24 @@ def _build_veil(ids, world, cols, stats) -> dict:
         for u, v in ((a, b), (b, c), (c, a)):
             if u in fixed_set and v in fixed_set:
                 continue
-            _add_link(comp, pos, u, v, 0.72, 0.24, seen_c)
+            _add_link(comp, pos, u, v, 0.70, 0.075, seen_c)
             # Keep vertical/diagonal stretch tight without over-stiffening weft.
             if abs(pos[u, 1] - pos[v, 1]) > 0.02:
                 _add_link(stretch, pos, u, v, 1.0, 1.0, seen_s)
 
-    # LocalRange relative to skinned scratch reference buffer (preserves silhouette at idle, airy flow on move).
+    # LocalRange relative to skinned scratch reference buffer (airy billowing trails on fast spins).
     local_ranges = []
     for i, p in enumerate(pos):
         if i in fixed_set:
             continue
         d_norm = float(np.clip((pos[:, 1].max() - p[1]) / depth_span, 0.0, 1.0))
-        max_d = 0.018 + 0.26 * (d_norm ** 1.30)
+        max_d = 0.030 + 0.65 * (d_norm ** 1.25)
         local_ranges.append(dict(
             particle=i,
             refVertex=i,
             maxDistance=round(max_d, 5),
             applyNormal=True,
-            minNormal=-0.014,
+            minNormal=-0.012,
             maxNormal=1e9,
             stiffness=1.0,
         ))
@@ -764,17 +784,17 @@ def _build_veil(ids, world, cols, stats) -> dict:
         skin=skin,
         colliders=veil_cols,
         bone_outputs=bone_outputs,
-        gravity=(0.0, -9.81, 0.0),
-        damping=0.975,
+        gravity=(0.0, -8.5, 0.0),
+        damping=0.88,
         substeps=2,
-        iterations=4,
-        mass=0.11,
+        iterations=2,
+        mass=0.12,
         radius=radii,
-        friction=0.18,
+        friction=0.15,
         comp_links=comp,
         stretch_links=stretch,
         local_ranges=local_ranges,
-        bend_stiffness=0.045,
+        bend_stiffness=0.015,
         per_particle_filter=p_filter,
         stats=stats,
     )
@@ -790,36 +810,41 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
     cd_veil = _build_veil(ids, world, cols, stats)
 
     # Shared Train & Sash (weighted in BOTH am:Veil and bd:Up hanging tips).
+    # Outward normals prevent slicing backward through the skirt/pleats at idle while allowing huge trailing whip.
     cd_train = _build_strands_cloth(
         name="Lily_Train",
         strands=[
             dict(bones=_chain_bones(target, "Lily_Train_361"), parent="Spine", width=0.018,
-                 radiusRoot=0.010, radiusTip=0.014, rangeRoot=0.015, rangeTip=0.22, sideHint=[0.0, 0.0, 1.0]),
+                 radiusRoot=0.010, radiusTip=0.014, rangeRoot=0.025, rangeTip=0.52,
+                 outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0]),
             dict(bones=_chain_bones(target, "Lily_Train_374"), parent="Spine", width=0.018,
-                 radiusRoot=0.010, radiusTip=0.014, rangeRoot=0.015, rangeTip=0.22, sideHint=[0.0, 0.0, 1.0]),
+                 radiusRoot=0.010, radiusTip=0.014, rangeRoot=0.025, rangeTip=0.52,
+                 outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0]),
         ],
         ids=ids, world=world,
         colliders=[cols["Waist"], cols["Pelvis"], cols["BackSkirtGuard"],
                    cols["L_ThighSkirt"], cols["R_ThighSkirt"], cols["L_CalfSkirt"], cols["R_CalfSkirt"]],
-        gravity=(0.0, -9.81, 0.0), damping=0.975, substeps=2, iterations=4,
-        mass=0.12, friction=0.22, comp_stiff=0.32, comp_ratio=0.80, bend_stiff=0.095,
-        apply_normal=False, stats=stats,
+        gravity=(0.0, -8.5, 0.0), damping=0.86, substeps=2, iterations=2,
+        mass=0.14, friction=0.18, comp_stiff=0.09, comp_ratio=0.76, bend_stiff=0.020,
+        apply_normal=True, min_normal=-0.008, stats=stats,
     )
 
     cd_sash = _build_strands_cloth(
         name="Lily_Sash",
         strands=[
             dict(bones=_chain_bones(target, "Lily_Sash_394"), parent="Spine2", width=0.016,
-                 radiusRoot=0.009, radiusTip=0.012, rangeRoot=0.015, rangeTip=0.16, sideHint=[0.0, 0.0, 1.0]),
+                 radiusRoot=0.009, radiusTip=0.012, rangeRoot=0.020, rangeTip=0.34,
+                 outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0]),
             dict(bones=_chain_bones(target, "Lily_Sash_399"), parent="Spine2", width=0.016,
-                 radiusRoot=0.009, radiusTip=0.012, rangeRoot=0.015, rangeTip=0.16, sideHint=[0.0, 0.0, 1.0]),
+                 radiusRoot=0.009, radiusTip=0.012, rangeRoot=0.020, rangeTip=0.34,
+                 outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0]),
         ],
         ids=ids, world=world,
         colliders=[cols["ChestUpper"], cols["ChestMid"], cols["Waist"], cols["Pelvis"],
                    cols["FrontSkirtGuard"], cols["L_ThighSkirt"], cols["R_ThighSkirt"]],
-        gravity=(0.0, -9.5, 0.0), damping=0.975, substeps=2, iterations=3,
-        mass=0.11, friction=0.25, comp_stiff=0.34, comp_ratio=0.82, bend_stiff=0.11,
-        apply_normal=False, stats=stats,
+        gravity=(0.0, -8.5, 0.0), damping=0.88, substeps=2, iterations=2,
+        mass=0.14, friction=0.18, comp_stiff=0.10, comp_ratio=0.78, bend_stiff=0.024,
+        apply_normal=True, min_normal=-0.005, stats=stats,
     )
 
     # Left front braid (496) stays over left clavicle & in front of torso/skirt.
@@ -830,15 +855,15 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
             bones=braid_l_bones, parent="Head", drapeBone="Spine2",
             drapeWeights=[0.45, 0.72, 0.84, 0.90, 0.94, 0.97, 1.0],
             width=0.016, radiusRoot=0.013, radiusTip=0.024,
-            rangeRoot=0.012, rangeTip=0.105, sideHint=[0.0, 0.0, 1.0],
+            rangeRoot=0.018, rangeTip=0.36, outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0],
         )],
         ids=ids, world=world,
         colliders=[cols["Neck"], cols["ChinGuard"], cols["ShoulderL"],
                    cols["ChestUpper"], cols["ChestMid"], cols["Waist"], cols["Pelvis"],
                    cols["FrontLeftGuard"], cols["FrontSkirtGuard"], cols["L_UpperArm"], cols["L_Forearm"]],
-        gravity=(0.0, -9.81, 0.0), damping=0.982, substeps=2, iterations=4,
-        mass=0.14, friction=0.35, comp_stiff=0.45, comp_ratio=0.88, bend_stiff=0.26,
-        apply_normal=False, stats=stats,
+        gravity=(0.0, -9.0, 0.0), damping=0.86, substeps=2, iterations=2,
+        mass=0.16, friction=0.22, comp_stiff=0.12, comp_ratio=0.82, bend_stiff=0.025,
+        apply_normal=True, min_normal=-0.008, stats=stats,
     )
 
     # Right back braid (478) stays behind back torso.
@@ -849,120 +874,146 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
             bones=braid_r_bones, parent="Head", drapeBone="Spine2",
             drapeWeights=[0.48, 0.65, 0.78, 0.86, 0.91, 0.95, 0.98],
             width=0.018, radiusRoot=0.016, radiusTip=0.028,
-            rangeRoot=0.014, rangeTip=0.16, sideHint=[0.0, 0.0, 1.0],
+            rangeRoot=0.020, rangeTip=0.40, outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0],
         )],
         ids=ids, world=world,
         colliders=[cols["HeadCore"], cols["Neck"], cols["ChestUpper"], cols["ChestMid"],
                    cols["Waist"], cols["Pelvis"], cols["BackUpperGuard"], cols["BackSkirtGuard"]],
-        gravity=(0.0, -9.81, 0.0), damping=0.980, substeps=2, iterations=4,
-        mass=0.14, friction=0.32, comp_stiff=0.45, comp_ratio=0.88, bend_stiff=0.24,
-        apply_normal=False, stats=stats,
+        gravity=(0.0, -9.0, 0.0), damping=0.86, substeps=2, iterations=2,
+        mass=0.16, friction=0.22, comp_stiff=0.12, comp_ratio=0.82, bend_stiff=0.025,
+        apply_normal=True, min_normal=-0.008, stats=stats,
     )
 
     cd_hair_back = _build_strands_cloth(
         name="Lily_HairBack",
         strands=[
             dict(bones=_chain_bones(target, f"Lily_Hair_{rid}"), parent="Head",
-                 width=0.014, radiusRoot=0.010, radiusTip=0.014,
-                 rangeRoot=0.012, rangeTip=0.09, sideHint=[0.0, 0.0, 1.0])
+                 width=0.015, radiusRoot=0.010, radiusTip=0.014,
+                 rangeRoot=0.018, rangeTip=0.28, outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0])
             for rid in (485, 488, 492)
         ],
         ids=ids, world=world,
         colliders=[cols["HeadCore"], cols["Neck"], cols["ChestUpper"], cols["BackUpperGuard"]],
-        gravity=(0.0, -8.5, 0.0), damping=0.980, substeps=2, iterations=3,
-        mass=0.11, friction=0.35, comp_stiff=0.44, comp_ratio=0.88, bend_stiff=0.32,
-        stats=stats,
+        gravity=(0.0, -8.5, 0.0), damping=0.87, substeps=2, iterations=2,
+        mass=0.14, friction=0.22, comp_stiff=0.12, comp_ratio=0.82, bend_stiff=0.028,
+        apply_normal=True, min_normal=-0.008, stats=stats,
     )
 
+    # Align every fringe/side-lock strip normal strictly outward from head center (0, y, 0.035)
+    # and enforce minNormal=-0.001 so forehead bangs never sink behind Face.mesh at idle or fast turns.
+    fringe_outward = {
+        458: [0.614, 0.0, -0.790],
+        460: [-0.855, 0.0, -0.519],
+        463: [-0.518, 0.0, -0.855],
+        465: [-0.999, 0.0, -0.054],
+        468: [-0.972, 0.0, -0.236],
+        472: [0.978, 0.0, -0.207],
+        475: [0.998, 0.0, -0.069],
+        494: [0.0, 0.0, -1.0],
+        503: [0.845, 0.0, -0.535],
+    }
     cd_fringe = _build_strands_cloth(
         name="Lily_Fringe",
         strands=[
             dict(bones=_chain_bones(target, f"Lily_Fringe_{rid}"), parent="Head",
-                 width=0.012, radiusRoot=0.006, radiusTip=0.008,
-                 rangeRoot=0.008, rangeTip=0.036, sideHint=[1.0, 0.0, 0.0])
+                 width=0.014, radiusRoot=0.006, radiusTip=0.008,
+                 rangeRoot=0.006, rangeTip=0.065 if rid in (460, 465, 468, 472, 475, 503) else 0.038,
+                 outwardDir=fringe_outward[rid], sideHint=fringe_outward[rid])
             for rid in (458, 460, 463, 465, 468, 472, 475, 494, 503)
         ],
         ids=ids, world=world,
-        colliders=[cols["HeadCore"], cols["FaceGuard"], cols["ChinGuard"]],
-        gravity=(0.0, -7.0, 0.0), damping=0.985, substeps=2, iterations=3,
-        mass=0.09, friction=0.40, comp_stiff=0.52, comp_ratio=0.90, bend_stiff=0.60,
-        stats=stats,
+        colliders=[cols["HeadCore"], cols["ForeheadGuard"], cols["FaceGuard"], cols["ChinGuard"]],
+        gravity=(0.0, -7.0, 0.0), damping=0.88, substeps=2, iterations=2,
+        mass=0.14, friction=0.25, comp_stiff=0.18, comp_ratio=0.84, bend_stiff=0.045,
+        apply_normal=True, min_normal=-0.001, stats=stats,
     )
 
     cd_flowers = _build_strands_cloth(
         name="Lily_Flowers",
         strands=[
-            dict(bones=_chain_bones(target, f"Lily_Flowers_{rid}"), parent="Head",
-                 width=0.013, radiusRoot=0.008, radiusTip=0.010,
-                 rangeRoot=0.008, rangeTip=0.048, sideHint=[0.0, 0.0, 1.0])
-            for rid in (848, 855, 859, 866)
+            dict(bones=_chain_bones(target, "Lily_Flowers_848"), parent="Head",
+                 width=0.015, radiusRoot=0.008, radiusTip=0.010,
+                 rangeRoot=0.010, rangeTip=0.18, outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0], minNormal=-0.004),
+            dict(bones=_chain_bones(target, "Lily_Flowers_859"), parent="Head",
+                 width=0.015, radiusRoot=0.008, radiusTip=0.010,
+                 rangeRoot=0.010, rangeTip=0.18, outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0], minNormal=-0.004),
+            dict(bones=_chain_bones(target, "Lily_Flowers_855"), parent="Head",
+                 width=0.014, radiusRoot=0.008, radiusTip=0.010,
+                 rangeRoot=0.006, rangeTip=0.045, outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0], minNormal=-0.003),
+            dict(bones=_chain_bones(target, "Lily_Flowers_866"), parent="Head",
+                 width=0.014, radiusRoot=0.008, radiusTip=0.010,
+                 rangeRoot=0.006, rangeTip=0.045, outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0], minNormal=-0.003),
         ],
         ids=ids, world=world,
         colliders=[cols["HeadCore"], cols["Neck"], cols["ChestUpper"]],
-        gravity=(0.0, -5.5, 0.0), damping=0.982, substeps=2, iterations=4,
-        mass=0.10, friction=0.35, comp_stiff=0.48, comp_ratio=0.90, bend_stiff=0.34,
-        stats=stats,
+        gravity=(0.0, -5.5, 0.0), damping=0.89, substeps=2, iterations=2,
+        mass=0.14, friction=0.22, comp_stiff=0.16, comp_ratio=0.84, bend_stiff=0.035,
+        apply_normal=True, min_normal=-0.004, stats=stats,
     )
 
     cd_chest_acc = _build_strands_cloth(
         name="Lily_ChestAcc",
         strands=[
-            dict(bones=_chain_bones(target, "Lily_Ribbon_404"), parent="Spine2", width=0.012, rangeRoot=0.007, rangeTip=0.036, sideHint=[0.0, 0.0, 1.0]),
-            dict(bones=_chain_bones(target, "Lily_Ribbon_410"), parent="Spine2", width=0.012, rangeRoot=0.007, rangeTip=0.036, sideHint=[0.0, 0.0, 1.0]),
-            dict(bones=_chain_bones(target, "Lily_Charm_387"), parent="Spine2", width=0.012, rangeRoot=0.009, rangeTip=0.055, sideHint=[0.0, 0.0, 1.0]),
-            dict(bones=_chain_bones(target, "Lily_Buckle_416"), parent="Spine2", width=0.012, rangeRoot=0.007, rangeTip=0.028, sideHint=[0.0, 0.0, 1.0]),
+            dict(bones=_chain_bones(target, "Lily_Ribbon_404"), parent="Spine2", width=0.014,
+                 rangeRoot=0.005, rangeTip=0.025, outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0], minNormal=-0.001),
+            dict(bones=_chain_bones(target, "Lily_Ribbon_410"), parent="Spine2", width=0.014,
+                 rangeRoot=0.005, rangeTip=0.025, outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0], minNormal=-0.001),
+            dict(bones=_chain_bones(target, "Lily_Charm_387"), parent="Spine2", width=0.014,
+                 rangeRoot=0.008, rangeTip=0.075, outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0], minNormal=-0.003),
+            dict(bones=_chain_bones(target, "Lily_Buckle_416"), parent="Spine2", width=0.014,
+                 rangeRoot=0.005, rangeTip=0.020, outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0], minNormal=-0.001),
         ],
         ids=ids, world=world,
         colliders=[cols["ChestUpper"], cols["ChestMid"], cols["Waist"], cols["FrontChestGuard"]],
-        gravity=(0.0, -5.5, 0.0), damping=0.982, substeps=2, iterations=4,
-        mass=0.10, friction=0.35, comp_stiff=0.50, comp_ratio=0.90, bend_stiff=0.38,
-        stats=stats,
+        gravity=(0.0, -5.5, 0.0), damping=0.90, substeps=2, iterations=2,
+        mass=0.14, friction=0.22, comp_stiff=0.20, comp_ratio=0.86, bend_stiff=0.050,
+        apply_normal=True, min_normal=-0.002, stats=stats,
     )
 
     cd_arm_ribbons = _build_strands_cloth(
         name="Lily_ArmRibbons",
         strands=[
             *[dict(bones=_chain_bones(target, f"Lily_Ribbon_{rid}"), parent="L_UpperArm",
-                   width=0.012, rangeRoot=0.012, rangeTip=0.075, sideHint=[0.0, 0.0, 1.0])
+                   width=0.014, rangeRoot=0.015, rangeTip=0.22, sideHint=[0.0, 0.0, 1.0])
               for rid in (515, 519, 523, 527)],
             *[dict(bones=_chain_bones(target, f"Lily_Ribbon_{rid}"), parent="R_UpperArm",
-                   width=0.012, rangeRoot=0.012, rangeTip=0.075, sideHint=[0.0, 0.0, 1.0])
+                   width=0.014, rangeRoot=0.015, rangeTip=0.22, sideHint=[0.0, 0.0, 1.0])
               for rid in (531, 535, 539, 543)],
         ],
         ids=ids, world=world,
         colliders=[cols["ChestUpper"], cols["L_UpperArm"], cols["R_UpperArm"]],
-        gravity=(0.0, -7.8, 0.0), damping=0.975, substeps=1, iterations=2,
-        mass=0.09, friction=0.35, comp_stiff=0.44, comp_ratio=0.88, bend_stiff=0.28,
-        stats=stats,
+        gravity=(0.0, -7.8, 0.0), damping=0.87, substeps=2, iterations=2,
+        mass=0.14, friction=0.22, comp_stiff=0.14, comp_ratio=0.82, bend_stiff=0.030,
+        apply_normal=False, stats=stats,
     )
 
     cd_am_charms = _build_strands_cloth(
         name="Lily_AmCharms",
         strands=[
-            dict(bones=_chain_bones(target, "Lily_Charm_958"), parent="Spine1", width=0.012, rangeRoot=0.010, rangeTip=0.042, tipOffset=[0.0, -0.045, 0.0]),
-            dict(bones=_chain_bones(target, "Lily_Charm_960"), parent="Spine1", width=0.012, rangeRoot=0.010, rangeTip=0.042, tipOffset=[0.0, -0.045, 0.0]),
-            dict(bones=_chain_bones(target, "Lily_Charm_962"), parent="L_Forearm", width=0.012, rangeRoot=0.010, rangeTip=0.042, tipOffset=[0.0, -0.045, 0.0]),
+            dict(bones=_chain_bones(target, "Lily_Charm_958"), parent="Spine1", width=0.014, rangeRoot=0.008, rangeTip=0.075, tipOffset=[0.0, -0.045, 0.0]),
+            dict(bones=_chain_bones(target, "Lily_Charm_960"), parent="Spine1", width=0.014, rangeRoot=0.008, rangeTip=0.075, tipOffset=[0.0, -0.045, 0.0]),
+            dict(bones=_chain_bones(target, "Lily_Charm_962"), parent="L_Forearm", width=0.014, rangeRoot=0.008, rangeTip=0.075, tipOffset=[0.0, -0.045, 0.0]),
         ],
         ids=ids, world=world,
         colliders=[cols["Waist"], cols["L_Forearm"]],
-        gravity=(0.0, -9.81, 0.0), damping=0.972, substeps=1, iterations=2,
-        mass=0.09, friction=0.35, comp_stiff=0.50, comp_ratio=0.90, bend_stiff=0.38,
-        stats=stats,
+        gravity=(0.0, -9.0, 0.0), damping=0.89, substeps=2, iterations=2,
+        mass=0.14, friction=0.22, comp_stiff=0.20, comp_ratio=0.85, bend_stiff=0.055,
+        apply_normal=False, stats=stats,
     )
 
     cd_boot_ribbons = _build_strands_cloth(
         name="Lily_BootRibbons",
         strands=[
-            dict(bones=_chain_bones(target, "Lily_Ribbon_949"), parent="L_Calf", width=0.012, rangeRoot=0.008, rangeTip=0.042, sideHint=[0.0, 0.0, 1.0]),
-            dict(bones=_chain_bones(target, "Lily_Ribbon_951"), parent="L_Calf", width=0.012, rangeRoot=0.008, rangeTip=0.042, sideHint=[0.0, 0.0, 1.0]),
-            dict(bones=_chain_bones(target, "Lily_Ribbon_954"), parent="R_Calf", width=0.012, rangeRoot=0.008, rangeTip=0.042, sideHint=[0.0, 0.0, 1.0]),
-            dict(bones=_chain_bones(target, "Lily_Ribbon_956"), parent="R_Calf", width=0.012, rangeRoot=0.008, rangeTip=0.042, sideHint=[0.0, 0.0, 1.0]),
+            dict(bones=_chain_bones(target, "Lily_Ribbon_949"), parent="L_Calf", width=0.014, rangeRoot=0.008, rangeTip=0.12, sideHint=[0.0, 0.0, 1.0]),
+            dict(bones=_chain_bones(target, "Lily_Ribbon_951"), parent="L_Calf", width=0.014, rangeRoot=0.008, rangeTip=0.12, sideHint=[0.0, 0.0, 1.0]),
+            dict(bones=_chain_bones(target, "Lily_Ribbon_954"), parent="R_Calf", width=0.014, rangeRoot=0.008, rangeTip=0.12, sideHint=[0.0, 0.0, 1.0]),
+            dict(bones=_chain_bones(target, "Lily_Ribbon_956"), parent="R_Calf", width=0.014, rangeRoot=0.008, rangeTip=0.12, sideHint=[0.0, 0.0, 1.0]),
         ],
         ids=ids, world=world,
         colliders=[cols["L_Calf"], cols["R_Calf"]],
-        gravity=(0.0, -8.0, 0.0), damping=0.980, substeps=1, iterations=2,
-        mass=0.08, friction=0.35, comp_stiff=0.52, comp_ratio=0.90, bend_stiff=0.45,
-        stats=stats,
+        gravity=(0.0, -8.0, 0.0), damping=0.88, substeps=2, iterations=2,
+        mass=0.14, friction=0.22, comp_stiff=0.18, comp_ratio=0.84, bend_stiff=0.045,
+        apply_normal=False, stats=stats,
     )
 
     parts = {
