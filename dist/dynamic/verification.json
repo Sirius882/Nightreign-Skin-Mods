@@ -33,43 +33,43 @@
     "files": [
       {
         "name": "hd_m_7900.partsbnd.dcx",
-        "length": 9578656,
-        "sha256": "fc43527911e6878e8f522bd665bfdbf8e19cbf29845092d675cfb709cb1e4eb8"
+        "length": 9587696,
+        "sha256": "d53f705791f38f346786ab6b85ad1ca8bc4de9175fddb0d20019d7cab919b26e"
       },
       {
         "name": "hd_m_7900_l.partsbnd.dcx",
-        "length": 9578656,
-        "sha256": "fc43527911e6878e8f522bd665bfdbf8e19cbf29845092d675cfb709cb1e4eb8"
+        "length": 9587696,
+        "sha256": "d53f705791f38f346786ab6b85ad1ca8bc4de9175fddb0d20019d7cab919b26e"
       },
       {
         "name": "bd_m_7900.partsbnd.dcx",
-        "length": 47068528,
-        "sha256": "6d3398280f0fc54e8970eaf543b09f1dbc010bbb00feb00ca90ea20598c1e34a"
+        "length": 47077872,
+        "sha256": "2f91da485720b0710ac24ac5e682a4226179cb673791d9192146609b1b70e99a"
       },
       {
         "name": "bd_m_7900_l.partsbnd.dcx",
-        "length": 47068528,
-        "sha256": "6d3398280f0fc54e8970eaf543b09f1dbc010bbb00feb00ca90ea20598c1e34a"
+        "length": 47077872,
+        "sha256": "2f91da485720b0710ac24ac5e682a4226179cb673791d9192146609b1b70e99a"
       },
       {
         "name": "am_m_7900.partsbnd.dcx",
-        "length": 10575312,
-        "sha256": "2870b23edf5f589239e4c43f69000a51d5c3eefff5dbe16bf5aa1c85ed30f75c"
+        "length": 10591248,
+        "sha256": "f84a75e86beb0c217d2c525542e707c038d34496824d8811932678fe714f3059"
       },
       {
         "name": "am_m_7900_l.partsbnd.dcx",
-        "length": 10575312,
-        "sha256": "2870b23edf5f589239e4c43f69000a51d5c3eefff5dbe16bf5aa1c85ed30f75c"
+        "length": 10591248,
+        "sha256": "f84a75e86beb0c217d2c525542e707c038d34496824d8811932678fe714f3059"
       },
       {
         "name": "lg_m_7900.partsbnd.dcx",
-        "length": 7373728,
-        "sha256": "93c7159302df3cbd61273da88177ba10d4687c04b7bd954c3c4ed5a77fd67c00"
+        "length": 7373968,
+        "sha256": "406aaf24ddd826a0c258bf40b58fa05b79e798d5bcbb015be59f12f562b35539"
       },
       {
         "name": "lg_m_7900_l.partsbnd.dcx",
-        "length": 7373728,
-        "sha256": "93c7159302df3cbd61273da88177ba10d4687c04b7bd954c3c4ed5a77fd67c00"
+        "length": 7373968,
+        "sha256": "406aaf24ddd826a0c258bf40b58fa05b79e798d5bcbb015be59f12f562b35539"
       }
     ],
     "materials": [
@@ -108,7 +108,7 @@
         "200": "EB022AD023699B44465207E2861055AB52A4D9232580304B356ACBC19D253EC5",
         "400": "494CE139C829F70E51590B8E4061AD74A7D162F22AA457EB0065168F6DF73DB2",
         "700": "F16B20BC347A791EB84FCC521845C98DDEB702740B1AFA914E1BBF09178CFA36",
-        "900": "B7835330A645CC657ECC069AAA4B679C91BE014878584986EE611EFF86C380FA"
+        "900": "7363918417232A7D3DDE9A9547822887B472F3884A94DD103AEFC899D76A0CCC"
       },
       "anibnd": {
         "path": "N:\\Lily\\BD_M_7900\\hkx\\skeleton.hkx",
@@ -125,7 +125,7 @@
         "200": "70A783B3738767439D9E6928B4C6B8207ABBF4F57FE083483046DD7820EA1881",
         "400": "29016E2690C644E809AE8FA28B98A9EB46ED463DEEE380DCCA6E234AFE185EA3",
         "700": "1C7F3F3607425E3DFAB5D5BC582F77C876BD652901CC18F484728F5B0982EDDC",
-        "900": "B84F2FD7CF82D5427EFA184EC38D3FFA873E01EB3EBEC73A6152DB89151110BB"
+        "900": "95EA2B67242D6022DC9C006CC31E4D73EAF45761E6D81ED2800C19247902ED1A"
       },
       "anibnd": {
         "path": "N:\\Lily\\HD_M_7900\\hkx\\skeleton.hkx",
@@ -142,7 +142,7 @@
         "200": "57A21C873871AA82C76B92F2119DA8B09F8D5BE32BE4C89241E24DCBB82AF39E",
         "400": "CD88DAF2E4B2FC56183EA7E956B32B62452531943C00FCEBEE5392017B80FF95",
         "700": "139BF8409232D0024F9DA38D33DA01F55028F64B6C9C425A25D4F8604FB4AB20",
-        "900": "753048F12E8560DCF497382F78C76049C1DB1C21C27BE5A938E97322C2CB8AA0"
+        "900": "1732802D4062636505FDA292BD29EEFB668AFA6D8205E754D128932500640742"
       },
       "anibnd": {
         "path": "N:\\Lily\\AM_M_7900\\hkx\\skeleton.hkx",
@@ -159,7 +159,7 @@
         "200": "71C07612F6E1BBE71858BC708F2EDFD4C8E2FD443F936662819B14CA06961B8C",
         "400": "EDC15488D7B66C528361A634C02BD0B0AFBDB419D300B787ADD3B5E44B410AF2",
         "700": "1C7F3F3607425E3DFAB5D5BC582F77C876BD652901CC18F484728F5B0982EDDC",
-        "900": "2FCFEF3A82F715B422EECDECDDB7AC4265127FFFD932413481511CBF61EE3449"
+        "900": "A0196330DD216AE50E4705E44C9484E04B8BBB35854E794DB4163CD7AC0999D6"
       },
       "anibnd": {
         "path": "N:\\Lily\\LG_M_7900\\hkx\\skeleton.hkx",
@@ -199,7 +199,7 @@
       "Lily_Veil_771_3_00"
     ],
     "drivenUniqueBones": 400,
-    "restPenetrationsCleared": 4,
+    "restPenetrationsCleared": 2,
     "parts": {
       "bd": [
         {
@@ -208,11 +208,26 @@
           "fixed": 18,
           "triangles": 50,
           "boneOutputs": 25,
-          "colliders": 3,
+          "colliders": 4,
           "compressibleLinks": 125,
-          "stretchLinks": 50,
+          "stretchLinks": 157,
           "localRanges": 50,
-          "bendLinks": 41
+          "bendLinks": 41,
+          "damping": 0.976,
+          "subSteps": 2,
+          "solveIterations": 4,
+          "rangeMinMax": [
+            0.00714,
+            0.06275
+          ],
+          "bendMinMax": [
+            0.10212,
+            0.2409
+          ],
+          "compMinMax": [
+            0.11534,
+            0.57113
+          ]
         },
         {
           "name": "Lily_BraidL",
@@ -222,9 +237,24 @@
           "boneOutputs": 7,
           "colliders": 11,
           "compressibleLinks": 35,
-          "stretchLinks": 14,
+          "stretchLinks": 47,
           "localRanges": 14,
-          "bendLinks": 13
+          "bendLinks": 13,
+          "damping": 0.964,
+          "subSteps": 2,
+          "solveIterations": 3,
+          "rangeMinMax": [
+            0.01994,
+            0.18756
+          ],
+          "bendMinMax": [
+            0.05904,
+            0.21007
+          ],
+          "compMinMax": [
+            0.13088,
+            0.578
+          ]
         },
         {
           "name": "Lily_BraidR",
@@ -234,9 +264,24 @@
           "boneOutputs": 7,
           "colliders": 8,
           "compressibleLinks": 35,
-          "stretchLinks": 14,
+          "stretchLinks": 47,
           "localRanges": 14,
-          "bendLinks": 13
+          "bendLinks": 13,
+          "damping": 0.964,
+          "subSteps": 2,
+          "solveIterations": 3,
+          "rangeMinMax": [
+            0.03635,
+            0.2398
+          ],
+          "bendMinMax": [
+            0.05797,
+            0.20597
+          ],
+          "compMinMax": [
+            0.12841,
+            0.56086
+          ]
         },
         {
           "name": "Lily_HairBack",
@@ -246,9 +291,24 @@
           "boneOutputs": 9,
           "colliders": 4,
           "compressibleLinks": 45,
-          "stretchLinks": 18,
+          "stretchLinks": 57,
           "localRanges": 18,
-          "bendLinks": 15
+          "bendLinks": 15,
+          "damping": 0.974,
+          "subSteps": 2,
+          "solveIterations": 4,
+          "rangeMinMax": [
+            0.01936,
+            0.08942
+          ],
+          "bendMinMax": [
+            0.07375,
+            0.19237
+          ],
+          "compMinMax": [
+            0.11529,
+            0.53112
+          ]
         },
         {
           "name": "Lily_Flowers",
@@ -258,9 +318,24 @@
           "boneOutputs": 18,
           "colliders": 3,
           "compressibleLinks": 90,
-          "stretchLinks": 36,
+          "stretchLinks": 118,
           "localRanges": 36,
-          "bendLinks": 32
+          "bendLinks": 32,
+          "damping": 0.976,
+          "subSteps": 2,
+          "solveIterations": 4,
+          "rangeMinMax": [
+            0.00439,
+            0.08474
+          ],
+          "bendMinMax": [
+            0.06612,
+            0.18783
+          ],
+          "compMinMax": [
+            0.10846,
+            0.69868
+          ]
         },
         {
           "name": "Lily_ChestAcc",
@@ -270,9 +345,24 @@
           "boneOutputs": 20,
           "colliders": 4,
           "compressibleLinks": 100,
-          "stretchLinks": 40,
+          "stretchLinks": 132,
           "localRanges": 40,
-          "bendLinks": 36
+          "bendLinks": 36,
+          "damping": 0.978,
+          "subSteps": 2,
+          "solveIterations": 4,
+          "rangeMinMax": [
+            0.00297,
+            0.05363
+          ],
+          "bendMinMax": [
+            0.0908,
+            0.23754
+          ],
+          "compMinMax": [
+            0.11146,
+            0.69815
+          ]
         },
         {
           "name": "Lily_Sash",
@@ -282,9 +372,24 @@
           "boneOutputs": 10,
           "colliders": 7,
           "compressibleLinks": 50,
-          "stretchLinks": 20,
+          "stretchLinks": 66,
           "localRanges": 20,
-          "bendLinks": 18
+          "bendLinks": 18,
+          "damping": 0.976,
+          "subSteps": 2,
+          "solveIterations": 4,
+          "rangeMinMax": [
+            0.0296,
+            0.13718
+          ],
+          "bendMinMax": [
+            0.04804,
+            0.14398
+          ],
+          "compMinMax": [
+            0.1262,
+            0.48858
+          ]
         },
         {
           "name": "Lily_Train",
@@ -294,9 +399,24 @@
           "boneOutputs": 24,
           "colliders": 7,
           "compressibleLinks": 120,
-          "stretchLinks": 48,
+          "stretchLinks": 164,
           "localRanges": 48,
-          "bendLinks": 46
+          "bendLinks": 46,
+          "damping": 0.976,
+          "subSteps": 2,
+          "solveIterations": 5,
+          "rangeMinMax": [
+            0.01328,
+            0.22955
+          ],
+          "bendMinMax": [
+            0.03186,
+            0.14488
+          ],
+          "compMinMax": [
+            0.11475,
+            0.55303
+          ]
         },
         {
           "name": "Lily_Skirt",
@@ -306,9 +426,24 @@
           "boneOutputs": 100,
           "colliders": 12,
           "compressibleLinks": 400,
-          "stretchLinks": 100,
+          "stretchLinks": 480,
           "localRanges": 100,
-          "bendLinks": 280
+          "bendLinks": 280,
+          "damping": 0.98,
+          "subSteps": 2,
+          "solveIterations": 5,
+          "rangeMinMax": [
+            0.01057,
+            0.13858
+          ],
+          "bendMinMax": [
+            0.04848,
+            0.31783
+          ],
+          "compMinMax": [
+            0.16763,
+            0.55747
+          ]
         }
       ],
       "hd": [
@@ -320,9 +455,24 @@
           "boneOutputs": 100,
           "colliders": 12,
           "compressibleLinks": 400,
-          "stretchLinks": 100,
+          "stretchLinks": 480,
           "localRanges": 100,
-          "bendLinks": 280
+          "bendLinks": 280,
+          "damping": 0.98,
+          "subSteps": 2,
+          "solveIterations": 5,
+          "rangeMinMax": [
+            0.01057,
+            0.13858
+          ],
+          "bendMinMax": [
+            0.04848,
+            0.31783
+          ],
+          "compMinMax": [
+            0.16763,
+            0.55747
+          ]
         },
         {
           "name": "Lily_Sleeve_L",
@@ -332,9 +482,24 @@
           "boneOutputs": 35,
           "colliders": 7,
           "compressibleLinks": 125,
-          "stretchLinks": 35,
+          "stretchLinks": 153,
           "localRanges": 35,
-          "bendLinks": 79
+          "bendLinks": 79,
+          "damping": 0.98,
+          "subSteps": 3,
+          "solveIterations": 5,
+          "rangeMinMax": [
+            0.00606,
+            0.08111
+          ],
+          "bendMinMax": [
+            0.06635,
+            0.28949
+          ],
+          "compMinMax": [
+            0.17533,
+            0.56379
+          ]
         },
         {
           "name": "Lily_Sleeve_R",
@@ -344,9 +509,24 @@
           "boneOutputs": 35,
           "colliders": 7,
           "compressibleLinks": 125,
-          "stretchLinks": 35,
+          "stretchLinks": 153,
           "localRanges": 35,
-          "bendLinks": 79
+          "bendLinks": 79,
+          "damping": 0.98,
+          "subSteps": 3,
+          "solveIterations": 5,
+          "rangeMinMax": [
+            0.00606,
+            0.08111
+          ],
+          "bendMinMax": [
+            0.06635,
+            0.28949
+          ],
+          "compMinMax": [
+            0.17533,
+            0.56379
+          ]
         },
         {
           "name": "Lily_ArmRibbons",
@@ -356,9 +536,24 @@
           "boneOutputs": 16,
           "colliders": 3,
           "compressibleLinks": 80,
-          "stretchLinks": 32,
+          "stretchLinks": 96,
           "localRanges": 32,
-          "bendLinks": 24
+          "bendLinks": 24,
+          "damping": 0.972,
+          "subSteps": 2,
+          "solveIterations": 3,
+          "rangeMinMax": [
+            0.01119,
+            0.02597
+          ],
+          "bendMinMax": [
+            0.1275,
+            0.2051
+          ],
+          "compMinMax": [
+            0.14209,
+            0.51928
+          ]
         }
       ],
       "am": [
@@ -370,9 +565,24 @@
           "boneOutputs": 83,
           "colliders": 20,
           "compressibleLinks": 764,
-          "stretchLinks": 524,
+          "stretchLinks": 1041,
           "localRanges": 284,
-          "bendLinks": 664
+          "bendLinks": 664,
+          "damping": 0.98,
+          "subSteps": 3,
+          "solveIterations": 6,
+          "rangeMinMax": [
+            0.01042,
+            0.21497
+          ],
+          "bendMinMax": [
+            0.0347,
+            0.27124
+          ],
+          "compMinMax": [
+            0.14021,
+            0.53946
+          ]
         },
         {
           "name": "Lily_Train",
@@ -382,9 +592,24 @@
           "boneOutputs": 24,
           "colliders": 7,
           "compressibleLinks": 120,
-          "stretchLinks": 48,
+          "stretchLinks": 164,
           "localRanges": 48,
-          "bendLinks": 46
+          "bendLinks": 46,
+          "damping": 0.976,
+          "subSteps": 2,
+          "solveIterations": 5,
+          "rangeMinMax": [
+            0.01328,
+            0.22955
+          ],
+          "bendMinMax": [
+            0.03186,
+            0.14488
+          ],
+          "compMinMax": [
+            0.11475,
+            0.55303
+          ]
         },
         {
           "name": "Lily_Sash",
@@ -394,9 +619,24 @@
           "boneOutputs": 10,
           "colliders": 7,
           "compressibleLinks": 50,
-          "stretchLinks": 20,
+          "stretchLinks": 66,
           "localRanges": 20,
-          "bendLinks": 18
+          "bendLinks": 18,
+          "damping": 0.976,
+          "subSteps": 2,
+          "solveIterations": 4,
+          "rangeMinMax": [
+            0.0296,
+            0.13718
+          ],
+          "bendMinMax": [
+            0.04804,
+            0.14398
+          ],
+          "compMinMax": [
+            0.1262,
+            0.48858
+          ]
         },
         {
           "name": "Lily_Skirt",
@@ -406,9 +646,24 @@
           "boneOutputs": 100,
           "colliders": 12,
           "compressibleLinks": 400,
-          "stretchLinks": 100,
+          "stretchLinks": 480,
           "localRanges": 100,
-          "bendLinks": 280
+          "bendLinks": 280,
+          "damping": 0.98,
+          "subSteps": 2,
+          "solveIterations": 5,
+          "rangeMinMax": [
+            0.01057,
+            0.13858
+          ],
+          "bendMinMax": [
+            0.04848,
+            0.31783
+          ],
+          "compMinMax": [
+            0.16763,
+            0.55747
+          ]
         },
         {
           "name": "Lily_AmCharms",
@@ -418,9 +673,24 @@
           "boneOutputs": 3,
           "colliders": 2,
           "compressibleLinks": 15,
-          "stretchLinks": 6,
+          "stretchLinks": 15,
           "localRanges": 6,
-          "bendLinks": 3
+          "bendLinks": 3,
+          "damping": 0.975,
+          "subSteps": 2,
+          "solveIterations": 3,
+          "rangeMinMax": [
+            0.02042,
+            0.0206
+          ],
+          "bendMinMax": [
+            0.24089,
+            0.24118
+          ],
+          "compMinMax": [
+            0.18853,
+            0.53353
+          ]
         }
       ],
       "lg": [
@@ -432,16 +702,31 @@
           "boneOutputs": 8,
           "colliders": 2,
           "compressibleLinks": 40,
-          "stretchLinks": 16,
+          "stretchLinks": 48,
           "localRanges": 16,
-          "bendLinks": 12
+          "bendLinks": 12,
+          "damping": 0.974,
+          "subSteps": 2,
+          "solveIterations": 3,
+          "rangeMinMax": [
+            0.00812,
+            0.01844
+          ],
+          "bendMinMax": [
+            0.17393,
+            0.22822
+          ],
+          "compMinMax": [
+            0.14489,
+            0.56338
+          ]
         }
       ]
     }
   },
   "referenceFilesMatch": true,
   "shared": true,
-  "sharedModel": 7840,
+  "sharedModel": 7900,
   "installedMaterials": {
     "Lily_Fill_Glow.matxml": "q512rr9bzw4jgr.matxml",
     "Lily_Hair_Glow.matxml": "qoddypb2oy51om.matxml"
@@ -622,7 +907,7 @@
       0.6
     ]
   },
-  "verified": "2026-12-29T18:26:24.233503+08:00",
+  "verified": "2026-12-29T19:42:58.596138+08:00",
   "profileCount": 63,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {

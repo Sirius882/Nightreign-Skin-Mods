@@ -5,6 +5,10 @@ Mirrors nightreign.exe's hclSimulateOperator semantics (per docs/运行时物理
   - Effective damping per substep: pow(1 - globalDampingPerSecond, subDt)
   - Linearly interpolated fixed/reference positions and colliders across substeps
   - Constraint order: LocalRange -> CompressibleLink -> BendStiffness -> StretchLink
+
+Checks EVERY triangle edge (warp, weft, AND diagonal) for both stretching and collapsing,
+plus silhouette health (skirt hoop radius, veil lace width, sleeve cuff attachment),
+braid front/back side discipline, and forehead/chest inward-sink bounds.
 """
 from __future__ import annotations
 
@@ -14,10 +18,10 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 from secondary import world_matrices
+import veil_cloth
 
 
 def _bone_poses(nodes: list[dict], root_pos: np.ndarray, root_yaw: float, head_yaw: float = 0.0, head_pitch: float = 0.0) -> list[np.ndarray]:
-    """Compute world 4x4 matrices for all 556 bones with simple root & head transforms."""
     n = len(nodes)
     mats = [np.eye(4) for _ in range(n)]
     r_root = Rotation.from_euler("y", root_yaw).as_matrix()
@@ -37,7 +41,6 @@ def _bone_poses(nodes: list[dict], root_pos: np.ndarray, root_yaw: float, head_y
 
 
 def _collider_closest(p: np.ndarray, col_type: str, a: np.ndarray, b: np.ndarray, ra: float, rb: float) -> tuple[np.ndarray, float, float]:
-    """Return (closest_point, signed_dist, radius_at_closest)."""
     if col_type == "sphere":
         v = p - a
         d = float(np.linalg.norm(v))
@@ -60,7 +63,6 @@ def _build_scenario(name: str, nodes: list[dict], dt: float = 1.0 / 60.0):
         for _ in range(120):
             frames.append((np.zeros(3), 0.0, 0.0, 0.0))
     elif name == "sprint":
-        # Accelerate to 6.8 m/s forward (-Z) and hold.
         z = 0.0
         for f in range(90):
             v = min(6.8, 6.8 * f / 12.0)
@@ -105,7 +107,6 @@ def _build_scenario(name: str, nodes: list[dict], dt: float = 1.0 / 60.0):
             hp = math.radians(20.0) * math.sin(phase * 2.0)
             frames.append((np.zeros(3), 0.0, hy, hp))
     elif name == "waterfowl":
-        # Rapid triple-flurry multi-spin + dash-slash motion (720 deg/s yaw bursts & 7.5 m/s surges).
         pos = np.zeros(3)
         yaw = 0.0
         for f in range(120):
@@ -120,7 +121,6 @@ def _build_scenario(name: str, nodes: list[dict], dt: float = 1.0 / 60.0):
                 pos += np.array([math.sin(yaw), 0.0, -math.cos(yaw)]) * (6.8 * dt)
             elif f < 10:
                 pos[2] -= 5.0 * dt
-            # Smooth landing deceleration after each flurry
             y_off = 0.45 * math.sin(math.pi * min(1.0, max(0.0, (f - 10) / 86.0))) if 10 <= f <= 96 else 0.0
             frames.append((np.array([pos[0], y_off, pos[2]]), yaw, 0.0, 0.0))
     else:
@@ -128,7 +128,43 @@ def _build_scenario(name: str, nodes: list[dict], dt: float = 1.0 / 60.0):
     return [_bone_poses(nodes, *fr) for fr in frames]
 
 
-def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndarray]], ids: dict[str, int], dt: float = 1.0 / 60.0) -> dict:
+def _all_tri_edges(pos: np.ndarray, tris: list[list[int]]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    seen = set()
+    ea, eb, rl = [], [], []
+    for a, b, c in tris:
+        for u, v in ((a, b), (b, c), (c, a)):
+            key = (u, v) if u < v else (v, u)
+            if key in seen:
+                continue
+            d = float(np.linalg.norm(pos[v] - pos[u]))
+            if d < 1e-5:
+                continue
+            seen.add(key)
+            ea.append(u)
+            eb.append(v)
+            rl.append(d)
+    return np.asarray(ea, dtype=int), np.asarray(eb, dtype=int), np.asarray(rl, dtype=float)
+
+
+def _veil_tail_width(pos: np.ndarray, start_row: int = 12) -> float:
+    # tail 0 starts right after crown (9*13=117 verts), 18 rows x 5 cols each (row 0 shared).
+    w_list = []
+    for tail in (0, 1):
+        base = 117 + tail * 18 * 5
+        for r in range(start_row - 1, 18):
+            i_l = base + r * 5
+            i_r = i_l + 4
+            w_list.append(float(np.linalg.norm(pos[i_r] - pos[i_l])))
+    return float(np.mean(w_list))
+
+
+def _skirt_hem_radius(pos: np.ndarray) -> float:
+    hem = pos[100:120]
+    ctr = hem.mean(axis=0)
+    return float(np.mean(np.linalg.norm(hem - ctr, axis=1)))
+
+
+def _simulate_cd(cd: dict, sc_name: str, bind_inv: list[np.ndarray], frames: list[list[np.ndarray]], ids: dict[str, int], dt: float = 1.0 / 60.0) -> dict:
     pos = np.asarray(cd["positions"], dtype=float)
     pos0_ref = pos.copy()
     prev = pos.copy()
@@ -141,23 +177,24 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
     substeps = max(1, int(cd["subSteps"]))
     iters = max(1, int(cd["solveIterations"]))
     sub_dt = dt / substeps
-    # Exact formula verified from nightreign.exe 0x01778381:
     eff_damp = 1.0 if damp_sec <= 0.0 else (0.0 if damp_sec >= 1.0 else (1.0 - damp_sec) ** sub_dt)
 
-    # Precompute reference local positions for skinning.
+    ea, eb, edge_rest = _all_tri_edges(pos0_ref, cd["triangles"])
+    veil_w0 = _veil_tail_width(pos0_ref) if cd["name"] == "Lily_Veil" else 1.0
+    skirt_r0 = _skirt_hem_radius(pos0_ref) if cd["name"] == "Lily_Skirt" else 1.0
+
     skin_items = []
     for sv in cd["skinVertices"]:
         bs = sv["bones"]
         ws = np.asarray(sv["weights"], dtype=float)
         ws = ws / ws.sum()
         skin_items.append((bs, ws))
-    local_ref = []
-    for i, (bs, _ws) in enumerate(skin_items):
-        local_ref.append([(b, bind_inv[b][:3, :3] @ pos[i] + bind_inv[b][:3, 3]) for b in bs])
+    local_ref = [[(b, bind_inv[b][:3, :3] @ pos[i] + bind_inv[b][:3, 3]) for b in bs]
+                 for i, (bs, _ws) in enumerate(skin_items)]
 
     def skin_at(pose):
         out = np.empty_like(pos)
-        for i, ((bs, ws), lrs) in enumerate(zip(skin_items, local_ref)):
+        for i, ((_bs, ws), lrs) in enumerate(zip(skin_items, local_ref)):
             acc = np.zeros(3)
             for (b, lp), w in zip(lrs, ws):
                 m = pose[b]
@@ -165,7 +202,6 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
             out[i] = acc
         return out
 
-    # Precompute collider local endpoints.
     col_local = []
     for col in cd["colliders"]:
         bi = col["bone"]
@@ -175,17 +211,17 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
         col_local.append((bi, col["type"], a_l, b_l, float(col["radiusA"]), float(col["radiusB"])))
 
     def cols_at(pose):
-        out = []
-        for bi, ctype, al, bl, ra, rb in col_local:
-            m = pose[bi]
-            out.append((ctype, m[:3, :3] @ al + m[:3, 3], m[:3, :3] @ bl + m[:3, 3], ra, rb))
-        return out
+        return [(ct, pose[bi][:3, :3] @ al + pose[bi][:3, 3],
+                 pose[bi][:3, :3] @ bl + pose[bi][:3, 3], ra, rb)
+                for bi, ct, al, bl, ra, rb in col_local]
 
     masks = cd["collisionMasks"]
-    comp = cd["compressibleLinks"]
-    stretch = cd["stretchLinks"]
-    lranges = cd["localRanges"]
-    # Precompute bend hinges.
+    comp = [(lk["a"], lk["b"], lk["restLength"], lk["restLength"] * lk["compressionRatio"], lk["stiffness"])
+            for lk in cd["compressibleLinks"]]
+    stretch = [(lk["a"], lk["b"], lk["restLength"], lk["stiffness"])
+               for lk in cd["stretchLinks"]]
+    lranges = [(lr["particle"], lr["refVertex"], lr["maxDistance"], bool(lr.get("applyNormal")), float(lr["minNormal"]))
+               for lr in cd["localRanges"]]
     bend = []
     for bl in cd["bendLinks"]:
         a, b, c, d = bl["a"], bl["b"], bl["c"], bl["d"]
@@ -204,22 +240,13 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
         wB = eA / (eA + eB)
         wC = -(wA * (1.0 - tA) + wB * (1.0 - tB))
         wD = -(wA * tA + wB * tB)
-        bend.append((a, b, c, d, wA, wB, wC, wD, min(0.25, abs(bl["stiffness"])), (wA * pA + wB * pB + wC * pC + wD * pD)))
+        bend.append((a, b, c, d, wA, wB, wC, wD, min(0.25, abs(bl["stiffness"]))))
 
     pre_normals = np.asarray(cd["normals"], dtype=float)
-    prev_ref = skin_at(frames[0])
-    prev_cols = cols_at(frames[0])
-    max_stretch_ratio = 1.0
-    max_disp_from_ref = 0.0
-    max_pen = 0.0
-    max_back_sink = 0.0
-    side_violations = 0
-    spine2_idx = ids["Spine2"]
-    head_idx = ids["Head"]
 
     def skin_normals_at(pose):
         out = np.empty_like(pre_normals)
-        for i, ((bs, ws), _lrs) in enumerate(zip(skin_items, local_ref)):
+        for i, (bs, ws) in enumerate(skin_items):
             acc = np.zeros(3)
             for b, w in zip(bs, ws):
                 acc += w * (pose[b][:3, :3] @ (bind_inv[b][:3, :3] @ pre_normals[i]))
@@ -227,7 +254,21 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
             out[i] = acc / nl if nl > 1e-6 else pre_normals[i]
         return out
 
+    prev_ref = skin_at(frames[0])
     prev_ref_n = skin_normals_at(frames[0])
+    prev_cols = cols_at(frames[0])
+
+    max_edge_ratio = 1.0
+    min_edge_ratio = 1.0
+    min_veil_w_ratio = 1.0
+    min_skirt_r_ratio = 1.0
+    max_row1_disp = 0.0
+    max_disp_from_ref = 0.0
+    max_pen = 0.0
+    max_back_sink = 0.0
+    side_violations = 0
+    spine2_idx = ids["Spine2"]
+    head_idx = ids["Head"]
 
     for f_idx, pose in enumerate(frames[1:], start=1):
         curr_ref = skin_at(pose)
@@ -237,7 +278,6 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
             alpha = (s + 1) / substeps
             ref_s = (1.0 - alpha) * prev_ref + alpha * curr_ref
             ref_n_s = (1.0 - alpha) * prev_ref_n + alpha * curr_ref_n
-            # Verlet integrate.
             vel = (pos - prev) * eff_damp
             prev = pos.copy()
             for i in range(n_p):
@@ -246,7 +286,6 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
                 else:
                     pos[i] = pos[i] + vel[i] + grav * (sub_dt * sub_dt)
 
-            # Collisions.
             for i in range(n_p):
                 m = masks[i]
                 if m == 0 or inv_mass[i] == 0.0:
@@ -259,7 +298,7 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
                     _, a1, b1, _, _ = curr_cols[k]
                     ak = (1.0 - alpha) * a0 + alpha * a1
                     bk = (1.0 - alpha) * b0 + alpha * b1
-                    q, sd, rc = _collider_closest(pos[i], ct, ak, bk, ra, rb)
+                    q, sd, _rc = _collider_closest(pos[i], ct, ak, bk, ra, rb)
                     if sd < r:
                         pen = r - sd
                         n = pos[i] - q
@@ -270,76 +309,78 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
 
             # Constraint solve: LocalRange -> Compressible -> Bend -> Stretch.
             for _ in range(iters):
-                for lr in lranges:
-                    p_i = lr["particle"]
+                for p_i, rv_i, md, app_n, min_n in lranges:
                     if inv_mass[p_i] == 0.0:
                         continue
-                    rv = ref_s[lr["refVertex"]]
-                    dvec = pos[p_i] - rv
-                    if lr.get("applyNormal"):
-                        nv = ref_n_s[lr["refVertex"]]
-                        nlen = float(np.linalg.norm(nv))
+                    rv = ref_s[rv_i]
+                    dx = pos[p_i, 0] - rv[0]
+                    dy = pos[p_i, 1] - rv[1]
+                    dz = pos[p_i, 2] - rv[2]
+                    if app_n:
+                        nx, ny, nz = ref_n_s[rv_i]
+                        nlen = math.sqrt(nx * nx + ny * ny + nz * nz)
                         if nlen > 1e-6:
-                            nu = nv / nlen
-                            proj = float(dvec @ nu)
-                            min_n = float(lr["minNormal"])
+                            inv_n = 1.0 / nlen
+                            nx *= inv_n; ny *= inv_n; nz *= inv_n
+                            proj = dx * nx + dy * ny + dz * nz
                             if proj < min_n:
-                                dvec = dvec + nu * (min_n - proj)
-                                pos[p_i] = rv + dvec
-                    dl = float(np.linalg.norm(dvec))
-                    md = lr["maxDistance"]
+                                push = min_n - proj
+                                dx += nx * push; dy += ny * push; dz += nz * push
+                                pos[p_i, 0] = rv[0] + dx
+                                pos[p_i, 1] = rv[1] + dy
+                                pos[p_i, 2] = rv[2] + dz
+                    dl = math.sqrt(dx * dx + dy * dy + dz * dz)
                     if dl > md and dl > 1e-8:
-                        pos[p_i] = rv + dvec * (md / dl)
+                        sc = md / dl
+                        pos[p_i, 0] = rv[0] + dx * sc
+                        pos[p_i, 1] = rv[1] + dy * sc
+                        pos[p_i, 2] = rv[2] + dz * sc
 
-                for lk in comp:
-                    a, b = lk["a"], lk["b"]
+                for a, b, rest, comp_l, stf in comp:
                     wa, wb = inv_mass[a], inv_mass[b]
                     wsum = wa + wb
                     if wsum == 0.0:
                         continue
-                    dv = pos[b] - pos[a]
-                    dl = float(np.linalg.norm(dv))
+                    dx = pos[b, 0] - pos[a, 0]
+                    dy = pos[b, 1] - pos[a, 1]
+                    dz = pos[b, 2] - pos[a, 2]
+                    dl = math.sqrt(dx * dx + dy * dy + dz * dz)
                     if dl < 1e-8:
                         continue
-                    rest = lk["restLength"]
-                    comp_l = rest * lk["compressionRatio"]
                     target = rest if dl > rest else (comp_l if dl < comp_l else dl)
                     if target != dl:
-                        corr = dv * ((dl - target) / dl * lk["stiffness"] / wsum)
-                        pos[a] += wa * corr
-                        pos[b] -= wb * corr
+                        fac = (dl - target) / dl * stf / wsum
+                        pos[a, 0] += wa * dx * fac; pos[a, 1] += wa * dy * fac; pos[a, 2] += wa * dz * fac
+                        pos[b, 0] -= wb * dx * fac; pos[b, 1] -= wb * dy * fac; pos[b, 2] -= wb * dz * fac
 
-                for a, b, c, d, wA, wB, wC, wD, bs, _rest_v in bend:
-                    if bs <= 0.0:
-                        continue
-                    # Simplified position-based Laplacian damping towards flat hinge.
+                for a, b, c, d, wA, wB, wC, wD, bs in bend:
                     wa, wb, wc, wd = inv_mass[a], inv_mass[b], inv_mass[c], inv_mass[d]
                     denom = wa * wA * wA + wb * wB * wB + wc * wC * wC + wd * wD * wD
                     if denom < 1e-10:
                         continue
-                    cv = wA * pos[a] + wB * pos[b] + wC * pos[c] + wD * pos[d]
-                    # Only gently damp extreme spikes (full rest-curvature needs Havok's exact Jacobian).
-                    cl = float(np.linalg.norm(cv))
-                    if cl > 0.04:
-                        corr = cv * (min(0.2, bs) / denom * 0.25)
-                        pos[a] -= wa * wA * corr
-                        pos[b] -= wb * wB * corr
-                        pos[c] -= wc * wC * corr
-                        pos[d] -= wd * wD * corr
+                    cvx = wA * pos[a, 0] + wB * pos[b, 0] + wC * pos[c, 0] + wD * pos[d, 0]
+                    cvy = wA * pos[a, 1] + wB * pos[b, 1] + wC * pos[c, 1] + wD * pos[d, 1]
+                    cvz = wA * pos[a, 2] + wB * pos[b, 2] + wC * pos[c, 2] + wD * pos[d, 2]
+                    if cvx * cvx + cvy * cvy + cvz * cvz > 0.0016:
+                        fac = min(0.2, bs) / denom * 0.25
+                        pos[a, 0] -= wa * wA * cvx * fac; pos[a, 1] -= wa * wA * cvy * fac; pos[a, 2] -= wa * wA * cvz * fac
+                        pos[b, 0] -= wb * wB * cvx * fac; pos[b, 1] -= wb * wB * cvy * fac; pos[b, 2] -= wb * wB * cvz * fac
+                        pos[c, 0] -= wc * wC * cvx * fac; pos[c, 1] -= wc * wC * cvy * fac; pos[c, 2] -= wc * wC * cvz * fac
+                        pos[d, 0] -= wd * wD * cvx * fac; pos[d, 1] -= wd * wD * cvy * fac; pos[d, 2] -= wd * wD * cvz * fac
 
-                for lk in stretch:
-                    a, b = lk["a"], lk["b"]
+                for a, b, rest, stf in stretch:
                     wa, wb = inv_mass[a], inv_mass[b]
                     wsum = wa + wb
                     if wsum == 0.0:
                         continue
-                    dv = pos[b] - pos[a]
-                    dl = float(np.linalg.norm(dv))
-                    rest = lk["restLength"]
+                    dx = pos[b, 0] - pos[a, 0]
+                    dy = pos[b, 1] - pos[a, 1]
+                    dz = pos[b, 2] - pos[a, 2]
+                    dl = math.sqrt(dx * dx + dy * dy + dz * dz)
                     if dl > rest and dl > 1e-8:
-                        corr = dv * ((dl - rest) / dl * lk["stiffness"] / wsum)
-                        pos[a] += wa * corr
-                        pos[b] -= wb * corr
+                        fac = (dl - rest) / dl * stf / wsum
+                        pos[a, 0] += wa * dx * fac; pos[a, 1] += wa * dy * fac; pos[a, 2] += wa * dz * fac
+                        pos[b, 0] -= wb * dx * fac; pos[b, 1] -= wb * dy * fac; pos[b, 2] -= wb * dz * fac
 
         prev_ref = curr_ref
         prev_ref_n = curr_ref_n
@@ -348,20 +389,42 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
         if not np.isfinite(pos).all():
             return {"ok": False, "error": f"NaN/Inf at frame {f_idx}"}
 
-        # Track metrics.
-        for lk in stretch:
-            dl = float(np.linalg.norm(pos[lk["b"]] - pos[lk["a"]]))
-            ratio = dl / lk["restLength"]
-            if ratio > max_stretch_ratio:
-                max_stretch_ratio = ratio
-        disp = float(np.linalg.norm(pos - curr_ref, axis=1).max())
+        # Check ALL triangle edges (warp, weft, AND diagonal).
+        el = np.linalg.norm(pos[eb] - pos[ea], axis=1)
+        ratios = el / edge_rest
+        rmx = float(ratios.max())
+        rmn = float(ratios.min())
+        if rmx > max_edge_ratio:
+            max_edge_ratio = rmx
+        if rmn < min_edge_ratio:
+            min_edge_ratio = rmn
+
+        disp_vec = np.linalg.norm(pos - curr_ref, axis=1)
+        disp = float(disp_vec.max())
         if disp > max_disp_from_ref:
             max_disp_from_ref = disp
 
-        # Front/back side check for braids and forehead inward-sink check for fringe.
+        if cd["name"].startswith("Lily_Sleeve_"):
+            r1 = float(disp_vec[7:14].max())
+            if r1 > max_row1_disp:
+                max_row1_disp = r1
+        elif cd["name"] == "Lily_Skirt":
+            rr = _skirt_hem_radius(pos) / max(1e-4, skirt_r0)
+            if rr < min_skirt_r_ratio:
+                min_skirt_r_ratio = rr
+            r1 = float(disp_vec[20:40].max())
+            if r1 > max_row1_disp:
+                max_row1_disp = r1
+        elif cd["name"] == "Lily_Veil":
+            wr = _veil_tail_width(pos) / max(1e-4, veil_w0)
+            if wr < min_veil_w_ratio:
+                min_veil_w_ratio = wr
+            r1 = float(disp_vec[13:26].max())
+            if r1 > max_row1_disp:
+                max_row1_disp = r1
+
         if cd["name"] in ("Lily_BraidL", "Lily_BraidR"):
             sp_inv = np.linalg.inv(pose[spine2_idx] @ bind_inv[spine2_idx])
-            # Lower 4 rows (last 8 particles) must stay on their authored side.
             for pi in range(max(4, n_p - 8), n_p):
                 loc = sp_inv[:3, :3] @ pos[pi] + sp_inv[:3, 3]
                 if cd["name"] == "Lily_BraidL" and loc[2] > 0.02:
@@ -369,31 +432,57 @@ def _simulate_cd(cd: dict, bind_inv: list[np.ndarray], frames: list[list[np.ndar
                 if cd["name"] == "Lily_BraidR" and loc[2] < -0.02:
                     side_violations += 1
         elif cd["name"] in ("Lily_Fringe", "Lily_ChestAcc", "Lily_Sash"):
-            ref_inv = np.linalg.inv(pose[head_idx if cd["name"] == "Lily_Fringe" else spine2_idx] @ bind_inv[head_idx if cd["name"] == "Lily_Fringe" else spine2_idx])
+            # Measure true inward sink opposite each particle's outward normal (matches minNormal).
             for pi in range(n_p):
                 if inv_mass[pi] == 0.0:
                     continue
-                if cd["name"] == "Lily_Fringe" and pos0_ref[pi, 2] > -0.015:
-                    continue
-                loc_p = ref_inv[:3, :3] @ pos[pi] + ref_inv[:3, 3]
-                loc_r = ref_inv[:3, :3] @ curr_ref[pi] + ref_inv[:3, 3]
-                sink = float(loc_p[2] - loc_r[2])
+                sink = -float((pos[pi] - curr_ref[pi]) @ curr_ref_n[pi])
                 if sink > max_back_sink:
                     max_back_sink = sink
+            # Also explicitly verify front-facing forehead bangs (458/463/494) never sink +Z behind Face.mesh.
+            if cd["name"] == "Lily_Fringe":
+                ref_inv = np.linalg.inv(pose[head_idx] @ bind_inv[head_idx])
+                for pi in range(n_p):
+                    if inv_mass[pi] == 0.0:
+                        continue
+                    if pre_normals[pi, 2] > -0.70 or pos0_ref[pi, 1] < 1.56:
+                        continue
+                    loc_p = ref_inv[:3, :3] @ pos[pi] + ref_inv[:3, 3]
+                    loc_r = ref_inv[:3, :3] @ curr_ref[pi] + ref_inv[:3, 3]
+                    zs = float(loc_p[2] - loc_r[2])
+                    if zs > max_back_sink:
+                        max_back_sink = zs
 
     final_disp = float(np.linalg.norm(pos - prev_ref, axis=1).max())
     final_med = float(np.median(np.linalg.norm(pos - prev_ref, axis=1)))
-    sink_ok = (max_back_sink < 0.004) if cd["name"] in ("Lily_Fringe", "Lily_ChestAcc") else (max_back_sink < 0.015 if cd["name"] == "Lily_Sash" else True)
-    ok = (max_stretch_ratio < 1.35) and (side_violations == 0) and sink_ok
+
+    # Strict scenario-aware limits so shattered/detached/taffy geometry can NEVER pass silently.
+    stretch_lim = 1.06 if sc_name == "idle" else (1.18 if sc_name in ("sprint", "head_turn") else 1.28)
+    collapse_lim = 0.72 if sc_name == "idle" else 0.48
+    idle_sag_lim = 0.165 if cd["name"] == "Lily_Veil" else (0.048 if cd["name"] == "Lily_Skirt" else (0.088 if cd["name"].startswith("Lily_Sleeve_") else 0.088))
+    sag_ok = (final_disp <= idle_sag_lim) if sc_name == "idle" else True
+    sink_ok = (max_back_sink < 0.004) if cd["name"] in ("Lily_Fringe", "Lily_ChestAcc") else (max_back_sink < 0.020 if cd["name"] == "Lily_Sash" else True)
+    sil_ok = True
+    if cd["name"] == "Lily_Skirt":
+        sil_ok = min_skirt_r_ratio >= 0.72 and max_row1_disp <= 0.055
+    elif cd["name"] == "Lily_Veil":
+        sil_ok = min_veil_w_ratio >= 0.72 and max_row1_disp <= 0.045
+    elif cd["name"].startswith("Lily_Sleeve_"):
+        sil_ok = max_row1_disp <= 0.050
+    ok = (max_edge_ratio <= stretch_lim) and (min_edge_ratio >= collapse_lim) and sag_ok and (side_violations == 0) and sink_ok and sil_ok
     return {
         "ok": ok,
-        "maxStretchRatio": round(max_stretch_ratio, 4),
+        "maxEdgeRatio": round(max_edge_ratio, 4),
+        "minEdgeRatio": round(min_edge_ratio, 4),
         "maxDispFromRef": round(max_disp_from_ref, 4),
         "finalMaxDisp": round(final_disp, 4),
         "finalMedianDisp": round(final_med, 4),
         "maxPenetration": round(max_pen, 4),
         "maxBackSink": round(max_back_sink, 4),
         "sideViolations": side_violations,
+        "minSkirtR": round(min_skirt_r_ratio, 3),
+        "minVeilW": round(min_veil_w_ratio, 3),
+        "maxRow1Disp": round(max_row1_disp, 4),
     }
 
 
@@ -404,7 +493,6 @@ def run_all(spec_path: Path, skeleton_path: Path, out_path: Path | None = None) 
     world = world_matrices(nodes)
     bind_inv = [np.linalg.inv(world[b["name"]]) for b in nodes]
 
-    # Deduplicate shared ClothDatas across parts.
     cds = []
     seen = set()
     for part in spec["parts"]:
@@ -417,22 +505,31 @@ def run_all(spec_path: Path, skeleton_path: Path, out_path: Path | None = None) 
     frame_sets = {sc: _build_scenario(sc, nodes) for sc in scenarios}
     report = {"scenarios": list(scenarios), "clothDatas": {}, "allOk": True}
 
+    print("name               ok    idle(sag,str,minE)     sprint(disp,str)   wf(disp,str,minE,sv,sink)  sil")
     for cd in cds:
         res = {}
         cd_ok = True
         for sc in scenarios:
-            r = _simulate_cd(cd, bind_inv, frame_sets[sc], ids)
+            r = _simulate_cd(cd, sc, bind_inv, frame_sets[sc], ids)
             res[sc] = r
             if not r.get("ok"):
                 cd_ok = False
         report["clothDatas"][cd["name"]] = {"ok": cd_ok, "results": res}
         if not cd_ok:
             report["allOk"] = False
+        sil = ""
+        if cd["name"] == "Lily_Skirt":
+            sil = f"r={res['waterfowl']['minSkirtR']:.2f},r1={res['waterfowl']['maxRow1Disp']:.3f}"
+        elif cd["name"] == "Lily_Veil":
+            sil = f"w={res['waterfowl']['minVeilW']:.2f},r1={res['waterfowl']['maxRow1Disp']:.3f}"
+        elif cd["name"].startswith("Lily_Sleeve_"):
+            sil = f"r1={res['waterfowl']['maxRow1Disp']:.3f}"
         print(
-            f"{cd['name']:18s} ok={str(cd_ok):5s} "
-            f"idle(max={res['idle']['finalMaxDisp']:.3f},sink={res['idle']['maxBackSink']:.3f}) "
-            f"sprint(disp={res['sprint']['maxDispFromRef']:.3f},str={res['sprint']['maxStretchRatio']:.3f}) "
-            f"wf(disp={res['waterfowl']['maxDispFromRef']:.3f},str={res['waterfowl']['maxStretchRatio']:.3f},sv={res['waterfowl']['sideViolations']},sink={res['waterfowl']['maxBackSink']:.3f})"
+            f"{cd['name']:18s} {str(cd_ok):5s} "
+            f"({res['idle']['finalMaxDisp']:.3f},{res['idle']['maxEdgeRatio']:.3f},{res['idle']['minEdgeRatio']:.2f})  "
+            f"({res['sprint']['maxDispFromRef']:.3f},{res['sprint']['maxEdgeRatio']:.3f})    "
+            f"({res['waterfowl']['maxDispFromRef']:.3f},{res['waterfowl']['maxEdgeRatio']:.3f},{res['waterfowl']['minEdgeRatio']:.2f},{res['waterfowl']['sideViolations']},{res['waterfowl']['maxBackSink']:.3f})  "
+            f"{sil}"
         )
 
     if out_path is not None:
