@@ -213,20 +213,20 @@
           "stretchLinks": 157,
           "localRanges": 50,
           "bendLinks": 41,
-          "damping": 0.976,
+          "damping": 0.92,
           "subSteps": 2,
-          "solveIterations": 4,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.00714,
-            0.06275
+            0.00987,
+            0.08636
           ],
           "bendMinMax": [
-            0.10212,
-            0.2409
+            0.008548,
+            0.032365
           ],
           "compMinMax": [
-            0.11534,
-            0.57113
+            0.01093,
+            0.08995
           ]
         },
         {
@@ -240,20 +240,20 @@
           "stretchLinks": 47,
           "localRanges": 14,
           "bendLinks": 13,
-          "damping": 0.964,
+          "damping": 0.925,
           "subSteps": 2,
-          "solveIterations": 3,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.01994,
-            0.18756
+            0.02723,
+            0.27637
           ],
           "bendMinMax": [
-            0.05904,
-            0.21007
+            0.008558,
+            0.04377
           ],
           "compMinMax": [
-            0.13088,
-            0.578
+            0.02817,
+            0.15753
           ]
         },
         {
@@ -267,20 +267,20 @@
           "stretchLinks": 47,
           "localRanges": 14,
           "bendLinks": 13,
-          "damping": 0.964,
+          "damping": 0.925,
           "subSteps": 2,
-          "solveIterations": 3,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.03635,
-            0.2398
+            0.04613,
+            0.31974
           ],
           "bendMinMax": [
-            0.05797,
-            0.20597
+            0.008502,
+            0.041917
           ],
           "compMinMax": [
-            0.12841,
-            0.56086
+            0.02748,
+            0.15196
           ]
         },
         {
@@ -294,20 +294,20 @@
           "stretchLinks": 57,
           "localRanges": 18,
           "bendLinks": 15,
-          "damping": 0.974,
+          "damping": 0.9,
           "subSteps": 2,
-          "solveIterations": 4,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.01936,
-            0.08942
+            0.0333,
+            0.12711
           ],
           "bendMinMax": [
-            0.07375,
-            0.19237
+            0.006397,
+            0.02684
           ],
           "compMinMax": [
-            0.11529,
-            0.53112
+            0.01219,
+            0.09512
           ]
         },
         {
@@ -321,20 +321,20 @@
           "stretchLinks": 118,
           "localRanges": 36,
           "bendLinks": 32,
-          "damping": 0.976,
+          "damping": 0.91,
           "subSteps": 2,
-          "solveIterations": 4,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.00439,
-            0.08474
+            0.00595,
+            0.13959
           ],
           "bendMinMax": [
-            0.06612,
-            0.18783
+            0.003884,
+            0.020885
           ],
           "compMinMax": [
-            0.10846,
-            0.69868
+            0.01005,
+            0.10611
           ]
         },
         {
@@ -348,20 +348,20 @@
           "stretchLinks": 132,
           "localRanges": 40,
           "bendLinks": 36,
-          "damping": 0.978,
+          "damping": 0.93,
           "subSteps": 2,
-          "solveIterations": 4,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.00297,
-            0.05363
+            0.0038,
+            0.09758
           ],
           "bendMinMax": [
-            0.0908,
-            0.23754
+            0.009038,
+            0.036159
           ],
           "compMinMax": [
-            0.11146,
-            0.69815
+            0.01154,
+            0.11997
           ]
         },
         {
@@ -375,20 +375,20 @@
           "stretchLinks": 66,
           "localRanges": 20,
           "bendLinks": 18,
-          "damping": 0.976,
+          "damping": 0.9,
           "subSteps": 2,
-          "solveIterations": 4,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.0296,
-            0.13718
+            0.06204,
+            0.29303
           ],
           "bendMinMax": [
-            0.04804,
-            0.14398
+            0.003803,
+            0.018954
           ],
           "compMinMax": [
-            0.1262,
-            0.48858
+            0.01925,
+            0.08418
           ]
         },
         {
@@ -402,20 +402,20 @@
           "stretchLinks": 164,
           "localRanges": 48,
           "bendLinks": 46,
-          "damping": 0.976,
+          "damping": 0.86,
           "subSteps": 2,
-          "solveIterations": 5,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.01328,
-            0.22955
+            0.02268,
+            0.49907
           ],
           "bendMinMax": [
-            0.03186,
-            0.14488
+            0.00132,
+            0.018004
           ],
           "compMinMax": [
-            0.11475,
-            0.55303
+            0.01194,
+            0.09132
           ]
         },
         {
@@ -429,20 +429,20 @@
           "stretchLinks": 480,
           "localRanges": 100,
           "bendLinks": 280,
-          "damping": 0.98,
+          "damping": 0.91,
           "subSteps": 2,
-          "solveIterations": 5,
+          "solveIterations": 2,
           "rangeMinMax": [
-            0.01057,
-            0.13858
+            0.0156,
+            0.23547
           ],
           "bendMinMax": [
-            0.04848,
-            0.31783
+            0.005564,
+            0.088756
           ],
           "compMinMax": [
-            0.16763,
-            0.55747
+            0.02338,
+            0.12542
           ]
         }
       ],
@@ -458,20 +458,20 @@
           "stretchLinks": 480,
           "localRanges": 100,
           "bendLinks": 280,
-          "damping": 0.98,
+          "damping": 0.91,
           "subSteps": 2,
-          "solveIterations": 5,
+          "solveIterations": 2,
           "rangeMinMax": [
-            0.01057,
-            0.13858
+            0.0156,
+            0.23547
           ],
           "bendMinMax": [
-            0.04848,
-            0.31783
+            0.005564,
+            0.088756
           ],
           "compMinMax": [
-            0.16763,
-            0.55747
+            0.02338,
+            0.12542
           ]
         },
         {
@@ -485,20 +485,20 @@
           "stretchLinks": 153,
           "localRanges": 35,
           "bendLinks": 79,
-          "damping": 0.98,
-          "subSteps": 3,
-          "solveIterations": 5,
+          "damping": 0.905,
+          "subSteps": 2,
+          "solveIterations": 2,
           "rangeMinMax": [
-            0.00606,
-            0.08111
+            0.0134,
+            0.21206
           ],
           "bendMinMax": [
-            0.06635,
-            0.28949
+            0.004498,
+            0.059493
           ],
           "compMinMax": [
-            0.17533,
-            0.56379
+            0.02087,
+            0.11301
           ]
         },
         {
@@ -512,20 +512,20 @@
           "stretchLinks": 153,
           "localRanges": 35,
           "bendLinks": 79,
-          "damping": 0.98,
-          "subSteps": 3,
-          "solveIterations": 5,
+          "damping": 0.905,
+          "subSteps": 2,
+          "solveIterations": 2,
           "rangeMinMax": [
-            0.00606,
-            0.08111
+            0.0134,
+            0.21206
           ],
           "bendMinMax": [
-            0.06635,
-            0.28949
+            0.004498,
+            0.059492
           ],
           "compMinMax": [
-            0.17533,
-            0.56379
+            0.02087,
+            0.11301
           ]
         },
         {
@@ -539,20 +539,20 @@
           "stretchLinks": 96,
           "localRanges": 32,
           "bendLinks": 24,
-          "damping": 0.972,
+          "damping": 0.91,
           "subSteps": 2,
-          "solveIterations": 3,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.01119,
-            0.02597
+            0.01754,
+            0.04271
           ],
           "bendMinMax": [
-            0.1275,
-            0.2051
+            0.010729,
+            0.021995
           ],
           "compMinMax": [
-            0.14209,
-            0.51928
+            0.01466,
+            0.07764
           ]
         }
       ],
@@ -568,20 +568,20 @@
           "stretchLinks": 1041,
           "localRanges": 284,
           "bendLinks": 664,
-          "damping": 0.98,
-          "subSteps": 3,
-          "solveIterations": 6,
+          "damping": 0.85,
+          "subSteps": 2,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.01042,
-            0.21497
+            0.02537,
+            0.79991
           ],
           "bendMinMax": [
-            0.0347,
-            0.27124
+            0.00158,
+            0.044937
           ],
           "compMinMax": [
-            0.14021,
-            0.53946
+            0.00883,
+            0.10565
           ]
         },
         {
@@ -595,20 +595,20 @@
           "stretchLinks": 164,
           "localRanges": 48,
           "bendLinks": 46,
-          "damping": 0.976,
+          "damping": 0.86,
           "subSteps": 2,
-          "solveIterations": 5,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.01328,
-            0.22955
+            0.02268,
+            0.49907
           ],
           "bendMinMax": [
-            0.03186,
-            0.14488
+            0.00132,
+            0.018004
           ],
           "compMinMax": [
-            0.11475,
-            0.55303
+            0.01194,
+            0.09132
           ]
         },
         {
@@ -622,20 +622,20 @@
           "stretchLinks": 66,
           "localRanges": 20,
           "bendLinks": 18,
-          "damping": 0.976,
+          "damping": 0.9,
           "subSteps": 2,
-          "solveIterations": 4,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.0296,
-            0.13718
+            0.06204,
+            0.29303
           ],
           "bendMinMax": [
-            0.04804,
-            0.14398
+            0.003803,
+            0.018954
           ],
           "compMinMax": [
-            0.1262,
-            0.48858
+            0.01925,
+            0.08418
           ]
         },
         {
@@ -649,20 +649,20 @@
           "stretchLinks": 480,
           "localRanges": 100,
           "bendLinks": 280,
-          "damping": 0.98,
+          "damping": 0.91,
           "subSteps": 2,
-          "solveIterations": 5,
+          "solveIterations": 2,
           "rangeMinMax": [
-            0.01057,
-            0.13858
+            0.0156,
+            0.23547
           ],
           "bendMinMax": [
-            0.04848,
-            0.31783
+            0.005564,
+            0.088756
           ],
           "compMinMax": [
-            0.16763,
-            0.55747
+            0.02338,
+            0.12542
           ]
         },
         {
@@ -676,20 +676,20 @@
           "stretchLinks": 15,
           "localRanges": 6,
           "bendLinks": 3,
-          "damping": 0.975,
+          "damping": 0.93,
           "subSteps": 2,
-          "solveIterations": 3,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.02042,
-            0.0206
+            0.03557,
+            0.0359
           ],
           "bendMinMax": [
-            0.24089,
-            0.24118
+            0.038366,
+            0.038459
           ],
           "compMinMax": [
-            0.18853,
-            0.53353
+            0.03057,
+            0.10784
           ]
         }
       ],
@@ -705,20 +705,20 @@
           "stretchLinks": 48,
           "localRanges": 16,
           "bendLinks": 12,
-          "damping": 0.974,
+          "damping": 0.92,
           "subSteps": 2,
-          "solveIterations": 3,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.00812,
-            0.01844
+            0.01433,
+            0.03498
           ],
           "bendMinMax": [
-            0.17393,
-            0.22822
+            0.013751,
+            0.02432
           ],
           "compMinMax": [
-            0.14489,
-            0.56338
+            0.01611,
+            0.08314
           ]
         }
       ]
@@ -745,10 +745,10 @@
     ]
   },
   "sha256": {
-    "am_m_5050.partsbnd.dcx": "c5af5e0655fe9acc00a560cf9b4b0d80c204fee5a4d99eec2c9400c67a1fcda8",
-    "bd_m_5050.partsbnd.dcx": "687ea0e46f452bbc361c9fa5565907ffc4916dc3fc2759ef4a9e26a3d781714a",
-    "hd_m_5050.partsbnd.dcx": "863bede45116cbd45b7443c027210c8d3d4fbb80d7c40f60e60367e745b3d64c",
-    "lg_m_5050.partsbnd.dcx": "5d77f27cd47eb0cb7b50c2502723dc56cbbb5edd85675a1810bd8f67d7a144ad"
+    "am_m_5050.partsbnd.dcx": "7eb84633c5433538f7a6f25bffbdf52ab9cd245b3dc82c6d0799825ad95de0c5",
+    "bd_m_5050.partsbnd.dcx": "d53c053c2d61856d7fb4070e3ca23ab5960b973a8e5c24d1b2c9591a405d540b",
+    "hd_m_5050.partsbnd.dcx": "ae18d518c2695a5f896718a85c1745b1ddf070c0f2990f78fd61fd128fff0a96",
+    "lg_m_5050.partsbnd.dcx": "40dc9bf109d134c719eb2a06ebf130a9d2c70350e8c171f7ebe0731c4e7c7cba"
   },
   "materials": {
     "Lily_Fill_Glow.matbin": "ceb949b63f63519b8f8c943758cf2bd2d8687a795c485b3d34d70d9128b01ba6",

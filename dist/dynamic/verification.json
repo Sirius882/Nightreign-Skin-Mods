@@ -33,43 +33,43 @@
     "files": [
       {
         "name": "hd_m_7900.partsbnd.dcx",
-        "length": 9587696,
-        "sha256": "d53f705791f38f346786ab6b85ad1ca8bc4de9175fddb0d20019d7cab919b26e"
+        "length": 9588160,
+        "sha256": "c0ade3b61ff2e013078c2dda04bf8bff5b7bd8ba016df0fc61c6e11626f2875b"
       },
       {
         "name": "hd_m_7900_l.partsbnd.dcx",
-        "length": 9587696,
-        "sha256": "d53f705791f38f346786ab6b85ad1ca8bc4de9175fddb0d20019d7cab919b26e"
+        "length": 9588160,
+        "sha256": "c0ade3b61ff2e013078c2dda04bf8bff5b7bd8ba016df0fc61c6e11626f2875b"
       },
       {
         "name": "bd_m_7900.partsbnd.dcx",
-        "length": 47077872,
-        "sha256": "2f91da485720b0710ac24ac5e682a4226179cb673791d9192146609b1b70e99a"
+        "length": 47078608,
+        "sha256": "70045741381211299bd2a5d50a4596e79a777590a9416d03634e00ccd43798f5"
       },
       {
         "name": "bd_m_7900_l.partsbnd.dcx",
-        "length": 47077872,
-        "sha256": "2f91da485720b0710ac24ac5e682a4226179cb673791d9192146609b1b70e99a"
+        "length": 47078608,
+        "sha256": "70045741381211299bd2a5d50a4596e79a777590a9416d03634e00ccd43798f5"
       },
       {
         "name": "am_m_7900.partsbnd.dcx",
-        "length": 10591248,
-        "sha256": "f84a75e86beb0c217d2c525542e707c038d34496824d8811932678fe714f3059"
+        "length": 10591504,
+        "sha256": "41fff1aa71fa7c6fb8cbd60849e74f3366fcc8f1b7030914c05aae2a1b64c042"
       },
       {
         "name": "am_m_7900_l.partsbnd.dcx",
-        "length": 10591248,
-        "sha256": "f84a75e86beb0c217d2c525542e707c038d34496824d8811932678fe714f3059"
+        "length": 10591504,
+        "sha256": "41fff1aa71fa7c6fb8cbd60849e74f3366fcc8f1b7030914c05aae2a1b64c042"
       },
       {
         "name": "lg_m_7900.partsbnd.dcx",
-        "length": 7373968,
-        "sha256": "406aaf24ddd826a0c258bf40b58fa05b79e798d5bcbb015be59f12f562b35539"
+        "length": 7373952,
+        "sha256": "a6202fcf8e2dda89718f7e65b7cfe945b9a5ef7e359c96d5a50bd9f5b44c5a03"
       },
       {
         "name": "lg_m_7900_l.partsbnd.dcx",
-        "length": 7373968,
-        "sha256": "406aaf24ddd826a0c258bf40b58fa05b79e798d5bcbb015be59f12f562b35539"
+        "length": 7373952,
+        "sha256": "a6202fcf8e2dda89718f7e65b7cfe945b9a5ef7e359c96d5a50bd9f5b44c5a03"
       }
     ],
     "materials": [
@@ -108,7 +108,7 @@
         "200": "EB022AD023699B44465207E2861055AB52A4D9232580304B356ACBC19D253EC5",
         "400": "494CE139C829F70E51590B8E4061AD74A7D162F22AA457EB0065168F6DF73DB2",
         "700": "F16B20BC347A791EB84FCC521845C98DDEB702740B1AFA914E1BBF09178CFA36",
-        "900": "7363918417232A7D3DDE9A9547822887B472F3884A94DD103AEFC899D76A0CCC"
+        "900": "7CA069F9C7CE3E62750CC6954D09ABE007AF0A00B3DE28C96EB5FAC12BF24358"
       },
       "anibnd": {
         "path": "N:\\Lily\\BD_M_7900\\hkx\\skeleton.hkx",
@@ -125,7 +125,7 @@
         "200": "70A783B3738767439D9E6928B4C6B8207ABBF4F57FE083483046DD7820EA1881",
         "400": "29016E2690C644E809AE8FA28B98A9EB46ED463DEEE380DCCA6E234AFE185EA3",
         "700": "1C7F3F3607425E3DFAB5D5BC582F77C876BD652901CC18F484728F5B0982EDDC",
-        "900": "95EA2B67242D6022DC9C006CC31E4D73EAF45761E6D81ED2800C19247902ED1A"
+        "900": "5E116D9C2087C9816380CF55BC18A6394070E9D8C9798D40E0058E52799BD012"
       },
       "anibnd": {
         "path": "N:\\Lily\\HD_M_7900\\hkx\\skeleton.hkx",
@@ -142,7 +142,7 @@
         "200": "57A21C873871AA82C76B92F2119DA8B09F8D5BE32BE4C89241E24DCBB82AF39E",
         "400": "CD88DAF2E4B2FC56183EA7E956B32B62452531943C00FCEBEE5392017B80FF95",
         "700": "139BF8409232D0024F9DA38D33DA01F55028F64B6C9C425A25D4F8604FB4AB20",
-        "900": "1732802D4062636505FDA292BD29EEFB668AFA6D8205E754D128932500640742"
+        "900": "B13CAFEF0DD3F4A28269D5F80928335A522C00116D947DCB96E1432415A5B4B8"
       },
       "anibnd": {
         "path": "N:\\Lily\\AM_M_7900\\hkx\\skeleton.hkx",
@@ -159,7 +159,7 @@
         "200": "71C07612F6E1BBE71858BC708F2EDFD4C8E2FD443F936662819B14CA06961B8C",
         "400": "EDC15488D7B66C528361A634C02BD0B0AFBDB419D300B787ADD3B5E44B410AF2",
         "700": "1C7F3F3607425E3DFAB5D5BC582F77C876BD652901CC18F484728F5B0982EDDC",
-        "900": "A0196330DD216AE50E4705E44C9484E04B8BBB35854E794DB4163CD7AC0999D6"
+        "900": "BA0D0C7C17F3FADF96B7204783002381727051A2EF4EBAD941DBD785C6A4A6A3"
       },
       "anibnd": {
         "path": "N:\\Lily\\LG_M_7900\\hkx\\skeleton.hkx",
@@ -213,20 +213,20 @@
           "stretchLinks": 157,
           "localRanges": 50,
           "bendLinks": 41,
-          "damping": 0.976,
+          "damping": 0.92,
           "subSteps": 2,
-          "solveIterations": 4,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.00714,
-            0.06275
+            0.00987,
+            0.08636
           ],
           "bendMinMax": [
-            0.10212,
-            0.2409
+            0.008548,
+            0.032365
           ],
           "compMinMax": [
-            0.11534,
-            0.57113
+            0.01093,
+            0.08995
           ]
         },
         {
@@ -240,20 +240,20 @@
           "stretchLinks": 47,
           "localRanges": 14,
           "bendLinks": 13,
-          "damping": 0.964,
+          "damping": 0.925,
           "subSteps": 2,
-          "solveIterations": 3,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.01994,
-            0.18756
+            0.02723,
+            0.27637
           ],
           "bendMinMax": [
-            0.05904,
-            0.21007
+            0.008558,
+            0.04377
           ],
           "compMinMax": [
-            0.13088,
-            0.578
+            0.02817,
+            0.15753
           ]
         },
         {
@@ -267,20 +267,20 @@
           "stretchLinks": 47,
           "localRanges": 14,
           "bendLinks": 13,
-          "damping": 0.964,
+          "damping": 0.925,
           "subSteps": 2,
-          "solveIterations": 3,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.03635,
-            0.2398
+            0.04613,
+            0.31974
           ],
           "bendMinMax": [
-            0.05797,
-            0.20597
+            0.008502,
+            0.041917
           ],
           "compMinMax": [
-            0.12841,
-            0.56086
+            0.02748,
+            0.15196
           ]
         },
         {
@@ -294,20 +294,20 @@
           "stretchLinks": 57,
           "localRanges": 18,
           "bendLinks": 15,
-          "damping": 0.974,
+          "damping": 0.9,
           "subSteps": 2,
-          "solveIterations": 4,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.01936,
-            0.08942
+            0.0333,
+            0.12711
           ],
           "bendMinMax": [
-            0.07375,
-            0.19237
+            0.006397,
+            0.02684
           ],
           "compMinMax": [
-            0.11529,
-            0.53112
+            0.01219,
+            0.09512
           ]
         },
         {
@@ -321,20 +321,20 @@
           "stretchLinks": 118,
           "localRanges": 36,
           "bendLinks": 32,
-          "damping": 0.976,
+          "damping": 0.91,
           "subSteps": 2,
-          "solveIterations": 4,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.00439,
-            0.08474
+            0.00595,
+            0.13959
           ],
           "bendMinMax": [
-            0.06612,
-            0.18783
+            0.003884,
+            0.020885
           ],
           "compMinMax": [
-            0.10846,
-            0.69868
+            0.01005,
+            0.10611
           ]
         },
         {
@@ -348,20 +348,20 @@
           "stretchLinks": 132,
           "localRanges": 40,
           "bendLinks": 36,
-          "damping": 0.978,
+          "damping": 0.93,
           "subSteps": 2,
-          "solveIterations": 4,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.00297,
-            0.05363
+            0.0038,
+            0.09758
           ],
           "bendMinMax": [
-            0.0908,
-            0.23754
+            0.009038,
+            0.036159
           ],
           "compMinMax": [
-            0.11146,
-            0.69815
+            0.01154,
+            0.11997
           ]
         },
         {
@@ -375,20 +375,20 @@
           "stretchLinks": 66,
           "localRanges": 20,
           "bendLinks": 18,
-          "damping": 0.976,
+          "damping": 0.9,
           "subSteps": 2,
-          "solveIterations": 4,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.0296,
-            0.13718
+            0.06204,
+            0.29303
           ],
           "bendMinMax": [
-            0.04804,
-            0.14398
+            0.003803,
+            0.018954
           ],
           "compMinMax": [
-            0.1262,
-            0.48858
+            0.01925,
+            0.08418
           ]
         },
         {
@@ -402,20 +402,20 @@
           "stretchLinks": 164,
           "localRanges": 48,
           "bendLinks": 46,
-          "damping": 0.976,
+          "damping": 0.86,
           "subSteps": 2,
-          "solveIterations": 5,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.01328,
-            0.22955
+            0.02268,
+            0.49907
           ],
           "bendMinMax": [
-            0.03186,
-            0.14488
+            0.00132,
+            0.018004
           ],
           "compMinMax": [
-            0.11475,
-            0.55303
+            0.01194,
+            0.09132
           ]
         },
         {
@@ -429,20 +429,20 @@
           "stretchLinks": 480,
           "localRanges": 100,
           "bendLinks": 280,
-          "damping": 0.98,
+          "damping": 0.91,
           "subSteps": 2,
-          "solveIterations": 5,
+          "solveIterations": 2,
           "rangeMinMax": [
-            0.01057,
-            0.13858
+            0.0156,
+            0.23547
           ],
           "bendMinMax": [
-            0.04848,
-            0.31783
+            0.005564,
+            0.088756
           ],
           "compMinMax": [
-            0.16763,
-            0.55747
+            0.02338,
+            0.12542
           ]
         }
       ],
@@ -458,20 +458,20 @@
           "stretchLinks": 480,
           "localRanges": 100,
           "bendLinks": 280,
-          "damping": 0.98,
+          "damping": 0.91,
           "subSteps": 2,
-          "solveIterations": 5,
+          "solveIterations": 2,
           "rangeMinMax": [
-            0.01057,
-            0.13858
+            0.0156,
+            0.23547
           ],
           "bendMinMax": [
-            0.04848,
-            0.31783
+            0.005564,
+            0.088756
           ],
           "compMinMax": [
-            0.16763,
-            0.55747
+            0.02338,
+            0.12542
           ]
         },
         {
@@ -485,20 +485,20 @@
           "stretchLinks": 153,
           "localRanges": 35,
           "bendLinks": 79,
-          "damping": 0.98,
-          "subSteps": 3,
-          "solveIterations": 5,
+          "damping": 0.905,
+          "subSteps": 2,
+          "solveIterations": 2,
           "rangeMinMax": [
-            0.00606,
-            0.08111
+            0.0134,
+            0.21206
           ],
           "bendMinMax": [
-            0.06635,
-            0.28949
+            0.004498,
+            0.059493
           ],
           "compMinMax": [
-            0.17533,
-            0.56379
+            0.02087,
+            0.11301
           ]
         },
         {
@@ -512,20 +512,20 @@
           "stretchLinks": 153,
           "localRanges": 35,
           "bendLinks": 79,
-          "damping": 0.98,
-          "subSteps": 3,
-          "solveIterations": 5,
+          "damping": 0.905,
+          "subSteps": 2,
+          "solveIterations": 2,
           "rangeMinMax": [
-            0.00606,
-            0.08111
+            0.0134,
+            0.21206
           ],
           "bendMinMax": [
-            0.06635,
-            0.28949
+            0.004498,
+            0.059492
           ],
           "compMinMax": [
-            0.17533,
-            0.56379
+            0.02087,
+            0.11301
           ]
         },
         {
@@ -539,20 +539,20 @@
           "stretchLinks": 96,
           "localRanges": 32,
           "bendLinks": 24,
-          "damping": 0.972,
+          "damping": 0.91,
           "subSteps": 2,
-          "solveIterations": 3,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.01119,
-            0.02597
+            0.01754,
+            0.04271
           ],
           "bendMinMax": [
-            0.1275,
-            0.2051
+            0.010729,
+            0.021995
           ],
           "compMinMax": [
-            0.14209,
-            0.51928
+            0.01466,
+            0.07764
           ]
         }
       ],
@@ -568,20 +568,20 @@
           "stretchLinks": 1041,
           "localRanges": 284,
           "bendLinks": 664,
-          "damping": 0.98,
-          "subSteps": 3,
-          "solveIterations": 6,
+          "damping": 0.85,
+          "subSteps": 2,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.01042,
-            0.21497
+            0.02537,
+            0.79991
           ],
           "bendMinMax": [
-            0.0347,
-            0.27124
+            0.00158,
+            0.044937
           ],
           "compMinMax": [
-            0.14021,
-            0.53946
+            0.00883,
+            0.10565
           ]
         },
         {
@@ -595,20 +595,20 @@
           "stretchLinks": 164,
           "localRanges": 48,
           "bendLinks": 46,
-          "damping": 0.976,
+          "damping": 0.86,
           "subSteps": 2,
-          "solveIterations": 5,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.01328,
-            0.22955
+            0.02268,
+            0.49907
           ],
           "bendMinMax": [
-            0.03186,
-            0.14488
+            0.00132,
+            0.018004
           ],
           "compMinMax": [
-            0.11475,
-            0.55303
+            0.01194,
+            0.09132
           ]
         },
         {
@@ -622,20 +622,20 @@
           "stretchLinks": 66,
           "localRanges": 20,
           "bendLinks": 18,
-          "damping": 0.976,
+          "damping": 0.9,
           "subSteps": 2,
-          "solveIterations": 4,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.0296,
-            0.13718
+            0.06204,
+            0.29303
           ],
           "bendMinMax": [
-            0.04804,
-            0.14398
+            0.003803,
+            0.018954
           ],
           "compMinMax": [
-            0.1262,
-            0.48858
+            0.01925,
+            0.08418
           ]
         },
         {
@@ -649,20 +649,20 @@
           "stretchLinks": 480,
           "localRanges": 100,
           "bendLinks": 280,
-          "damping": 0.98,
+          "damping": 0.91,
           "subSteps": 2,
-          "solveIterations": 5,
+          "solveIterations": 2,
           "rangeMinMax": [
-            0.01057,
-            0.13858
+            0.0156,
+            0.23547
           ],
           "bendMinMax": [
-            0.04848,
-            0.31783
+            0.005564,
+            0.088756
           ],
           "compMinMax": [
-            0.16763,
-            0.55747
+            0.02338,
+            0.12542
           ]
         },
         {
@@ -676,20 +676,20 @@
           "stretchLinks": 15,
           "localRanges": 6,
           "bendLinks": 3,
-          "damping": 0.975,
+          "damping": 0.93,
           "subSteps": 2,
-          "solveIterations": 3,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.02042,
-            0.0206
+            0.03557,
+            0.0359
           ],
           "bendMinMax": [
-            0.24089,
-            0.24118
+            0.038366,
+            0.038459
           ],
           "compMinMax": [
-            0.18853,
-            0.53353
+            0.03057,
+            0.10784
           ]
         }
       ],
@@ -705,20 +705,20 @@
           "stretchLinks": 48,
           "localRanges": 16,
           "bendLinks": 12,
-          "damping": 0.974,
+          "damping": 0.92,
           "subSteps": 2,
-          "solveIterations": 3,
+          "solveIterations": 1,
           "rangeMinMax": [
-            0.00812,
-            0.01844
+            0.01433,
+            0.03498
           ],
           "bendMinMax": [
-            0.17393,
-            0.22822
+            0.013751,
+            0.02432
           ],
           "compMinMax": [
-            0.14489,
-            0.56338
+            0.01611,
+            0.08314
           ]
         }
       ]
@@ -907,7 +907,7 @@
       0.6
     ]
   },
-  "verified": "2026-12-29T19:42:58.596138+08:00",
+  "verified": "2026-12-30T07:37:20.731870+08:00",
   "profileCount": 63,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {
