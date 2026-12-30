@@ -33,43 +33,43 @@
     "files": [
       {
         "name": "hd_m_7900.partsbnd.dcx",
-        "length": 9583120,
-        "sha256": "70239f017056e8fbf99b3034c0484888ec79a3f71d7517e28881a74030b8c892"
+        "length": 9584480,
+        "sha256": "d5306abf38f9c72cb4de485b4dd9a2b258c71e9b09192a772ab241ae5d262141"
       },
       {
         "name": "hd_m_7900_l.partsbnd.dcx",
-        "length": 9583120,
-        "sha256": "70239f017056e8fbf99b3034c0484888ec79a3f71d7517e28881a74030b8c892"
+        "length": 9584480,
+        "sha256": "d5306abf38f9c72cb4de485b4dd9a2b258c71e9b09192a772ab241ae5d262141"
       },
       {
         "name": "bd_m_7900.partsbnd.dcx",
-        "length": 47076576,
-        "sha256": "2f0962b3e267dbd91828b9af50906542c3ed7d64bf2413c8408e4cd610fda936"
+        "length": 47076912,
+        "sha256": "eccceaec67989af07c6258ca0efa08ba324348d7229ae00f1b21a4aa7fa0ee38"
       },
       {
         "name": "bd_m_7900_l.partsbnd.dcx",
-        "length": 47076576,
-        "sha256": "2f0962b3e267dbd91828b9af50906542c3ed7d64bf2413c8408e4cd610fda936"
+        "length": 47076912,
+        "sha256": "eccceaec67989af07c6258ca0efa08ba324348d7229ae00f1b21a4aa7fa0ee38"
       },
       {
         "name": "am_m_7900.partsbnd.dcx",
-        "length": 10586992,
-        "sha256": "0e1b77e3b58b29c29d030c276b13eae1e2cc5d07b98f9c219279f8cea5e10ede"
+        "length": 10586752,
+        "sha256": "8c8ecc4e36c9740453f77ba2cfb1e16ec7236a69a047dd190330f5ed202d8ebc"
       },
       {
         "name": "am_m_7900_l.partsbnd.dcx",
-        "length": 10586992,
-        "sha256": "0e1b77e3b58b29c29d030c276b13eae1e2cc5d07b98f9c219279f8cea5e10ede"
+        "length": 10586752,
+        "sha256": "8c8ecc4e36c9740453f77ba2cfb1e16ec7236a69a047dd190330f5ed202d8ebc"
       },
       {
         "name": "lg_m_7900.partsbnd.dcx",
-        "length": 7373968,
-        "sha256": "4c4f7fec631f76247d5cc2e8d745175a77bfeef884b5162014d4877f9144a867"
+        "length": 7373952,
+        "sha256": "5d5b688d867404194526be5c4c522f3a7be7fa6a7394f8db74c2c7a01b7371e0"
       },
       {
         "name": "lg_m_7900_l.partsbnd.dcx",
-        "length": 7373968,
-        "sha256": "4c4f7fec631f76247d5cc2e8d745175a77bfeef884b5162014d4877f9144a867"
+        "length": 7373952,
+        "sha256": "5d5b688d867404194526be5c4c522f3a7be7fa6a7394f8db74c2c7a01b7371e0"
       }
     ],
     "materials": [
@@ -108,7 +108,7 @@
         "200": "EB022AD023699B44465207E2861055AB52A4D9232580304B356ACBC19D253EC5",
         "400": "494CE139C829F70E51590B8E4061AD74A7D162F22AA457EB0065168F6DF73DB2",
         "700": "F16B20BC347A791EB84FCC521845C98DDEB702740B1AFA914E1BBF09178CFA36",
-        "900": "FE66089BCD30FD9373CAE8E286384467D4AF6D7C1AA2F1625121112A94A0D2C0"
+        "900": "D280430D9352C92EE3EB5192CF70C81F014844F0B45720CC0E51659156272000"
       },
       "anibnd": {
         "path": "N:\\Lily\\BD_M_7900\\hkx\\skeleton.hkx",
@@ -125,7 +125,7 @@
         "200": "70A783B3738767439D9E6928B4C6B8207ABBF4F57FE083483046DD7820EA1881",
         "400": "29016E2690C644E809AE8FA28B98A9EB46ED463DEEE380DCCA6E234AFE185EA3",
         "700": "1C7F3F3607425E3DFAB5D5BC582F77C876BD652901CC18F484728F5B0982EDDC",
-        "900": "ACBB3D0D3CC2142775B47399CFA980C93C26F235053AAD36B6A48EB5DE9254CC"
+        "900": "C2EB9CFDB35B3E2960BEA00A6A99C61979A02ABFB34ED0BAC4A9A4AE73C895D2"
       },
       "anibnd": {
         "path": "N:\\Lily\\HD_M_7900\\hkx\\skeleton.hkx",
@@ -142,7 +142,7 @@
         "200": "57A21C873871AA82C76B92F2119DA8B09F8D5BE32BE4C89241E24DCBB82AF39E",
         "400": "CD88DAF2E4B2FC56183EA7E956B32B62452531943C00FCEBEE5392017B80FF95",
         "700": "139BF8409232D0024F9DA38D33DA01F55028F64B6C9C425A25D4F8604FB4AB20",
-        "900": "8669211F6FBCFD3C30810200045AECF85CDE9A537C42040C70B62C61C1CBA616"
+        "900": "2BE810203D1B1EE5A1B280663D9AD1CAE82001CA98B52BD8D5233E08D75DC476"
       },
       "anibnd": {
         "path": "N:\\Lily\\AM_M_7900\\hkx\\skeleton.hkx",
@@ -159,7 +159,7 @@
         "200": "71C07612F6E1BBE71858BC708F2EDFD4C8E2FD443F936662819B14CA06961B8C",
         "400": "EDC15488D7B66C528361A634C02BD0B0AFBDB419D300B787ADD3B5E44B410AF2",
         "700": "1C7F3F3607425E3DFAB5D5BC582F77C876BD652901CC18F484728F5B0982EDDC",
-        "900": "074A97A35198E4BEE77ADE6D60AE000C5A419554B2747E0C603D1826F507453B"
+        "900": "E863E9F78E111653A7EA48E6EB6CA28FB98E14F5F3C756F997542899F2B00546"
       },
       "anibnd": {
         "path": "N:\\Lily\\LG_M_7900\\hkx\\skeleton.hkx",
@@ -199,7 +199,7 @@
       "Lily_Veil_771_3_00"
     ],
     "drivenUniqueBones": 400,
-    "restPenetrationsCleared": 2,
+    "restPenetrationsCleared": 3,
     "parts": {
       "bd": [
         {
@@ -235,17 +235,17 @@
           "fixed": 2,
           "triangles": 14,
           "boneOutputs": 7,
-          "colliders": 7,
+          "colliders": 8,
           "compressibleLinks": 35,
           "stretchLinks": 14,
           "localRanges": 14,
           "bendLinks": 13,
-          "damping": 0.96,
+          "damping": 0.975,
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.02889,
-            0.27649
+            0.02735,
+            0.25674
           ],
           "bendMinMax": [
             0.014686,
@@ -267,12 +267,12 @@
           "stretchLinks": 14,
           "localRanges": 14,
           "bendLinks": 13,
-          "damping": 0.96,
+          "damping": 0.975,
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.04872,
-            0.31974
+            0.04611,
+            0.29976
           ],
           "bendMinMax": [
             0.014712,
@@ -379,16 +379,16 @@
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.0723,
-            0.33594
+            0.04616,
+            0.16198
           ],
           "bendMinMax": [
-            0.002246,
-            0.013796
+            0.004988,
+            0.019358
           ],
           "compMinMax": [
-            0.03677,
-            0.11049
+            0.04325,
+            0.11202
           ]
         },
         {
@@ -406,16 +406,16 @@
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.02491,
-            0.4592
+            0.01743,
+            0.25955
           ],
           "bendMinMax": [
-            0.005427,
-            0.032949
+            0.006585,
+            0.033294
           ],
           "compMinMax": [
-            0.04073,
-            0.1221
+            0.04438,
+            0.12513
           ]
         },
         {
@@ -572,16 +572,16 @@
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.01037,
-            0.56791
+            0.01054,
+            0.36795
           ],
           "bendMinMax": [
-            0.00989,
-            0.085811
+            0.014742,
+            0.085908
           ],
           "compMinMax": [
-            0.03905,
-            0.12314
+            0.04505,
+            0.12596
           ]
         },
         {
@@ -599,16 +599,16 @@
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.02491,
-            0.4592
+            0.01743,
+            0.25955
           ],
           "bendMinMax": [
-            0.005427,
-            0.032949
+            0.006585,
+            0.033294
           ],
           "compMinMax": [
-            0.04073,
-            0.1221
+            0.04438,
+            0.12513
           ]
         },
         {
@@ -626,16 +626,16 @@
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.0723,
-            0.33594
+            0.04616,
+            0.16198
           ],
           "bendMinMax": [
-            0.002246,
-            0.013796
+            0.004988,
+            0.019358
           ],
           "compMinMax": [
-            0.03677,
-            0.11049
+            0.04325,
+            0.11202
           ]
         },
         {
@@ -907,7 +907,7 @@
       0.6
     ]
   },
-  "verified": "2026-12-30T18:13:03.874342+08:00",
+  "verified": "2026-12-30T22:34:08.483202+08:00",
   "profileCount": 63,
   "dataFolder": "E:\\NRChimi\\Launcher\\App\\Data\\Runtime\\Native\\SponsorPose\\pose-retarget",
   "runtimeFiles": {

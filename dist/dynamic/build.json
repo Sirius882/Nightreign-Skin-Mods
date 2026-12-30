@@ -480,25 +480,25 @@
           "fixed": 7,
           "triangles": 60,
           "boneOutputs": 35,
-          "colliders": 3,
+          "colliders": 5,
           "compressibleLinks": 125,
           "stretchLinks": 35,
           "localRanges": 35,
           "bendLinks": 79,
-          "damping": 0.96,
+          "damping": 0.97,
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.01325,
-            0.16837
+            0.01224,
+            0.16351
           ],
           "bendMinMax": [
-            0.00931,
-            0.083321
+            0.010457,
+            0.083815
           ],
           "compMinMax": [
-            0.04334,
-            0.12413
+            0.04538,
+            0.12485
           ]
         },
         {
@@ -507,25 +507,25 @@
           "fixed": 7,
           "triangles": 60,
           "boneOutputs": 35,
-          "colliders": 3,
+          "colliders": 5,
           "compressibleLinks": 125,
           "stretchLinks": 35,
           "localRanges": 35,
           "bendLinks": 79,
-          "damping": 0.96,
+          "damping": 0.97,
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.01325,
-            0.16837
+            0.01224,
+            0.16351
           ],
           "bendMinMax": [
-            0.00931,
-            0.083321
+            0.010456,
+            0.083815
           ],
           "compMinMax": [
-            0.04334,
-            0.12413
+            0.04538,
+            0.12485
           ]
         },
         {
