@@ -375,20 +375,20 @@
           "stretchLinks": 20,
           "localRanges": 20,
           "bendLinks": 18,
-          "damping": 0.965,
+          "damping": 0.96,
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.0612,
-            0.26108
+            0.0723,
+            0.33594
           ],
           "bendMinMax": [
-            0.009195,
-            0.03281
+            0.002246,
+            0.013796
           ],
           "compMinMax": [
-            0.04642,
-            0.11399
+            0.03677,
+            0.11049
           ]
         },
         {
@@ -572,16 +572,16 @@
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.03107,
-            0.77192
+            0.01037,
+            0.56791
           ],
           "bendMinMax": [
-            0.005483,
-            0.06562
+            0.00989,
+            0.085811
           ],
           "compMinMax": [
-            0.03605,
-            0.12133
+            0.03905,
+            0.12314
           ]
         },
         {
@@ -622,20 +622,20 @@
           "stretchLinks": 20,
           "localRanges": 20,
           "bendLinks": 18,
-          "damping": 0.965,
+          "damping": 0.96,
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.0612,
-            0.26108
+            0.0723,
+            0.33594
           ],
           "bendMinMax": [
-            0.009195,
-            0.03281
+            0.002246,
+            0.013796
           ],
           "compMinMax": [
-            0.04642,
-            0.11399
+            0.03677,
+            0.11049
           ]
         },
         {
@@ -745,8 +745,8 @@
     ]
   },
   "sha256": {
-    "am_m_5050.partsbnd.dcx": "d8a62c369ad4be68ce0ac52e6b4a7a735e9b7bb9acc2bd3613be43a262e89cfb",
-    "bd_m_5050.partsbnd.dcx": "23d7e5c3af5dfc06d8d4b08eec5984aee6caf41a64e00a1d23252e3a74f1f48a",
+    "am_m_5050.partsbnd.dcx": "5aa29bfad837c853686001c4733f4326a515bbc8530b5d62c9dfe55a36096faf",
+    "bd_m_5050.partsbnd.dcx": "5a387d5bce484565984edb37046d104bcc25deda9ab8a546db24997862473d33",
     "hd_m_5050.partsbnd.dcx": "9d75cd62263d4e70d906bbc45121fbbc0708c95f8aa05b1bff7a1916a4d25aa6",
     "lg_m_5050.partsbnd.dcx": "b2275b47f738cd9dc5173018014f069cbe81d8b8cd9b76847e152ea878ee4492"
   },

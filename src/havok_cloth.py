@@ -96,6 +96,8 @@ def _build_body_colliders(ids: dict[str, int], world: dict[str, np.ndarray]) -> 
     cols["FrontLeftGuard"] = _make_capsule("Lily_Col_FrontLeft", ids["Spine2"], [0.100, 1.120, 0.032], [0.088, 1.350, 0.032], 0.044, 0.040)
     # Directional skirt flare shields (so Sash rides outside front pleats, Train & BraidR stay behind back).
     cols["FrontSkirtGuard"] = _make_capsule("Lily_Col_FrontSkirt", ids["Pelvis"], [0.0, 0.880, -0.055], [0.0, 1.070, -0.020], 0.095, 0.068)
+    # Slimmer front guard for chest sashes so ribbons drape straight downward along the dress.
+    cols["FrontSashGuard"] = _make_capsule("Lily_Col_FrontSash", ids["Pelvis"], [0.0, 0.880, -0.035], [0.0, 1.070, -0.015], 0.072, 0.054)
     cols["BackSkirtGuard"] = _make_capsule("Lily_Col_BackSkirt", ids["Pelvis"], [0.0, 0.860, 0.092], [0.0, 1.095, 0.052], 0.084, 0.058)
     cols["BackUpperGuard"] = _make_capsule("Lily_Col_BackUpper", ids["Spine2"], [0.0, 1.180, 0.042], [0.0, 1.430, 0.062], 0.056, 0.042)
     for side in ("L", "R"):
@@ -1143,35 +1145,36 @@ def _build_veil(ids, world, cols, stats) -> dict:
             um = 0.5 * (float(u_field[u_i]) + float(u_field[v_i]))
             m_uv = 0.5 * (float(masses[u_i]) + float(masses[v_i]))
             if align_warp >= 0.78:
-                c_r = _lerp(0.93, 0.82, um)
-                c_s = max(0.001, _lerp(0.90, 0.68, um) * m_uv)
+                c_r = _lerp(0.94, 0.84, um)
+                c_s = max(0.001, _lerp(0.92, 0.72, um) * m_uv)
             elif align_warp <= 0.35:
-                # Weft stays wide, open & un-curled (prevents lengthwise rolling into skinny tubes!).
-                c_r = _lerp(0.96, 0.91, um)
-                c_s = max(0.001, _lerp(0.95, 0.78, um) * m_uv)
+                # Weft stays wide, open & un-curled (keeps both sheer tails flared apart).
+                c_r = _lerp(0.97, 0.93, um)
+                c_s = max(0.001, _lerp(0.96, 0.84, um) * m_uv)
             else:
-                c_r = _lerp(0.91, 0.80, um)
-                c_s = max(0.001, _lerp(0.70, 0.48, um) * m_uv)
+                c_r = _lerp(0.92, 0.82, um)
+                c_s = max(0.001, _lerp(0.74, 0.52, um) * m_uv)
             _add_link(comp, pos, u_i, v_i, c_r, c_s, seen_c)
 
     stretch = _build_tether_links(pos, fixed_set, nearest_fixed, stiffness=0.95)
 
-    # Structured airy loft: firmer lengthwise/cross-panel bend holds veil clear of back & skirt.
+    # Match source-model loft & parted silhouette: firmer arch/wing bend keeps tails separated.
     bend_links = _build_bend_links_graded(
         pos, tris, fixed_set, u_field, fiber_dirs, masses,
-        bend_along_root=0.145, bend_along_tip=0.042,
-        bend_cross_root=0.38, bend_cross_tip=0.20,
-        curvature_gain=0.38, curvature_ref_deg=26.0,
+        bend_along_root=0.24, bend_along_tip=0.085,
+        bend_cross_root=0.52, bend_cross_tip=0.32,
+        curvature_gain=0.45, curvature_ref_deg=26.0,
     )
 
-    # Wide trailing arc range matching BD_mantle, now anchored to Spine2/Pelvis below the nape.
+    # Tighter upper/fork envelope (u^2.15) keeps the two wings visibly parted at rest,
+    # while leaving generous 0.57 m tip travel for sprints, jumps and Waterfowl arcs.
     local_ranges = []
     for i in range(len(pos)):
         if i in fixed_set:
             continue
         u = float(u_field[i])
-        max_d = 0.012 + 0.76 * (u ** 1.45)
-        min_n = _lerp(-0.006, -0.042, u ** 1.50)
+        max_d = 0.008 + 0.56 * (u ** 2.15)
+        min_n = _lerp(-0.003, -0.018, u ** 1.60)
         local_ranges.append(dict(
             particle=i,
             refVertex=i,
@@ -1207,7 +1210,8 @@ def _build_veil(ids, world, cols, stats) -> dict:
         skin=skin,
         colliders=veil_cols,
         bone_outputs=bone_outputs,
-        gravity=(0.0, -7.2, 0.0),
+        # Light buoyant chiffon gravity (-3.0, matching vanilla shipped cloth assets).
+        gravity=(0.0, -3.0, 0.0),
         damping=0.965,
         substeps=2,
         iterations=2,
@@ -1263,24 +1267,24 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
         name="Lily_Sash",
         strands=[
             dict(bones=_chain_bones(target, "Lily_Sash_394"), parent="Spine2", width=0.016,
-                 radiusRoot=0.006, radiusTip=0.010, rangeRoot=0.007, rangeTip=0.30,
-                 minNormalRoot=-0.004, minNormalTip=-0.026,
+                 radiusRoot=0.006, radiusTip=0.010, rangeRoot=0.007, rangeTip=0.36,
+                 minNormalRoot=-0.012, minNormalTip=-0.095,
                  outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0]),
             dict(bones=_chain_bones(target, "Lily_Sash_399"), parent="Spine2", width=0.016,
-                 radiusRoot=0.006, radiusTip=0.010, rangeRoot=0.007, rangeTip=0.30,
-                 minNormalRoot=-0.004, minNormalTip=-0.026,
+                 radiusRoot=0.006, radiusTip=0.010, rangeRoot=0.007, rangeTip=0.36,
+                 minNormalRoot=-0.012, minNormalTip=-0.095,
                  outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0]),
         ],
         ids=ids, world=world,
-        colliders=[cols["ChestMid"], cols["Pelvis"], cols["FrontSkirtGuard"],
+        colliders=[cols["ChestMid"], cols["Pelvis"], cols["FrontSashGuard"],
                    cols["L_ThighSkirt"], cols["R_ThighSkirt"]],
-        body_cols=[cols["ChestMid"], cols["Pelvis"], cols["FrontSkirtGuard"]],
-        gravity=(0.0, -8.5, 0.0), damping=0.965, substeps=2, iterations=2,
+        body_cols=[cols["ChestMid"], cols["Pelvis"], cols["FrontSashGuard"]],
+        gravity=(0.0, -14.0, 0.0), damping=0.96, substeps=2, iterations=2,
         mass_root=0.14, mass_tip=0.09, friction_root=0.32, friction_tip=0.22,
         d0=0.060, alpha_arc=0.70,
-        warp_comp_root=0.90, warp_comp_tip=0.68, width_comp_root=0.91, width_comp_tip=0.72,
-        shear_comp_root=0.64, shear_comp_tip=0.44,
-        bend_along_root=0.22, bend_along_tip=0.060, bend_cross_root=0.30, bend_cross_tip=0.105,
+        warp_comp_root=0.88, warp_comp_tip=0.62, width_comp_root=0.88, width_comp_tip=0.64,
+        shear_comp_root=0.58, shear_comp_tip=0.36,
+        bend_along_root=0.075, bend_along_tip=0.014, bend_cross_root=0.13, bend_cross_tip=0.036,
         range_power=1.50, lra_stiff=0.95, apply_normal=True, stats=stats,
     )
 
