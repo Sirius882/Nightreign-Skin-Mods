@@ -608,7 +608,7 @@ static class ClothBuilder
                 m_referenceVertex = lr.RefVertex,
                 m_maximumDistance = Math.Max(0f, lr.MaxDistance),
                 m_minNormalDistance = lr.ApplyNormal ? lr.MinNormal : -float.MaxValue,
-                m_maxNormalDistance = lr.ApplyNormal ? lr.MaxNormal : float.MaxValue
+                m_maxNormalDistance = lr.ApplyNormal && lr.MaxNormal < 1e9f ? lr.MaxNormal : float.MaxValue
             });
         }
         var bendSet = new hclBendStiffnessConstraintSet
@@ -647,6 +647,8 @@ static class ClothBuilder
             var cv = wA * pA + wB * pB + wC * pC + wD * pD;
             float restCurv = Vector3.Dot(cv, nAvg) / (eA * eB);
             if (!float.IsFinite(restCurv)) continue;
+            // Guard extreme curved-cuff hinges (matches shipped bd_m_7271 range [-3.3, 1.8]).
+            restCurv = Math.Clamp(restCurv, -4.0f, 4.0f);
             float maxEdgeA = MathF.Max(cdLen, MathF.Max((pA - pC).Length(), (pA - pD).Length()));
             float maxEdgeB = MathF.Max(cdLen, MathF.Max((pB - pC).Length(), (pB - pD).Length()));
             float hA = n1.Length() / maxEdgeA;

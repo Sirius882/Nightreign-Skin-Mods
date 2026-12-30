@@ -115,6 +115,9 @@ def _build_body_colliders(ids: dict[str, int], world: dict[str, np.ndarray]) -> 
         cols[f"{side}_Forearm"] = _make_capsule(
             f"Lily_Col_{side}_Forearm", ids[f"{side}_Forearm"],
             fa + 0.05 * (ha - fa), fa + 0.90 * (ha - fa), 0.026, 0.022)
+        cols[f"{side}_ForearmSleeve"] = _make_capsule(
+            f"Lily_Col_{side}_ForearmSleeve", ids[f"{side}_Forearm"],
+            fa + 0.08 * (ha - fa), fa + 0.88 * (ha - fa), 0.024, 0.019)
         cols[f"{side}_ForearmVeil"] = _make_capsule(
             f"Lily_Col_{side}_ForearmVeil", ids[f"{side}_Forearm"],
             fa + 0.05 * (ha - fa), fa + 0.92 * (ha - fa), 0.044, 0.040)
@@ -192,42 +195,37 @@ def _geodesic_t(
     return t_arc, finite, nearest
 
 
-def _add_lra_tethers(
-    stretch: list[dict],
+def _build_tether_links(
     pos: np.ndarray,
     fixed_set: set[int],
-    geo_dist: np.ndarray,
     nearest_fixed: np.ndarray,
-    seen_s: set,
     *,
-    slack: float = 1.02,
     stiffness: float = 0.96,
-):
-    """Add Long-Range Attachment (geodesic tether) StretchLinks to nearest fixed anchor.
+) -> list[dict]:
+    """Emit exactly one unidirectional fixed->dyn StretchLink tether per dynamic particle.
 
-    Eliminates O(N^2) Gauss-Seidel sag & taffy elongation on long panels (Veil, Train, Skirt,
-    Sleeves) while remaining unilateral (zero pull inside restLength) and 100% native Havok.
+    Matches shipped Nightreign assets (bd_m_5050 BD_mantle/BD_hairveil/BD_sleeve) and working
+    4-op mod bd_m_7271 (Cape/Skirt/Tabard) 1:1: fixA==dynCount, fixB==0, bothDyn==0,
+    restLength == exact Euclidean distance(fixed, dyn). Edge-to-edge constraints live solely
+    in CompressibleLink so StretchLink never over-constrains or turns ribbons into stiff rods.
     """
+    links: list[dict] = []
     for i in range(len(pos)):
         if i in fixed_set:
             continue
         f_i = int(nearest_fixed[i])
-        if f_i < 0 or f_i == i:
-            continue
-        key = (i, f_i) if i < f_i else (f_i, i)
-        if key in seen_s:
+        if f_i < 0 or f_i == i or f_i not in fixed_set:
             continue
         euclid = float(np.linalg.norm(pos[i] - pos[f_i]))
-        tether_len = max(euclid, float(geo_dist[i])) * float(slack)
-        if tether_len < 1e-4:
+        if euclid < 1e-4:
             continue
-        seen_s.add(key)
-        stretch.append(dict(
-            a=int(f_i), b=int(i),
-            restLength=round(tether_len, 6),
+        links.append(dict(
+            a=f_i, b=int(i),
+            restLength=round(euclid, 6),
             compressionRatio=1.0,
             stiffness=round(float(stiffness), 5),
         ))
+    return links
 
 
 def _body_proximity(positions: np.ndarray, body_cols: list[dict], d0: float = 0.065) -> tuple[np.ndarray, np.ndarray]:
@@ -550,8 +548,8 @@ def _build_grid_cloth(
             radii.append(_lerp(radius_root, radius_tip, u))
             frictions.append(_lerp(friction_root, friction_tip, u))
 
-    comp, stretch = [], []
-    seen_c, seen_s = set(), set()
+    comp = []
+    seen_c = set()
     m_avg = lambda a, b: 0.5 * (float(masses[a]) + float(masses[b]))
     for r in range(R):
         for c in range(C):
@@ -564,16 +562,14 @@ def _build_grid_cloth(
                     _add_link(comp, positions, u_i, v_i,
                               _lerp(weft_ratio_root, weft_ratio_tip, um),
                               max(0.001, _lerp(weft_comp_root, weft_comp_tip, um) * m_avg(u_i, v_i)), seen_c)
-                    _add_link(stretch, positions, u_i, v_i, 1.0, weft_stretch, seen_s)
-            # Warp (longitudinal): resists taffy elongation.
+            # Warp (longitudinal): resists taffy elongation without StretchLink over-constraint.
             if r + 1 < R:
                 v_i = idx(r + 1, c)
                 um = 0.5 * (float(u_field[u_i]) + float(u_field[v_i]))
                 _add_link(comp, positions, u_i, v_i,
                           _lerp(warp_ratio_root, warp_ratio_tip, um),
                           max(0.001, _lerp(warp_comp_root, warp_comp_tip, um) * m_avg(u_i, v_i)), seen_c)
-                _add_link(stretch, positions, u_i, v_i, 1.0, warp_stretch, seen_s)
-                # Shear diagonals: softer inside compression zone, stretch-guarded against tearing.
+                # Shear diagonals: softer inside compression zone, holds panel silhouette cleanly.
                 for dc in (1, -1):
                     if not closed and (c + dc < 0 or c + dc >= C):
                         continue
@@ -582,11 +578,8 @@ def _build_grid_cloth(
                     _add_link(comp, positions, u_i, d_i,
                               _lerp(shear_ratio_root, shear_ratio_tip, umd),
                               max(0.001, _lerp(shear_comp_root, shear_comp_tip, umd) * m_avg(u_i, d_i)), seen_c)
-                    _add_link(stretch, positions, u_i, d_i, 1.0, shear_stretch, seen_s)
 
-    if lra_slack > 0.0:
-        _add_lra_tethers(stretch, positions, fixed_set, geo_dist, nearest_fixed, seen_s,
-                         slack=lra_slack, stiffness=lra_stiff)
+    stretch = _build_tether_links(positions, fixed_set, nearest_fixed, stiffness=lra_stiff)
 
     bend_links = _build_bend_links_graded(
         positions, tris, fixed_set, u_field, fiber_dirs, masses,
@@ -819,7 +812,6 @@ def _build_strands_cloth(
                 ur = row_u[r]
                 ml = float(masses[l0])
                 _add_link(comp, pos_arr, l0, r0, 0.88, max(0.001, _lerp(st_wid_r, st_wid_t, ur) * ml), seen_c)
-                _add_link(stretch, pos_arr, l0, r0, 1.0, width_stretch, seen_s)
             if r + 1 < n_rows:
                 l1, r1 = base + 2 * (r + 1), base + 2 * (r + 1) + 1
                 um = 0.5 * (row_u[r] + row_u[r + 1])
@@ -827,15 +819,11 @@ def _build_strands_cloth(
                 wc = max(0.001, _lerp(st_wcomp_r, st_wcomp_t, um) * mm)
                 wr = _lerp(warp_ratio_root, warp_ratio_tip, um)
                 sc = max(0.001, _lerp(shear_comp_root, shear_comp_tip, um) * mm)
-                sr = _lerp(0.84, 0.65, um)
+                sr = _lerp(0.84, 0.68, um)
                 _add_link(comp, pos_arr, l0, l1, wr, wc, seen_c)
                 _add_link(comp, pos_arr, r0, r1, wr, wc, seen_c)
-                _add_link(stretch, pos_arr, l0, l1, 1.0, warp_stretch, seen_s)
-                _add_link(stretch, pos_arr, r0, r1, 1.0, warp_stretch, seen_s)
                 _add_link(comp, pos_arr, l0, r1, sr, sc, seen_c)
                 _add_link(comp, pos_arr, r0, l1, sr, sc, seen_c)
-                _add_link(stretch, pos_arr, l0, r1, 1.0, shear_stretch, seen_s)
-                _add_link(stretch, pos_arr, r0, l1, 1.0, shear_stretch, seen_s)
 
         for r in range(1, n_rows):
             u = row_u[r]
@@ -857,9 +845,8 @@ def _build_strands_cloth(
     u_arr = np.asarray(u_vals, dtype=float)
     fib_arr = np.asarray(fiber_list, dtype=float)
     fixed_set = set(fixed)
-    if lra_slack > 0.0:
-        _t_s, geo_s, near_s = _geodesic_t(pos_all, tris, fixed)
-        _add_lra_tethers(stretch, pos_all, fixed_set, geo_s, near_s, seen_s, slack=lra_slack, stiffness=lra_stiff)
+    _t_s, _geo_s, near_s = _geodesic_t(pos_all, tris, fixed)
+    stretch = _build_tether_links(pos_all, fixed_set, near_s, stiffness=lra_stiff)
     bend_links = _build_bend_links_graded(
         pos_all, tris, fixed_set, u_arr, fib_arr, masses,
         bend_along_root=bend_along_root, bend_along_tip=bend_along_tip,
@@ -949,47 +936,43 @@ def _build_skirt(ids, world, cols, stats) -> dict:
         colliders=skirt_cols,
         body_cols=body_cols,
         outward_ref_fn=outward_fn,
-        # Pleated cotton/crepe dress (120-180 gsm, DC 50-70%): vanilla BD_skirt01 minNormal (-0.048) stops inward thigh crumpling.
-        gravity=(0.0, -9.81, 0.0),
-        damping=0.91,
+        # Pleated cotton/crepe dress: structured A-line loft matching vanilla BD_skirt01.
+        gravity=(0.0, -8.8, 0.0),
+        damping=0.97,
         substeps=2,
         iterations=2,
         mass_root=0.16,
         mass_tip=0.10,
         radius_root=0.005,
         radius_tip=0.011,
-        friction_root=0.30,
-        friction_tip=0.12,
+        friction_root=0.35,
+        friction_tip=0.22,
         d0=0.075,
         alpha_arc=0.62,
-        warp_comp_root=0.72,
-        warp_comp_tip=0.30,
-        warp_ratio_root=0.92,
-        warp_ratio_tip=0.80,
-        weft_comp_root=0.86,
-        weft_comp_tip=0.56,
-        weft_ratio_root=0.95,
+        warp_comp_root=0.90,
+        warp_comp_tip=0.70,
+        warp_ratio_root=0.93,
+        warp_ratio_tip=0.82,
+        weft_comp_root=0.94,
+        weft_comp_tip=0.78,
+        weft_ratio_root=0.96,
         weft_ratio_tip=0.90,
-        shear_comp_root=0.44,
-        shear_comp_tip=0.18,
-        shear_ratio_root=0.88,
+        shear_comp_root=0.68,
+        shear_comp_tip=0.46,
+        shear_ratio_root=0.89,
         shear_ratio_tip=0.78,
-        warp_stretch=1.0,
-        weft_stretch=1.0,
-        shear_stretch=0.90,
-        bend_along_root=0.16,
-        bend_along_tip=0.026,
-        bend_cross_root=0.46,
-        bend_cross_tip=0.160,
-        curvature_gain=0.48,
-        curvature_ref_deg=24.0,
+        bend_along_root=0.28,
+        bend_along_tip=0.072,
+        bend_cross_root=0.56,
+        bend_cross_tip=0.28,
+        curvature_gain=0.42,
+        curvature_ref_deg=26.0,
         range_root=0.008,
-        range_tip=0.26,
-        range_power=1.60,
-        min_normal_root=-0.006,
-        min_normal_tip=-0.048,
-        lra_slack=1.08,
-        lra_stiff=0.92,
+        range_tip=0.25,
+        range_power=1.55,
+        min_normal_root=-0.005,
+        min_normal_tip=-0.026,
+        lra_stiff=0.95,
         apply_normal=True,
         per_particle_filter=p_filter,
         stats=stats,
@@ -1014,9 +997,8 @@ def _build_sleeve(side: str, pid: int, ids, world, cols, stats) -> dict:
         t = float(np.clip(((ctr - p_fa) @ arm_dir) / arm_d2, -0.5, 1.8))
         return ctr - (p_fa + t * arm_dir)
 
-    sl_cols = [cols["ChestUpper"], cols["ChestMid"], cols["Waist"], cols["Pelvis"],
-               cols[ua], cols[fa], cols[ha_sl]]
-    body_cols = [cols[fa], cols[ha_sl]]
+    sl_cols = [cols["ChestUpper"], cols["Pelvis"], cols[f"{side}_ForearmSleeve"]]
+    body_cols = [cols[f"{side}_ForearmSleeve"]]
 
     def skin_fn(_r, _c, _p):
         return dict(bones=[ids[fa]], weights=[1.0])
@@ -1031,48 +1013,43 @@ def _build_sleeve(side: str, pid: int, ids, world, cols, stats) -> dict:
         colliders=sl_cols,
         body_cols=body_cols,
         outward_ref_fn=outward_fn,
-        # Light draped bell sleeve: free outward swing root -> hem (0.008 -> 0.22 m),
-        # tight inward minNormal (-0.028) stops cuff wrapping & crumpling behind the wrist!
-        gravity=(0.0, -8.2, 0.0),
-        damping=0.905,
+        # Light draped bell sleeve: lifted pleated shape clears forearm cleanly.
+        gravity=(0.0, -7.8, 0.0),
+        damping=0.96,
         substeps=2,
         iterations=2,
         mass_root=0.14,
-        mass_tip=0.075,
+        mass_tip=0.08,
         radius_root=0.005,
-        radius_tip=0.010,
-        friction_root=0.22,
-        friction_tip=0.10,
+        radius_tip=0.009,
+        friction_root=0.30,
+        friction_tip=0.20,
         d0=0.060,
         alpha_arc=0.68,
-        warp_comp_root=0.68,
-        warp_comp_tip=0.30,
-        warp_ratio_root=0.92,
-        warp_ratio_tip=0.82,
-        weft_comp_root=0.88,
-        weft_comp_tip=0.62,
+        warp_comp_root=0.92,
+        warp_comp_tip=0.70,
+        warp_ratio_root=0.93,
+        warp_ratio_tip=0.83,
+        weft_comp_root=0.95,
+        weft_comp_tip=0.80,
         weft_ratio_root=0.96,
-        weft_ratio_tip=0.91,
-        shear_comp_root=0.44,
-        shear_comp_tip=0.20,
-        shear_ratio_root=0.88,
-        shear_ratio_tip=0.78,
-        warp_stretch=1.0,
-        weft_stretch=1.0,
-        shear_stretch=0.90,
-        bend_along_root=0.11,
-        bend_along_tip=0.020,
-        bend_cross_root=0.32,
-        bend_cross_tip=0.150,
-        curvature_gain=0.48,
-        curvature_ref_deg=26.0,
+        weft_ratio_tip=0.92,
+        shear_comp_root=0.68,
+        shear_comp_tip=0.46,
+        shear_ratio_root=0.89,
+        shear_ratio_tip=0.80,
+        bend_along_root=0.21,
+        bend_along_tip=0.058,
+        bend_cross_root=0.48,
+        bend_cross_tip=0.30,
+        curvature_gain=0.35,
+        curvature_ref_deg=28.0,
         range_root=0.008,
-        range_tip=0.22,
-        range_power=1.60,
-        min_normal_root=-0.006,
-        min_normal_tip=-0.028,
-        lra_slack=1.08,
-        lra_stiff=0.92,
+        range_tip=0.17,
+        range_power=1.55,
+        min_normal_root=-0.004,
+        min_normal_tip=-0.010,
+        lra_stiff=0.95,
         apply_normal=True,
         stats=stats,
     )
@@ -1108,41 +1085,54 @@ def _build_veil(ids, world, cols, stats) -> dict:
         cand = lower + upper
         fiber_dirs[i] = _unit(np.mean(cand, axis=0) if cand else [0.0, -1.0, 0.0], (0.0, -1.0, 0.0))
 
-    # Extended smooth Head -> Spine2 transition (0.44 m span) avoids an abrupt hood hinge.
-    veil_turn_span = 0.44
+    # Confine Head influence strictly to the crown/nape (0.15 m below clasp), then anchor
+    # mid-veil to Spine2 and blend lower tails to Pelvis (matching vanilla BD_mantle &
+    # bd_m_7271 Cape so rapid head/torso twists pull ONLY the top root and trail in a true arc).
+    veil_head_span = 0.15
     y_top = float(pos[0, 1])
     skin = []
     masses, radii, frictions = [], [], []
     for i, p in enumerate(pos):
-        h = float(np.clip((y_top - p[1]) / veil_turn_span, 0.0, 1.0))
-        s = h * h * (3.0 - 2.0 * h)
-        if i in fixed_set or s <= 1e-4:
+        if i in fixed_set:
             skin.append(dict(bones=[ids["Head"]], weights=[1.0]))
-        elif s >= 1.0 - 1e-4:
+        elif p[1] > y_top - veil_head_span:
+            h = float(np.clip((y_top - p[1]) / veil_head_span, 0.0, 1.0))
+            s = h * h * (3.0 - 2.0 * h)
+            if s <= 1e-4:
+                skin.append(dict(bones=[ids["Head"]], weights=[1.0]))
+            elif s >= 1.0 - 1e-4:
+                skin.append(dict(bones=[ids["Spine2"]], weights=[1.0]))
+            else:
+                skin.append(dict(bones=[ids["Head"], ids["Spine2"]], weights=[round(1.0 - s, 5), round(s, 5)]))
+        elif p[1] >= 1.28:
             skin.append(dict(bones=[ids["Spine2"]], weights=[1.0]))
         else:
-            skin.append(dict(bones=[ids["Head"], ids["Spine2"]], weights=[round(1.0 - s, 5), round(s, 5)]))
+            t = float(np.clip((1.28 - p[1]) / 0.43, 0.0, 1.0))
+            s = t * t * (3.0 - 2.0 * t)
+            if s <= 1e-4:
+                skin.append(dict(bones=[ids["Spine2"]], weights=[1.0]))
+            elif s >= 1.0 - 1e-4:
+                skin.append(dict(bones=[ids["Pelvis"]], weights=[1.0]))
+            else:
+                skin.append(dict(bones=[ids["Spine2"], ids["Pelvis"]], weights=[round(1.0 - s, 5), round(s, 5)]))
         u = float(u_field[i])
-        # Sheer silk chiffon (20-50 gsm): lighter trailing tails catch inertia & billow dramatically.
-        masses.append(_lerp(0.14, 0.055, u ** 0.72))
+        # Sheer silk chiffon: lighter trailing tails catch inertia & trail cleanly behind the root.
+        masses.append(_lerp(0.14, 0.075, u ** 0.72))
         radii.append(_lerp(0.005, 0.011, u))
-        frictions.append(_lerp(0.20, 0.08, u))
+        frictions.append(_lerp(0.32, 0.22, u))
 
+    # Clean non-overlapping collider set (drops VeilYoke/VeilWing/BackGuards that pinched rest veil).
     veil_cols = [
         cols["HeadCore"], cols["Neck"],
-        cols["ChestUpper"], cols["ChestMid"], cols["Waist"], cols["Pelvis"],
-        cols["BackUpperGuard"], cols["BackSkirtGuard"],
+        cols["ChestUpper"], cols["Pelvis"],
         cols["L_UpperArmVeil"], cols["R_UpperArmVeil"],
-        cols["L_ForearmVeil"], cols["R_ForearmVeil"],
-        cols["VeilYokeL"], cols["VeilYokeR"],
-        cols["VeilWingL"], cols["VeilWingR"],
         cols["L_ThighSkirt"], cols["R_ThighSkirt"],
-        cols["L_CalfSkirt"], cols["R_CalfSkirt"],
     ]
 
-    # Mass-scaled anisotropic constraints on ALL edges (warp, weft, AND diagonals).
-    comp, stretch = [], []
-    seen_c, seen_s = set(), set()
+    # Mesh edges belong strictly in CompressibleLink (matching bd_m_5050 BD_hairveil & bd_m_7271).
+    # StretchLink uses ONLY 1:1 fixed->dyn Euclidean tethers below!
+    comp = []
+    seen_c = set()
     for a, b, c in tris:
         for u_i, v_i in ((a, b), (b, c), (c, a)):
             if u_i in fixed_set and v_i in fixed_set:
@@ -1153,49 +1143,35 @@ def _build_veil(ids, world, cols, stats) -> dict:
             um = 0.5 * (float(u_field[u_i]) + float(u_field[v_i]))
             m_uv = 0.5 * (float(masses[u_i]) + float(masses[v_i]))
             if align_warp >= 0.78:
-                c_r = _lerp(0.92, 0.80, um)
-                c_s = max(0.001, _lerp(0.65, 0.28, um) * m_uv)
-                s_s = 1.0
+                c_r = _lerp(0.93, 0.82, um)
+                c_s = max(0.001, _lerp(0.90, 0.68, um) * m_uv)
             elif align_warp <= 0.35:
                 # Weft stays wide, open & un-curled (prevents lengthwise rolling into skinny tubes!).
                 c_r = _lerp(0.96, 0.91, um)
-                c_s = max(0.001, _lerp(0.86, 0.56, um) * m_uv)
-                s_s = 1.0
+                c_s = max(0.001, _lerp(0.95, 0.78, um) * m_uv)
             else:
-                c_r = _lerp(0.90, 0.78, um)
-                c_s = max(0.001, _lerp(0.40, 0.16, um) * m_uv)
-                s_s = _lerp(0.92, 0.86, um)
+                c_r = _lerp(0.91, 0.80, um)
+                c_s = max(0.001, _lerp(0.70, 0.48, um) * m_uv)
             _add_link(comp, pos, u_i, v_i, c_r, c_s, seen_c)
-            _add_link(stretch, pos, u_i, v_i, 1.0, s_s, seen_s)
 
-    # Generous geodesic LRA tethers (1.12x) stop runaway tearing while letting full billowing arcs form.
-    _add_lra_tethers(stretch, pos, fixed_set, geo_dist, nearest_fixed, seen_s, slack=1.12, stiffness=0.88)
+    stretch = _build_tether_links(pos, fixed_set, nearest_fixed, stiffness=0.95)
 
-    # Slit-corner anti-tear guard (allows tails to separate up to 1.25x rest gap while keeping fork intact).
-    fork_row = veil_cloth.FORK * veil_cloth.COLS
-    for off_a, off_b in ((4, 8), (3, 9), (4, 5), (5, 6), (6, 7), (7, 8)):
-        a_f, b_f = fork_row + off_a, fork_row + off_b
-        rest_f = float(np.linalg.norm(pos[b_f] - pos[a_f]))
-        stretch.append(dict(a=a_f, b=b_f, restLength=round(rest_f * (1.25 if off_b - off_a > 1 else 1.0), 6),
-                            compressionRatio=1.0, stiffness=0.96))
-
-    # Silk chiffon bending: ultra-soft lengthwise S-waves (0.008 at tail), firmer cross-panel width
-    # preservation (0.085 at tail) so both sheer lace tails stay wide and gracefully rippled.
+    # Structured airy loft: firmer lengthwise/cross-panel bend holds veil clear of back & skirt.
     bend_links = _build_bend_links_graded(
         pos, tris, fixed_set, u_field, fiber_dirs, masses,
-        bend_along_root=0.065, bend_along_tip=0.008,
-        bend_cross_root=0.26, bend_cross_tip=0.115,
-        curvature_gain=0.42, curvature_ref_deg=26.0,
+        bend_along_root=0.145, bend_along_tip=0.042,
+        bend_cross_root=0.38, bend_cross_tip=0.20,
+        curvature_gain=0.38, curvature_ref_deg=26.0,
     )
 
-    # Dramatic billowing range matching Revenant's BD_mantle (0.84 m) on a 1.25 m veil!
+    # Wide trailing arc range matching BD_mantle, now anchored to Spine2/Pelvis below the nape.
     local_ranges = []
     for i in range(len(pos)):
         if i in fixed_set:
             continue
         u = float(u_field[i])
-        max_d = 0.010 + 0.79 * (u ** 1.55)
-        min_n = _lerp(-0.008, -0.10, u ** 1.65)
+        max_d = 0.012 + 0.76 * (u ** 1.45)
+        min_n = _lerp(-0.006, -0.042, u ** 1.50)
         local_ranges.append(dict(
             particle=i,
             refVertex=i,
@@ -1232,9 +1208,9 @@ def _build_veil(ids, world, cols, stats) -> dict:
         colliders=veil_cols,
         bone_outputs=bone_outputs,
         gravity=(0.0, -7.2, 0.0),
-        damping=0.85,
+        damping=0.965,
         substeps=2,
-        iterations=1,
+        iterations=2,
         masses=masses,
         radii=radii,
         frictions=frictions,
@@ -1261,25 +1237,25 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
         name="Lily_Train",
         strands=[
             dict(bones=_chain_bones(target, "Lily_Train_361"), parent="Spine", width=0.018,
-                 radiusRoot=0.006, radiusTip=0.012, rangeRoot=0.008, rangeTip=0.50,
-                 minNormalRoot=-0.006, minNormalTip=-0.10,
+                 radiusRoot=0.006, radiusTip=0.012, rangeRoot=0.008, rangeTip=0.46,
+                 minNormalRoot=-0.005, minNormalTip=-0.052,
                  outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0]),
             dict(bones=_chain_bones(target, "Lily_Train_374"), parent="Spine", width=0.018,
-                 radiusRoot=0.006, radiusTip=0.012, rangeRoot=0.008, rangeTip=0.50,
-                 minNormalRoot=-0.006, minNormalTip=-0.10,
+                 radiusRoot=0.006, radiusTip=0.012, rangeRoot=0.008, rangeTip=0.46,
+                 minNormalRoot=-0.005, minNormalTip=-0.052,
                  outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0]),
         ],
         ids=ids, world=world,
-        colliders=[cols["Waist"], cols["Pelvis"], cols["BackSkirtGuard"],
-                   cols["L_ThighSkirt"], cols["R_ThighSkirt"], cols["L_CalfSkirt"], cols["R_CalfSkirt"]],
-        body_cols=[cols["Waist"], cols["Pelvis"], cols["BackSkirtGuard"]],
-        gravity=(0.0, -9.0, 0.0), damping=0.86, substeps=2, iterations=1,
-        mass_root=0.14, mass_tip=0.08, friction_root=0.22, friction_tip=0.10,
+        colliders=[cols["Pelvis"], cols["BackSkirtGuard"],
+                   cols["L_ThighSkirt"], cols["R_ThighSkirt"]],
+        body_cols=[cols["Pelvis"], cols["BackSkirtGuard"]],
+        gravity=(0.0, -8.0, 0.0), damping=0.965, substeps=2, iterations=2,
+        mass_root=0.14, mass_tip=0.09, friction_root=0.32, friction_tip=0.22,
         d0=0.065, alpha_arc=0.72,
-        warp_comp_root=0.68, warp_comp_tip=0.28, width_comp_root=0.72, width_comp_tip=0.36,
-        shear_comp_root=0.36, shear_comp_tip=0.14,
-        bend_along_root=0.10, bend_along_tip=0.012, bend_cross_root=0.16, bend_cross_tip=0.032,
-        range_power=1.55, lra_slack=1.08, lra_stiff=0.90, apply_normal=True, stats=stats,
+        warp_comp_root=0.90, warp_comp_tip=0.68, width_comp_root=0.91, width_comp_tip=0.72,
+        shear_comp_root=0.64, shear_comp_tip=0.44,
+        bend_along_root=0.20, bend_along_tip=0.052, bend_cross_root=0.28, bend_cross_tip=0.090,
+        range_power=1.45, lra_stiff=0.95, apply_normal=True, stats=stats,
     )
 
     # Front Sash (0.45 m satin ribbons outside front skirt).
@@ -1287,25 +1263,25 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
         name="Lily_Sash",
         strands=[
             dict(bones=_chain_bones(target, "Lily_Sash_394"), parent="Spine2", width=0.016,
-                 radiusRoot=0.006, radiusTip=0.010, rangeRoot=0.007, rangeTip=0.34,
-                 minNormalRoot=-0.005, minNormalTip=-0.048,
+                 radiusRoot=0.006, radiusTip=0.010, rangeRoot=0.007, rangeTip=0.30,
+                 minNormalRoot=-0.004, minNormalTip=-0.026,
                  outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0]),
             dict(bones=_chain_bones(target, "Lily_Sash_399"), parent="Spine2", width=0.016,
-                 radiusRoot=0.006, radiusTip=0.010, rangeRoot=0.007, rangeTip=0.34,
-                 minNormalRoot=-0.005, minNormalTip=-0.048,
+                 radiusRoot=0.006, radiusTip=0.010, rangeRoot=0.007, rangeTip=0.30,
+                 minNormalRoot=-0.004, minNormalTip=-0.026,
                  outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0]),
         ],
         ids=ids, world=world,
-        colliders=[cols["ChestUpper"], cols["ChestMid"], cols["Waist"], cols["Pelvis"],
-                   cols["FrontSkirtGuard"], cols["L_ThighSkirt"], cols["R_ThighSkirt"]],
-        body_cols=[cols["ChestMid"], cols["Waist"], cols["Pelvis"], cols["FrontSkirtGuard"]],
-        gravity=(0.0, -9.5, 0.0), damping=0.90, substeps=2, iterations=1,
-        mass_root=0.14, mass_tip=0.09, friction_root=0.22, friction_tip=0.12,
+        colliders=[cols["ChestMid"], cols["Pelvis"], cols["FrontSkirtGuard"],
+                   cols["L_ThighSkirt"], cols["R_ThighSkirt"]],
+        body_cols=[cols["ChestMid"], cols["Pelvis"], cols["FrontSkirtGuard"]],
+        gravity=(0.0, -8.5, 0.0), damping=0.965, substeps=2, iterations=2,
+        mass_root=0.14, mass_tip=0.09, friction_root=0.32, friction_tip=0.22,
         d0=0.060, alpha_arc=0.70,
-        warp_comp_root=0.70, warp_comp_tip=0.32, width_comp_root=0.72, width_comp_tip=0.40,
-        shear_comp_root=0.38, shear_comp_tip=0.16,
-        bend_along_root=0.12, bend_along_tip=0.018, bend_cross_root=0.18, bend_cross_tip=0.042,
-        range_power=1.60, lra_slack=1.08, lra_stiff=0.90, apply_normal=True, stats=stats,
+        warp_comp_root=0.90, warp_comp_tip=0.68, width_comp_root=0.91, width_comp_tip=0.72,
+        shear_comp_root=0.64, shear_comp_tip=0.44,
+        bend_along_root=0.22, bend_along_tip=0.060, bend_cross_root=0.30, bend_cross_tip=0.105,
+        range_power=1.50, lra_stiff=0.95, apply_normal=True, stats=stats,
     )
 
     # Thick left front braid (496, 0.55 m): keratin density, inextensible axially, braid friction damping.
@@ -1317,21 +1293,20 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
             drapeWeights=[0.45, 0.72, 0.84, 0.90, 0.94, 0.97, 1.0],
             width=0.016, radiusRoot=0.009, radiusTip=0.018,
             rangeRoot=0.008, rangeTip=0.28,
-            minNormalRoot=-0.005, minNormalTip=-0.042,
+            minNormalRoot=-0.004, minNormalTip=-0.024,
             outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0],
         )],
         ids=ids, world=world,
-        colliders=[cols["Neck"], cols["ChinGuard"], cols["ShoulderL"],
-                   cols["ChestUpper"], cols["ChestMid"], cols["Waist"], cols["Pelvis"],
-                   cols["FrontLeftGuard"], cols["FrontSkirtGuard"], cols["L_UpperArm"], cols["L_Forearm"]],
+        colliders=[cols["Neck"], cols["ShoulderL"], cols["ChestUpper"], cols["Pelvis"],
+                   cols["FrontLeftGuard"], cols["FrontSkirtGuard"], cols["L_UpperArm"]],
         body_cols=[cols["Neck"], cols["ShoulderL"], cols["ChestUpper"], cols["ChestMid"], cols["Waist"]],
-        gravity=(0.0, -9.81, 0.0), damping=0.925, substeps=2, iterations=1,
-        mass_root=0.22, mass_tip=0.14, friction_root=0.30, friction_tip=0.18,
+        gravity=(0.0, -8.8, 0.0), damping=0.96, substeps=2, iterations=2,
+        mass_root=0.22, mass_tip=0.14, friction_root=0.35, friction_tip=0.25,
         d0=0.055, alpha_arc=0.72,
-        warp_comp_root=0.78, warp_comp_tip=0.38, width_comp_root=0.80, width_comp_tip=0.50,
-        shear_comp_root=0.42, shear_comp_tip=0.18,
-        bend_along_root=0.18, bend_along_tip=0.045, bend_cross_root=0.24, bend_cross_tip=0.075,
-        range_power=1.60, lra_slack=1.06, lra_stiff=0.94, apply_normal=True, stats=stats,
+        warp_comp_root=0.92, warp_comp_tip=0.72, width_comp_root=0.92, width_comp_tip=0.74,
+        shear_comp_root=0.68, shear_comp_tip=0.46,
+        bend_along_root=0.26, bend_along_tip=0.082, bend_cross_root=0.34, bend_cross_tip=0.135,
+        range_power=1.55, lra_stiff=0.96, apply_normal=True, stats=stats,
     )
 
     # Thick right back braid (478, 0.69 m): stays behind back torso.
@@ -1343,20 +1318,20 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
             drapeWeights=[0.48, 0.65, 0.78, 0.86, 0.91, 0.95, 0.98],
             width=0.018, radiusRoot=0.010, radiusTip=0.020,
             rangeRoot=0.008, rangeTip=0.32,
-            minNormalRoot=-0.005, minNormalTip=-0.045,
+            minNormalRoot=-0.004, minNormalTip=-0.026,
             outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0],
         )],
         ids=ids, world=world,
-        colliders=[cols["HeadCore"], cols["Neck"], cols["ChestUpper"], cols["ChestMid"],
-                   cols["Waist"], cols["Pelvis"], cols["BackUpperGuard"], cols["BackSkirtGuard"]],
+        colliders=[cols["HeadCore"], cols["Neck"], cols["ChestUpper"],
+                   cols["Pelvis"], cols["BackSkirtGuard"]],
         body_cols=[cols["HeadCore"], cols["Neck"], cols["ChestUpper"], cols["ChestMid"], cols["Waist"]],
-        gravity=(0.0, -9.81, 0.0), damping=0.925, substeps=2, iterations=1,
-        mass_root=0.22, mass_tip=0.14, friction_root=0.30, friction_tip=0.18,
+        gravity=(0.0, -8.8, 0.0), damping=0.96, substeps=2, iterations=2,
+        mass_root=0.22, mass_tip=0.14, friction_root=0.35, friction_tip=0.25,
         d0=0.055, alpha_arc=0.72,
-        warp_comp_root=0.78, warp_comp_tip=0.38, width_comp_root=0.80, width_comp_tip=0.50,
-        shear_comp_root=0.42, shear_comp_tip=0.18,
-        bend_along_root=0.18, bend_along_tip=0.045, bend_cross_root=0.24, bend_cross_tip=0.075,
-        range_power=1.60, lra_slack=1.06, lra_stiff=0.94, apply_normal=True, stats=stats,
+        warp_comp_root=0.92, warp_comp_tip=0.72, width_comp_root=0.92, width_comp_tip=0.74,
+        shear_comp_root=0.68, shear_comp_tip=0.46,
+        bend_along_root=0.26, bend_along_tip=0.082, bend_cross_root=0.34, bend_cross_tip=0.135,
+        range_power=1.55, lra_stiff=0.96, apply_normal=True, stats=stats,
     )
 
     # Back/side hair locks (0.07 - 0.15 m).
@@ -1375,14 +1350,15 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
         name="Lily_HairBack",
         strands=hair_back_strands,
         ids=ids, world=world,
-        colliders=[cols["HeadCore"], cols["Neck"], cols["ChestUpper"], cols["BackUpperGuard"]],
+        colliders=[cols["HeadCore"], cols["Neck"], cols["ChestUpper"]],
         body_cols=[cols["HeadCore"], cols["Neck"], cols["ChestUpper"]],
-        gravity=(0.0, -9.5, 0.0), damping=0.90, substeps=2, iterations=1,
-        mass_root=0.16, mass_tip=0.10, friction_root=0.26, friction_tip=0.16,
+        gravity=(0.0, -9.6, 0.0), damping=0.96, substeps=2, iterations=2,
+        mass_root=0.16, mass_tip=0.10, friction_root=0.32, friction_tip=0.22,
         d0=0.045, alpha_arc=0.72,
-        warp_comp_root=0.72, warp_comp_tip=0.34, width_comp_root=0.76, width_comp_tip=0.44,
-        bend_along_root=0.18, bend_along_tip=0.038, bend_cross_root=0.24, bend_cross_tip=0.075,
-        lra_slack=1.06, lra_stiff=0.92, apply_normal=True, stats=stats,
+        warp_comp_root=0.86, warp_comp_tip=0.60, width_comp_root=0.88, width_comp_tip=0.64,
+        shear_comp_root=0.56, shear_comp_tip=0.34,
+        bend_along_root=0.20, bend_along_tip=0.050, bend_cross_root=0.26, bend_cross_tip=0.095,
+        lra_stiff=0.95, apply_normal=True, stats=stats,
     )
 
     # Forehead bangs & cheek locks: preserve proven ForeheadGuard + outwardDir + minNormal=-0.001.
@@ -1416,12 +1392,13 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
         ids=ids, world=world,
         colliders=[cols["HeadCore"], cols["ForeheadGuard"], cols["FaceGuard"], cols["ChinGuard"]],
         body_cols=[cols["HeadCore"], cols["ForeheadGuard"], cols["FaceGuard"]],
-        gravity=(0.0, -8.5, 0.0), damping=0.92, substeps=2, iterations=1,
-        mass_root=0.14, mass_tip=0.09, friction_root=0.30, friction_tip=0.18,
+        gravity=(0.0, -8.5, 0.0), damping=0.96, substeps=2, iterations=2,
+        mass_root=0.14, mass_tip=0.09, friction_root=0.35, friction_tip=0.24,
         d0=0.040, alpha_arc=0.76,
-        warp_comp_root=0.74, warp_comp_tip=0.36, width_comp_root=0.76, width_comp_tip=0.46,
-        bend_along_root=0.26, bend_along_tip=0.055, bend_cross_root=0.30, bend_cross_tip=0.090,
-        lra_slack=1.06, lra_stiff=0.92, apply_normal=True, min_normal_root=-0.001, min_normal_tip=-0.001, stats=stats,
+        warp_comp_root=0.88, warp_comp_tip=0.62, width_comp_root=0.90, width_comp_tip=0.66,
+        shear_comp_root=0.58, shear_comp_tip=0.36,
+        bend_along_root=0.26, bend_along_tip=0.065, bend_cross_root=0.32, bend_cross_tip=0.11,
+        lra_stiff=0.95, apply_normal=True, min_normal_root=-0.001, min_normal_tip=-0.001, stats=stats,
     )
 
     # Back flowers: supple 178 mm tassels vs crisp 23 mm petals.
@@ -1446,12 +1423,13 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
         ids=ids, world=world,
         colliders=[cols["HeadCore"], cols["Neck"], cols["ChestUpper"]],
         body_cols=[cols["HeadCore"], cols["Neck"], cols["ChestUpper"]],
-        gravity=(0.0, -8.0, 0.0), damping=0.91, substeps=2, iterations=1,
-        mass_root=0.14, mass_tip=0.09, friction_root=0.26, friction_tip=0.16,
+        gravity=(0.0, -8.2, 0.0), damping=0.96, substeps=2, iterations=2,
+        mass_root=0.14, mass_tip=0.09, friction_root=0.32, friction_tip=0.22,
         d0=0.045, alpha_arc=0.75,
-        warp_comp_root=0.68, warp_comp_tip=0.30, width_comp_root=0.72, width_comp_tip=0.42,
-        bend_along_root=0.16, bend_along_tip=0.030, bend_cross_root=0.22, bend_cross_tip=0.060,
-        lra_slack=1.06, lra_stiff=0.92, apply_normal=True, stats=stats,
+        warp_comp_root=0.86, warp_comp_tip=0.58, width_comp_root=0.88, width_comp_tip=0.62,
+        shear_comp_root=0.56, shear_comp_tip=0.34,
+        bend_along_root=0.18, bend_along_tip=0.040, bend_cross_root=0.24, bend_cross_tip=0.080,
+        lra_stiff=0.95, apply_normal=True, stats=stats,
     )
 
     # Chest bow (crisp loops) & pendant charm (gentle swing).
@@ -1477,12 +1455,13 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
         ids=ids, world=world,
         colliders=[cols["ChestUpper"], cols["ChestMid"], cols["Waist"], cols["FrontChestGuard"]],
         body_cols=[cols["ChestUpper"], cols["ChestMid"], cols["FrontChestGuard"]],
-        gravity=(0.0, -8.5, 0.0), damping=0.93, substeps=2, iterations=1,
-        mass_root=0.15, mass_tip=0.10, friction_root=0.28, friction_tip=0.18,
+        gravity=(0.0, -8.5, 0.0), damping=0.965, substeps=2, iterations=2,
+        mass_root=0.15, mass_tip=0.10, friction_root=0.34, friction_tip=0.24,
         d0=0.045, alpha_arc=0.74,
-        warp_comp_root=0.68, warp_comp_tip=0.32, width_comp_root=0.74, width_comp_tip=0.44,
-        bend_along_root=0.26, bend_along_tip=0.065, bend_cross_root=0.30, bend_cross_tip=0.11,
-        lra_slack=1.06, lra_stiff=0.92, apply_normal=True, stats=stats,
+        warp_comp_root=0.86, warp_comp_tip=0.60, width_comp_root=0.88, width_comp_tip=0.66,
+        shear_comp_root=0.58, shear_comp_tip=0.36,
+        bend_along_root=0.26, bend_along_tip=0.075, bend_cross_root=0.32, bend_cross_tip=0.12,
+        lra_stiff=0.95, apply_normal=True, stats=stats,
     )
 
     # Short upper-arm ribbons (38 - 43 mm).
@@ -1503,12 +1482,13 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
         ids=ids, world=world,
         colliders=[cols["ChestUpper"], cols["L_UpperArm"], cols["R_UpperArm"]],
         body_cols=[cols["L_UpperArm"], cols["R_UpperArm"]],
-        gravity=(0.0, -8.5, 0.0), damping=0.91, substeps=2, iterations=1,
-        mass_root=0.14, mass_tip=0.09, friction_root=0.25, friction_tip=0.15,
+        gravity=(0.0, -8.5, 0.0), damping=0.96, substeps=2, iterations=2,
+        mass_root=0.14, mass_tip=0.09, friction_root=0.32, friction_tip=0.22,
         d0=0.045, alpha_arc=0.75,
-        warp_comp_root=0.70, warp_comp_tip=0.34, width_comp_root=0.74, width_comp_tip=0.46,
-        bend_along_root=0.18, bend_along_tip=0.050, bend_cross_root=0.24, bend_cross_tip=0.085,
-        lra_slack=1.06, lra_stiff=0.92, apply_normal=False, stats=stats,
+        warp_comp_root=0.86, warp_comp_tip=0.60, width_comp_root=0.88, width_comp_tip=0.64,
+        shear_comp_root=0.56, shear_comp_tip=0.34,
+        bend_along_root=0.20, bend_along_tip=0.060, bend_cross_root=0.26, bend_cross_tip=0.095,
+        lra_stiff=0.95, apply_normal=False, stats=stats,
     )
 
     # Small 1-bone charms on belt & forearm.
@@ -1525,12 +1505,13 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
         ids=ids, world=world,
         colliders=[cols["Waist"], cols["L_Forearm"]],
         body_cols=[cols["Waist"], cols["L_Forearm"]],
-        gravity=(0.0, -9.5, 0.0), damping=0.93, substeps=2, iterations=1,
-        mass_root=0.18, mass_tip=0.14, friction_root=0.28, friction_tip=0.18,
+        gravity=(0.0, -9.5, 0.0), damping=0.965, substeps=2, iterations=2,
+        mass_root=0.18, mass_tip=0.14, friction_root=0.34, friction_tip=0.24,
         d0=0.040, alpha_arc=0.75,
-        warp_comp_root=0.78, warp_comp_tip=0.52, width_comp_root=0.80, width_comp_tip=0.56,
+        warp_comp_root=0.88, warp_comp_tip=0.66, width_comp_root=0.90, width_comp_tip=0.68,
+        shear_comp_root=0.60, shear_comp_tip=0.40,
         bend_along_root=0.28, bend_along_tip=0.14, bend_cross_root=0.32, bend_cross_tip=0.18,
-        lra_slack=1.06, lra_stiff=0.92, apply_normal=False, stats=stats,
+        lra_stiff=0.95, apply_normal=False, stats=stats,
     )
 
     # Short calf/boot ribbons (27 - 28 mm).
@@ -1549,12 +1530,13 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
         ids=ids, world=world,
         colliders=[cols["L_Calf"], cols["R_Calf"]],
         body_cols=[cols["L_Calf"], cols["R_Calf"]],
-        gravity=(0.0, -8.5, 0.0), damping=0.92, substeps=2, iterations=1,
-        mass_root=0.14, mass_tip=0.10, friction_root=0.26, friction_tip=0.16,
+        gravity=(0.0, -8.5, 0.0), damping=0.96, substeps=2, iterations=2,
+        mass_root=0.14, mass_tip=0.10, friction_root=0.32, friction_tip=0.22,
         d0=0.040, alpha_arc=0.75,
-        warp_comp_root=0.72, warp_comp_tip=0.38, width_comp_root=0.74, width_comp_tip=0.48,
-        bend_along_root=0.20, bend_along_tip=0.065, bend_cross_root=0.26, bend_cross_tip=0.10,
-        lra_slack=1.06, lra_stiff=0.92, apply_normal=False, stats=stats,
+        warp_comp_root=0.86, warp_comp_tip=0.60, width_comp_root=0.88, width_comp_tip=0.64,
+        shear_comp_root=0.56, shear_comp_tip=0.36,
+        bend_along_root=0.22, bend_along_tip=0.070, bend_cross_root=0.26, bend_cross_tip=0.11,
+        lra_stiff=0.95, apply_normal=False, stats=stats,
     )
 
     parts = {
