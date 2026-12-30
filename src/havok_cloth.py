@@ -120,17 +120,17 @@ def _build_body_colliders(ids: dict[str, int], world: dict[str, np.ndarray]) -> 
             fa + 0.05 * (ha - fa), fa + 0.90 * (ha - fa), 0.026, 0.022)
         cols[f"{side}_ForearmSleeve"] = _make_capsule(
             f"Lily_Col_{side}_ForearmSleeve", ids[f"{side}_Forearm"],
-            fa + 0.08 * (ha - fa), fa + 0.88 * (ha - fa), 0.024, 0.019)
+            fa + 0.04 * (ha - fa), fa + 0.94 * (ha - fa), 0.028, 0.023)
         cols[f"{side}_ForearmVeil"] = _make_capsule(
             f"Lily_Col_{side}_ForearmVeil", ids[f"{side}_Forearm"],
             fa + 0.05 * (ha - fa), fa + 0.92 * (ha - fa), 0.044, 0.040)
         cols[f"{side}_Hand"] = _make_capsule(
             f"Lily_Col_{side}_Hand", ids[f"{side}_Hand"],
             ha, f2, 0.030, 0.024)
-        # Fitted hand collider inside bell-sleeve cuffs (prevents finger clip without kicking cuff off forearm).
+        # Fitted hand collider inside bell-sleeve cuffs (matches real wrist/palm radius without kicking cuff off).
         cols[f"{side}_HandSleeve"] = _make_capsule(
             f"Lily_Col_{side}_HandSleeve", ids[f"{side}_Hand"],
-            ha, f2, 0.016, 0.014)
+            ha, f2, 0.022, 0.020)
         cols[f"{side}_Thigh"] = _make_capsule(
             f"Lily_Col_{side}_Thigh", ids[f"{side}_Thigh"],
             th + 0.06 * (ca - th), th + 0.94 * (ca - th), 0.068, 0.052)
@@ -1026,8 +1026,9 @@ def _build_sleeve(side: str, pid: int, ids, world, cols, stats) -> dict:
         t = float(np.clip(((ctr - p_fa) @ arm_dir) / arm_d2, -0.5, 1.8))
         return ctr - (p_fa + t * arm_dir)
 
-    sl_cols = [cols["ChestUpper"], cols["Pelvis"], cols[f"{side}_ForearmSleeve"]]
-    body_cols = [cols[f"{side}_ForearmSleeve"]]
+    sl_cols = [cols["ChestUpper"], cols["Pelvis"],
+               cols[ua], cols[f"{side}_ForearmSleeve"], cols[ha_sl]]
+    body_cols = [cols[f"{side}_ForearmSleeve"], cols[ha_sl]]
 
     def skin_fn(_r, _c, _p):
         return dict(bones=[ids[fa]], weights=[1.0])
@@ -1042,17 +1043,18 @@ def _build_sleeve(side: str, pid: int, ids, world, cols, stats) -> dict:
         colliders=sl_cols,
         body_cols=body_cols,
         outward_ref_fn=outward_fn,
-        # Light draped bell sleeve: lifted pleated shape clears forearm cleanly.
+        # Light draped bell sleeve: full real-radius UpperArm/Forearm/Hand guards + higher contact
+        # friction (0.55->0.42) & damping (0.97) prevent arm clipping without jitter.
         gravity=(0.0, -7.8, 0.0),
-        damping=0.96,
+        damping=0.97,
         substeps=2,
         iterations=2,
         mass_root=0.14,
         mass_tip=0.08,
-        radius_root=0.005,
-        radius_tip=0.009,
-        friction_root=0.30,
-        friction_tip=0.20,
+        radius_root=0.0055,
+        radius_tip=0.012,
+        friction_root=0.55,
+        friction_tip=0.42,
         d0=0.060,
         alpha_arc=0.68,
         warp_comp_root=0.92,
