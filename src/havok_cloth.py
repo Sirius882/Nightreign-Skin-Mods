@@ -93,7 +93,8 @@ def _build_body_colliders(ids: dict[str, int], world: dict[str, np.ndarray]) -> 
     cols["ShoulderL"] = _make_capsule("Lily_Col_ShoulderL", ids["Spine2"], [0.055, 1.410, 0.038], [0.130, 1.390, 0.034], 0.034, 0.030)
     cols["ShoulderR"] = _make_capsule("Lily_Col_ShoulderR", ids["Spine2"], [-0.055, 1.410, 0.038], [-0.130, 1.390, 0.034], 0.034, 0.030)
     cols["FrontChestGuard"] = _make_sphere("Lily_Col_FrontChest", ids["Spine2"], [0.0, 1.310, -0.020], 0.068)
-    cols["FrontLeftGuard"] = _make_capsule("Lily_Col_FrontLeft", ids["Spine2"], [0.100, 1.120, 0.032], [0.088, 1.350, 0.032], 0.044, 0.040)
+    cols["FrontLeftGuard"] = _make_capsule("Lily_Col_FrontLeft", ids["Spine2"], [0.068, 1.150, 0.016], [0.068, 1.360, 0.025], 0.080, 0.066)
+    cols["BraidHipL"] = _make_capsule("Lily_Col_BraidHipL", ids["Pelvis"], [0.095, 0.880, 0.012], [0.082, 1.140, 0.012], 0.098, 0.078)
     # Directional skirt flare shields (so Sash rides outside front pleats, Train & BraidR stay behind back).
     cols["FrontSkirtGuard"] = _make_capsule("Lily_Col_FrontSkirt", ids["Pelvis"], [0.0, 0.880, -0.055], [0.0, 1.070, -0.020], 0.095, 0.068)
     # Matches outer pleated skirt contour so front sashes drape cleanly over pleats without clipping or floating.
@@ -1334,24 +1335,25 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
         range_power=1.40, lra_stiff=0.95, apply_normal=True, stats=stats,
     )
 
-    # Thick left front braid (496, 0.55 m): keratin density, inextensible axially, braid friction damping.
+    # Thick left front braid (496, 0.55 m): real chest/hip guards + higher contact friction
+    # (0.65 -> 0.52) and damping (0.975) keep the braid tip resting calmly outside dress/waist.
     braid_l_bones = _chain_bones(target, "Lily_Braid_496")
     cd_braid_l = _build_strands_cloth(
         name="Lily_BraidL",
         strands=[dict(
             bones=braid_l_bones, parent="Head", drapeBone="Spine2",
             drapeWeights=[0.45, 0.72, 0.84, 0.90, 0.94, 0.97, 1.0],
-            width=0.016, radiusRoot=0.009, radiusTip=0.018,
-            rangeRoot=0.008, rangeTip=0.28,
-            minNormalRoot=-0.004, minNormalTip=-0.024,
+            width=0.016, radiusRoot=0.010, radiusTip=0.022,
+            rangeRoot=0.008, rangeTip=0.26,
+            minNormalRoot=-0.003, minNormalTip=-0.012,
             outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0],
         )],
         ids=ids, world=world,
         colliders=[cols["Neck"], cols["ShoulderL"], cols["ChestUpper"], cols["Pelvis"],
-                   cols["FrontLeftGuard"], cols["FrontSkirtGuard"], cols["L_UpperArm"]],
+                   cols["FrontLeftGuard"], cols["BraidHipL"], cols["FrontSkirtGuard"], cols["L_UpperArm"]],
         body_cols=[cols["Neck"], cols["ShoulderL"], cols["ChestUpper"], cols["ChestMid"], cols["Waist"]],
-        gravity=(0.0, -8.8, 0.0), damping=0.96, substeps=2, iterations=2,
-        mass_root=0.22, mass_tip=0.14, friction_root=0.35, friction_tip=0.25,
+        gravity=(0.0, -8.8, 0.0), damping=0.975, substeps=2, iterations=2,
+        mass_root=0.22, mass_tip=0.14, friction_root=0.65, friction_tip=0.52,
         d0=0.055, alpha_arc=0.72,
         warp_comp_root=0.92, warp_comp_tip=0.72, width_comp_root=0.92, width_comp_tip=0.74,
         shear_comp_root=0.68, shear_comp_tip=0.46,
@@ -1359,24 +1361,24 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
         range_power=1.55, lra_stiff=0.96, apply_normal=True, stats=stats,
     )
 
-    # Thick right back braid (478, 0.69 m): stays behind back torso.
+    # Thick right back braid (478, 0.69 m): stays behind back torso with calm contact friction.
     braid_r_bones = _chain_bones(target, "Lily_Hair_478")
     cd_braid_r = _build_strands_cloth(
         name="Lily_BraidR",
         strands=[dict(
             bones=braid_r_bones, parent="Head", drapeBone="Spine2",
             drapeWeights=[0.48, 0.65, 0.78, 0.86, 0.91, 0.95, 0.98],
-            width=0.018, radiusRoot=0.010, radiusTip=0.020,
-            rangeRoot=0.008, rangeTip=0.32,
-            minNormalRoot=-0.004, minNormalTip=-0.026,
+            width=0.018, radiusRoot=0.010, radiusTip=0.022,
+            rangeRoot=0.008, rangeTip=0.30,
+            minNormalRoot=-0.003, minNormalTip=-0.016,
             outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0],
         )],
         ids=ids, world=world,
         colliders=[cols["HeadCore"], cols["Neck"], cols["ChestUpper"],
                    cols["Pelvis"], cols["BackSkirtGuard"]],
         body_cols=[cols["HeadCore"], cols["Neck"], cols["ChestUpper"], cols["ChestMid"], cols["Waist"]],
-        gravity=(0.0, -8.8, 0.0), damping=0.96, substeps=2, iterations=2,
-        mass_root=0.22, mass_tip=0.14, friction_root=0.35, friction_tip=0.25,
+        gravity=(0.0, -8.8, 0.0), damping=0.975, substeps=2, iterations=2,
+        mass_root=0.22, mass_tip=0.14, friction_root=0.65, friction_tip=0.52,
         d0=0.055, alpha_arc=0.72,
         warp_comp_root=0.92, warp_comp_tip=0.72, width_comp_root=0.92, width_comp_tip=0.74,
         shear_comp_root=0.68, shear_comp_tip=0.46,

@@ -199,7 +199,7 @@
       "Lily_Veil_771_3_00"
     ],
     "drivenUniqueBones": 400,
-    "restPenetrationsCleared": 2,
+    "restPenetrationsCleared": 3,
     "parts": {
       "bd": [
         {
@@ -235,17 +235,17 @@
           "fixed": 2,
           "triangles": 14,
           "boneOutputs": 7,
-          "colliders": 7,
+          "colliders": 8,
           "compressibleLinks": 35,
           "stretchLinks": 14,
           "localRanges": 14,
           "bendLinks": 13,
-          "damping": 0.96,
+          "damping": 0.975,
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.02889,
-            0.27649
+            0.02735,
+            0.25674
           ],
           "bendMinMax": [
             0.014686,
@@ -267,12 +267,12 @@
           "stretchLinks": 14,
           "localRanges": 14,
           "bendLinks": 13,
-          "damping": 0.96,
+          "damping": 0.975,
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.04872,
-            0.31974
+            0.04611,
+            0.29976
           ],
           "bendMinMax": [
             0.014712,
@@ -746,7 +746,7 @@
   },
   "sha256": {
     "am_m_5050.partsbnd.dcx": "0b431bb3b6e5a3a6ec9e9cd7e5df224fc9f241fec785652db07973f9148c81e6",
-    "bd_m_5050.partsbnd.dcx": "a4cbf687aecf6e5cadaaab2031c37d479e1358fc915249aac8e44de13d313595",
+    "bd_m_5050.partsbnd.dcx": "13f5c8c8ec5410c7c217552972c94bd8a40422ee954b1297c28be6eee65442b6",
     "hd_m_5050.partsbnd.dcx": "86e0a0a8109f06292062c856c3aa4ec3ab761adf63e76d7dec71098059c2ebfe",
     "lg_m_5050.partsbnd.dcx": "3bc7470b32e780567e9d911128e6a8d63da8800085ab702200f52a9d9de033f5"
   },
