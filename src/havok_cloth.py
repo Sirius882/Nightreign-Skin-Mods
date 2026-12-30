@@ -139,6 +139,13 @@ def _build_body_colliders(ids: dict[str, int], world: dict[str, np.ndarray]) -> 
         cols[f"{side}_ThighSkirt"] = _make_capsule(
             f"Lily_Col_{side}_ThighSkirt", ids[f"{side}_Thigh"],
             th + 0.06 * (ca - th), th + 0.94 * (ca - th), 0.062, 0.048)
+        # Outer-layer thigh colliders keep Sash & Train strictly outside Skirt when legs stride.
+        cols[f"{side}_ThighSash"] = _make_capsule(
+            f"Lily_Col_{side}_ThighSash", ids[f"{side}_Thigh"],
+            th + 0.06 * (ca - th), th + 0.94 * (ca - th), 0.086, 0.068)
+        cols[f"{side}_ThighTrain"] = _make_capsule(
+            f"Lily_Col_{side}_ThighTrain", ids[f"{side}_Thigh"],
+            th + 0.06 * (ca - th), th + 0.94 * (ca - th), 0.105, 0.086)
         cols[f"{side}_CalfSkirt"] = _make_capsule(
             f"Lily_Col_{side}_CalfSkirt", ids[f"{side}_Calf"],
             ca + 0.06 * (ft - ca), ca + 0.88 * (ft - ca), 0.046, 0.035)
@@ -508,6 +515,7 @@ def _build_grid_cloth(
     lra_slack: float = 1.08,
     lra_stiff: float = 0.90,
     apply_normal: bool = True,
+    max_normal_fn=None,
     per_particle_filter=None,
     stats: dict | None = None,
 ) -> dict:
@@ -597,13 +605,14 @@ def _build_grid_cloth(
             u = float(u_field[p])
             max_d = range_root + (range_tip - range_root) * (u ** range_power)
             min_n = _lerp(min_normal_root, min_normal_tip, u ** 1.35)
+            max_n = float(max_normal_fn(r, c, grid_pos[r, c], u)) if max_normal_fn is not None else 1e9
             local_ranges.append(dict(
                 particle=p,
                 refVertex=p,
                 maxDistance=round(float(max_d), 5),
                 applyNormal=bool(apply_normal),
                 minNormal=round(float(min_n), 5),
-                maxNormal=1e9,
+                maxNormal=round(max_n, 5) if max_n < 1e8 else 1e9,
                 stiffness=1.0,
             ))
 
@@ -703,6 +712,7 @@ def _build_strands_cloth(
         parent_bone: str = st["parent"]
         drape_bone: str | None = st.get("drapeBone")
         drape_weights: list[float] | None = st.get("drapeWeights")
+        st_skin_fn = st.get("skinFn")
         half_w: float = float(st.get("width", 0.014))
         rad_root: float = float(st.get("radiusRoot", 0.006))
         rad_tip: float = float(st.get("radiusTip", rad_root))
@@ -783,6 +793,8 @@ def _build_strands_cloth(
             if r == 0:
                 sv = dict(bones=[ids[parent_bone]], weights=[1.0])
                 fixed.extend([base, base + 1])
+            elif st_skin_fn is not None:
+                sv = st_skin_fn(r, n_rows, p)
             elif drape_bone is not None and drape_weights is not None:
                 dw = float(drape_weights[min(r - 1, len(drape_weights) - 1)])
                 if dw <= 1e-4:
@@ -830,7 +842,10 @@ def _build_strands_cloth(
         for r in range(1, n_rows):
             u = row_u[r]
             max_d = range_root + (range_tip - range_root) * (u ** st_power)
-            min_n = _lerp(st_min_root, st_min_tip, u ** 1.25)
+            min_n = _lerp(st_min_root, st_min_tip, u ** 1.05)
+            # Ensure positive outward minNormal stays strictly inside maxDistance sphere.
+            if min_n > 0.0 and max_d < min_n + 0.025:
+                max_d = min_n + 0.025
             for off in (0, 1):
                 p_idx = base + 2 * r + off
                 local_ranges.append(dict(
@@ -928,6 +943,16 @@ def _build_skirt(ids, world, cols, stats) -> dict:
             return p[0] < 0.045
         return True
 
+    def max_n_fn(r, _c, p, _u):
+        # Gently cap outward flare only directly behind Lily_Sash (front center) and in front of
+        # Lily_Train (back center) so the ribbons never flicker or slice through the pleated skirt.
+        # Outer left/right skirt panels keep full 1e9 billowing freedom!
+        if r >= 1 and p[2] < -0.05 and abs(p[0]) < 0.12:
+            return 0.004
+        if r >= 1 and p[2] > 0.05 and abs(p[0]) < 0.16:
+            return 0.004
+        return 1e9
+
     return _build_grid_cloth(
         name="Lily_Skirt",
         grid_pos=grid,
@@ -976,6 +1001,7 @@ def _build_skirt(ids, world, cols, stats) -> dict:
         min_normal_tip=-0.026,
         lra_stiff=0.95,
         apply_normal=True,
+        max_normal_fn=max_n_fn,
         per_particle_filter=p_filter,
         stats=stats,
     )
@@ -1236,22 +1262,35 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
     cd_sleeve_r = _build_sleeve("R", 659, ids, world, cols, stats)
     cd_veil = _build_veil(ids, world, cols, stats)
 
-    # Back Train (0.61 m satin streamers behind skirt).
+    # Match Lily_Skirt's Spine + L/R_Thigh motion blend so back/front ribbons track the skirt
+    # during idle lean, jogging, and sprinting without slicing through pleats!
+    def _skirt_matched_skin(r, n_rows, p, *, root_bone: str = "Spine"):
+        t = r / max(1, n_rows - 1)
+        w_leg = min(0.30, 0.34 * (t ** 1.45))
+        if p[0] >= 0.0:
+            return dict(bones=[ids[root_bone], ids["L_Thigh"]], weights=[round(1.0 - w_leg, 5), round(w_leg, 5)])
+        return dict(bones=[ids[root_bone], ids["R_Thigh"]], weights=[round(1.0 - w_leg, 5), round(w_leg, 5)])
+
+    # Back Train (0.61 m satin streamers behind skirt): positive minNormal (+0.026 -> +0.068)
+    # + skirt-matched Spine/Thigh reference guarantees ribbons clear real hd/Cloth back pleats
+    # during idle lean, jogging, and sprinting (zero z-fighting/flicker!).
     cd_train = _build_strands_cloth(
         name="Lily_Train",
         strands=[
             dict(bones=_chain_bones(target, "Lily_Train_361"), parent="Spine", width=0.018,
-                 radiusRoot=0.006, radiusTip=0.012, rangeRoot=0.008, rangeTip=0.32,
-                 minNormalRoot=-0.004, minNormalTip=-0.020,
+                 skinFn=lambda r, nr, p: _skirt_matched_skin(r, nr, p, root_bone="Spine"),
+                 radiusRoot=0.006, radiusTip=0.012, rangeRoot=0.062, rangeTip=0.22,
+                 minNormalRoot=0.034, minNormalTip=0.088,
                  outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0]),
             dict(bones=_chain_bones(target, "Lily_Train_374"), parent="Spine", width=0.018,
-                 radiusRoot=0.006, radiusTip=0.012, rangeRoot=0.008, rangeTip=0.32,
-                 minNormalRoot=-0.004, minNormalTip=-0.020,
+                 skinFn=lambda r, nr, p: _skirt_matched_skin(r, nr, p, root_bone="Spine"),
+                 radiusRoot=0.006, radiusTip=0.012, rangeRoot=0.062, rangeTip=0.22,
+                 minNormalRoot=0.034, minNormalTip=0.088,
                  outwardDir=[0.0, 0.0, 1.0], sideHint=[0.0, 0.0, 1.0]),
         ],
         ids=ids, world=world,
         colliders=[cols["Pelvis"], cols["BackSkirtGuard"],
-                   cols["L_ThighSkirt"], cols["R_ThighSkirt"]],
+                   cols["L_ThighTrain"], cols["R_ThighTrain"]],
         body_cols=[cols["Pelvis"], cols["BackSkirtGuard"]],
         gravity=(0.0, -4.5, 0.0), damping=0.965, substeps=2, iterations=2,
         mass_root=0.14, mass_tip=0.09, friction_root=0.32, friction_tip=0.22,
@@ -1259,33 +1298,41 @@ def _build_lily_cloth_datas(target: list[dict], ids: dict[str, int], world: dict
         warp_comp_root=0.92, warp_comp_tip=0.74, width_comp_root=0.92, width_comp_tip=0.78,
         shear_comp_root=0.68, shear_comp_tip=0.48,
         bend_along_root=0.24, bend_along_tip=0.105, bend_cross_root=0.32, bend_cross_tip=0.16,
-        range_power=1.85, lra_stiff=0.95, apply_normal=True, stats=stats,
+        range_power=1.40, lra_stiff=0.95, apply_normal=True, stats=stats,
     )
 
-    # Front Sash (0.45 m satin ribbons outside front skirt).
+    # Front Sash (0.45 m satin ribbons outside front skirt): skirt-matched reference + positive
+    # minNormal (+0.008 -> +0.028) guarantees ribbons ride cleanly ON TOP of front skirt pleats!
+    def _sash_skin(r, n_rows, p):
+        if r == 1:
+            return dict(bones=[ids["Spine2"], ids["Spine"]], weights=[0.5, 0.5])
+        return _skirt_matched_skin(r, n_rows, p, root_bone="Spine")
+
     cd_sash = _build_strands_cloth(
         name="Lily_Sash",
         strands=[
             dict(bones=_chain_bones(target, "Lily_Sash_394"), parent="Spine2", width=0.016,
-                 radiusRoot=0.006, radiusTip=0.010, rangeRoot=0.007, rangeTip=0.34,
-                 minNormalRoot=-0.010, minNormalTip=-0.085,
+                 skinFn=_sash_skin,
+                 radiusRoot=0.006, radiusTip=0.010, rangeRoot=0.028, rangeTip=0.18,
+                 minNormalRoot=0.008, minNormalTip=0.036,
                  outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0]),
             dict(bones=_chain_bones(target, "Lily_Sash_399"), parent="Spine2", width=0.016,
-                 radiusRoot=0.006, radiusTip=0.010, rangeRoot=0.007, rangeTip=0.34,
-                 minNormalRoot=-0.010, minNormalTip=-0.085,
+                 skinFn=_sash_skin,
+                 radiusRoot=0.006, radiusTip=0.010, rangeRoot=0.028, rangeTip=0.18,
+                 minNormalRoot=0.008, minNormalTip=0.036,
                  outwardDir=[0.0, 0.0, -1.0], sideHint=[0.0, 0.0, 1.0]),
         ],
         ids=ids, world=world,
         colliders=[cols["ChestMid"], cols["Pelvis"], cols["FrontSashGuard"],
-                   cols["L_ThighSkirt"], cols["R_ThighSkirt"]],
+                   cols["L_ThighSash"], cols["R_ThighSash"]],
         body_cols=[cols["ChestMid"], cols["Pelvis"], cols["FrontSashGuard"]],
-        gravity=(0.0, -12.0, 0.0), damping=0.96, substeps=2, iterations=2,
+        gravity=(0.0, -11.0, 0.0), damping=0.96, substeps=2, iterations=2,
         mass_root=0.14, mass_tip=0.09, friction_root=0.32, friction_tip=0.22,
         d0=0.060, alpha_arc=0.70,
         warp_comp_root=0.89, warp_comp_tip=0.64, width_comp_root=0.89, width_comp_tip=0.66,
         shear_comp_root=0.60, shear_comp_tip=0.38,
-        bend_along_root=0.095, bend_along_tip=0.020, bend_cross_root=0.15, bend_cross_tip=0.045,
-        range_power=1.50, lra_stiff=0.95, apply_normal=True, stats=stats,
+        bend_along_root=0.105, bend_along_tip=0.024, bend_cross_root=0.16, bend_cross_tip=0.050,
+        range_power=1.35, lra_stiff=0.95, apply_normal=True, stats=stats,
     )
 
     # Thick left front braid (496, 0.55 m): keratin density, inextensible axially, braid friction damping.

@@ -673,15 +673,17 @@ static class ClothBuilder
 
         // Build constraint execution order (omit empty sets).
         var exec = new List<int>();
-        // Keep indices [0]=comp, [1]=stretch, [2]=range, [3]=bend, execute [2, 0, 3, 1, -1].
+        // Keep indices [0]=comp, [1]=stretch, [2]=range, [3]=bend.
+        // Execute LocalRange LAST (matching vanilla bd_m_5050 [-1,1,0,3,2,4]) so Comp/Bend/Stretch
+        // never override layered minNormal/maxNormal separation between ribbons and skirt!
         sc.m_staticConstraintSets.Add(compSet);
         sc.m_staticConstraintSets.Add(stretchSet);
         sc.m_staticConstraintSets.Add(rangeSet);
         sc.m_staticConstraintSets.Add(bendSet);
-        if (rangeSet.m_localConstraints.Count > 0) exec.Add(2);
         if (compSet.m_links.Count > 0) exec.Add(0);
         if (bendSet.m_links.Count > 0) exec.Add(3);
         if (stretchSet.m_links.Count > 0) exec.Add(1);
+        if (rangeSet.m_localConstraints.Count > 0) exec.Add(2);
         exec.Add(-1);
 
         // Build SimpleMeshBoneDeformOperator with double-precision inverse triangle frames.

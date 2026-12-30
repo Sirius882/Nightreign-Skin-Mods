@@ -379,16 +379,16 @@
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.0723,
-            0.33594
+            0.06129,
+            0.15116
           ],
           "bendMinMax": [
-            0.002246,
-            0.013796
+            0.004534,
+            0.017235
           ],
           "compMinMax": [
-            0.03677,
-            0.11049
+            0.04325,
+            0.11202
           ]
         },
         {
@@ -406,16 +406,16 @@
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.02491,
-            0.4592
+            0.06862,
+            0.21973
           ],
           "bendMinMax": [
-            0.005427,
-            0.032949
+            0.010303,
+            0.03879
           ],
           "compMinMax": [
-            0.04073,
-            0.1221
+            0.04438,
+            0.12513
           ]
         },
         {
@@ -572,16 +572,16 @@
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.01037,
-            0.56791
+            0.01054,
+            0.36795
           ],
           "bendMinMax": [
-            0.00989,
-            0.085811
+            0.014742,
+            0.085908
           ],
           "compMinMax": [
-            0.03905,
-            0.12314
+            0.04505,
+            0.12596
           ]
         },
         {
@@ -599,16 +599,16 @@
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.02491,
-            0.4592
+            0.06862,
+            0.21973
           ],
           "bendMinMax": [
-            0.005427,
-            0.032949
+            0.010303,
+            0.03879
           ],
           "compMinMax": [
-            0.04073,
-            0.1221
+            0.04438,
+            0.12513
           ]
         },
         {
@@ -626,16 +626,16 @@
           "subSteps": 2,
           "solveIterations": 2,
           "rangeMinMax": [
-            0.0723,
-            0.33594
+            0.06129,
+            0.15116
           ],
           "bendMinMax": [
-            0.002246,
-            0.013796
+            0.004534,
+            0.017235
           ],
           "compMinMax": [
-            0.03677,
-            0.11049
+            0.04325,
+            0.11202
           ]
         },
         {
@@ -745,10 +745,10 @@
     ]
   },
   "sha256": {
-    "am_m_5050.partsbnd.dcx": "5aa29bfad837c853686001c4733f4326a515bbc8530b5d62c9dfe55a36096faf",
-    "bd_m_5050.partsbnd.dcx": "5a387d5bce484565984edb37046d104bcc25deda9ab8a546db24997862473d33",
-    "hd_m_5050.partsbnd.dcx": "9d75cd62263d4e70d906bbc45121fbbc0708c95f8aa05b1bff7a1916a4d25aa6",
-    "lg_m_5050.partsbnd.dcx": "b2275b47f738cd9dc5173018014f069cbe81d8b8cd9b76847e152ea878ee4492"
+    "am_m_5050.partsbnd.dcx": "da18fee49f02bd49964a0666ce6655a75bc0c4ad63d6481d1688fa0c0a09208b",
+    "bd_m_5050.partsbnd.dcx": "68bdebda48d87976370e4e27ae7ce44866147b080f73a059036e7c864834b1f4",
+    "hd_m_5050.partsbnd.dcx": "0d01cf1f5cd7d9227f6bc4e02fe4100cbc699afc8b30813b591cb78283a2a16b",
+    "lg_m_5050.partsbnd.dcx": "3bc7470b32e780567e9d911128e6a8d63da8800085ab702200f52a9d9de033f5"
   },
   "materials": {
     "Lily_Fill_Glow.matbin": "ceb949b63f63519b8f8c943758cf2bd2d8687a795c485b3d34d70d9128b01ba6",
